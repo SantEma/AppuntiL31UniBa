@@ -10,3 +10,13 @@ Per inoltrare i pacchetti, i router estraggono da uno o più campi dell’intest
 
 > [!info] Algoritmo di instradamento con piano di controllo tradizionale
 > ![[Pasted image 20261130162229.png]]
+
+Questi approccio prevede che ogni router presenti una componente di instradamento, che comunichi con la corrispettiva negli altri router
+
+### Piano di controllo: approccio SDN (Software-Defined Network)
+
+> [!info] Algoritmo di instradamento con piano di controllo via SDN
+> ![[Pasted image 20261130162534.png]]
+
+Questo approccio prevede che ogni router abbiamo un controller remoto, separato fisicamente dai router, calcola e distribuisce le tabelle di inoltro a tutti i router. 
+Il piano di controllo viene chiamato **Software-Defined Network**, nel quale la rete è gestita da un software che calcola le tabelle di inoltro e interagisce con i router.
