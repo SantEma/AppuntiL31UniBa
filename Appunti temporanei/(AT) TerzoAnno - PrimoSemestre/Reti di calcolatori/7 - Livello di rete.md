@@ -16,7 +16,8 @@ Il livello di rete può offrire diversi servizi opzionali, tra cui:
 - **Servizi di sicurezza**: il livello di rete dell’host sorgente può cifrare tutti i datagrammi inviati; il livello di rete nell’host di destinazione ha il compito di decifrarli. Con questo tipo di servizio, la riservatezza viene fornita a tutti i segmenti del livello di trasporto. 
 
 Il livello di rete di Internet mette a disposizione un solo servizio, noto come servizio **best-effort**, ossia “col massimo impegno possibile”. Con questo servizio, non c’è garanzia che i pacchetti vengano ricevuti nell’ordine in cui sono stati inviati, così come non è garantita la loro eventuale consegna. Non c’è garanzia sul ritardo end-to-end, così come non c’è garanzia su una larghezza di banda minima garantita.
-[da finire]
+
+### Funzionalità e topologia di un router
 # Il piano di controllo
 [da finire]
 # Riepilogo cose da saltare
