@@ -19,3 +19,7 @@ Il livello di rete di Internet mette a disposizione un solo servizio, noto come 
 [da finire]
 # Il piano di controllo
 [da finire]
+# Riepilogo cose da saltare
+- **Nel Capitolo 4:** **4.5** (middlebox) e, salvo presenza esplicita nelle slide di "Dentro il router", **4.2.5** (schedulazione dei pacchetti).
+- **Nel Capitolo 5:** **5.4.6** (Retrospettiva), **5.5.4** (SDN passato e futuro), tutto il **5.7** (Gestione della rete, SNMP, NETCONF/YANG) e, salvo slide dedicate, il dettaglio del **5.6** (ICMP).
+
