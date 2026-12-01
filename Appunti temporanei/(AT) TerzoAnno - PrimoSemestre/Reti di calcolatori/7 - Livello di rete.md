@@ -18,6 +18,7 @@ Il livello di rete può offrire diversi servizi opzionali, tra cui:
 Il livello di rete di Internet mette a disposizione un solo servizio, noto come servizio **best-effort**, ossia “col massimo impegno possibile”. Con questo servizio, non c’è garanzia che i pacchetti vengano ricevuti nell’ordine in cui sono stati inviati, così come non è garantita la loro eventuale consegna. Non c’è garanzia sul ritardo end-to-end, così come non c’è garanzia su una larghezza di banda minima garantita.
 
 ### Funzionalità e topologia di un router
+
 # Il piano di controllo
 [da finire]
 # Riepilogo cose da saltare
