@@ -19,6 +19,13 @@ Il livello di rete di Internet mette a disposizione un solo servizio, noto come 
 
 ### Funzionalità e topologia di un router
 
+> [!info] Architettura di un router
+> ![[Pasted image 20261202193622.png]]
+
+In generale, dall'immagine possiamo vedere l'architettura di un router, che può essere contraddistinta in 4 particolari componenti:
+- **Porte di ingresso** (input port): svolgono le funzioni a livello fisico di terminazione di un collegamento in ingresso al router. Svolgono anche funzioni a livello di collegamento (rappresentate dai riquadri centrali delle porte di ingresso e di uscita), necessarie per interoperare con le analoghe funzioni all’altro capo del collegamento di ingresso. Svolgono inoltre la cruciale funzione di ricerca (riquadri più a destra nella porta di ingresso), in modo che il pacchetto inoltrato nella struttura di commutazione del router esca sulla porta di uscita corretta. I pacchetti di controllo, per esempio quelli che trasportano informazioni sul protocollo di instradamento, sono inoltrati dalla porta di ingresso al processore di instradamento. Si noti che il termine “porta” qui si riferisce alle interfacce fisiche di input e output del router;
+- Struttura di commutazione (switching fabric): la struttura di commutazione, che connette fisicamente le porte di ingresso a quelle di uscita, è interamente contenuta all’interno del router: una vera e propria rete in un router di rete! Porte di uscita (output port). Memorizzano i pacchetti che provengono dalla
+
 # Il piano di controllo
 [da finire]
 # Riepilogo cose da saltare
