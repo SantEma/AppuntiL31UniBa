@@ -31,5 +31,4 @@ In generale, dall'immagine possiamo vedere l'architettura di un router, che può
 # Il piano di controllo
 [da finire]
 # Riepilogo cose da saltare
-- **Nel Capitolo 4:** **4.5** (middlebox) e, salvo presenza esplicita nelle slide di "Dentro il router", **4.2.5** (schedulazione dei pacchetti).
-- **Nel Capitolo 5:** **5.4.6** (Retrospettiva), **5.5.4** (SDN passato e futuro), tutto il **5.7** (Gestione della rete, SNMP, NETCONF/YANG) e, salvo slide dedicate, il dettaglio del **5.6** (ICMP).
+4.2.2, **4.5**, 5.4.4, 5.4.5, 5.4.6, **5.7 (incluso 5.7.3)**; parziali: 4.1.2 e 5.5.2–5.5.4.
