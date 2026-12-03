@@ -17,7 +17,7 @@ Il livello di rete può offrire diversi servizi opzionali, tra cui:
 
 Il livello di rete di Internet mette a disposizione un solo servizio, noto come servizio **best-effort**, ossia “col massimo impegno possibile”. Con questo servizio, non c’è garanzia che i pacchetti vengano ricevuti nell’ordine in cui sono stati inviati, così come non è garantita la loro eventuale consegna. Non c’è garanzia sul ritardo end-to-end, così come non c’è garanzia su una larghezza di banda minima garantita.
 
-### Funzionalità e topologia di un router
+## Funzionalità e topologia di un router
 
 > [!info] Architettura di un router
 > ![[Pasted image 20261202193622.png]]
@@ -29,6 +29,6 @@ In generale, dall'immagine possiamo vedere l'architettura di un router, che può
 - **Processore di instradamento** (routing processor): esegue le funzioni del piano di controllo. Nei router tradizionali, esegue i protocolli di instradamento, gestisce le tabelle di inoltro e le informazioni sui collegamenti attivi, ed elabora la tabella di inoltro per il router. Nei router SDN, il processore di instradamento è responsabile della comunicazione con il controller remoto, in modo da ricevere le occorrenze della tabella di inoltro e installarle alle porte di ingresso.
 
 In un router le porte di ingresso, le porte di uscita e la struttura di comunicazione sono implementate in hardware specializzato per compito
-
+### Elaborazione delle porte di ingresso e inoltro basato sull'indirizzo di destinazione
 # Il piano di controllo
 [da finire]
