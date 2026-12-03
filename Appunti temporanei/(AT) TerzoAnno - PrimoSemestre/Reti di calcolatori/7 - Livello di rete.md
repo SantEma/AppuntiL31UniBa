@@ -30,5 +30,3 @@ In generale, dall'immagine possiamo vedere l'architettura di un router, che può
 
 # Il piano di controllo
 [da finire]
-# Riepilogo cose da saltare
-4.2.2, **4.5**, 5.4.4, 5.4.5, 5.4.6, **5.7 (incluso 5.7.3)**; parziali: 4.1.2 e 5.5.2–5.5.4.
