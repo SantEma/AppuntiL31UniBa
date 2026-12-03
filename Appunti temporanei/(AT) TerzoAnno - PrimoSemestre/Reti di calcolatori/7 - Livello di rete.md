@@ -28,5 +28,7 @@ In generale, dall'immagine possiamo vedere l'architettura di un router, che può
 - **Porte di uscita** (output port). Memorizzano i pacchetti che provengono dalla struttura di commutazione e li trasmettono sul collegamento in uscita, operando le funzionalità necessarie del livello di collegamento e fisico. Nei collegamenti bidirezionali, che trasportano traffico in entrambe le direzioni, la porta di uscita verso un collegamento è solitamente accoppiata alla porta di ingresso di quel collegamento sulla stessa scheda di collegamento (detta anche line card).
 - **Processore di instradamento** (routing processor): esegue le funzioni del piano di controllo. Nei router tradizionali, esegue i protocolli di instradamento, gestisce le tabelle di inoltro e le informazioni sui collegamenti attivi, ed elabora la tabella di inoltro per il router. Nei router SDN, il processore di instradamento è responsabile della comunicazione con il controller remoto, in modo da ricevere le occorrenze della tabella di inoltro e installarle alle porte di ingresso.
 
+In un router le porte di ingresso, le porte di uscita e la struttura di comunicazione sono implementate in hardware specializzato per compito
+
 # Il piano di controllo
 [da finire]
