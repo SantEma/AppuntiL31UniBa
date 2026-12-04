@@ -111,7 +111,7 @@ Anche R3 ricava il prefisso di rete di $D$ eseguendo l'AND bit a bit con le masc
 #### L'astrazione match-action
 La sequenza operativa eseguita alle porte di ingresso di un router, consistente nel confrontare l'indirizzo IP di destinazione con le righe della tabella di inoltro (**match**) per poi trasferire il pacchetto verso la porta di uscita designata attraverso la struttura di commutazione (**action**), costituisce un caso particolare di un paradigma molto più ampio, noto come astrazione **match-action**. Tale modello non riguarda esclusivamente i router IP tradizionali, ma caratterizza numerosi dispositivi di rete moderni. Negli switch di livello 2, oltre all'inoltro del frame verso la porta di uscita, possono essere compiute ulteriori operazioni sulla base del confronto effettuato. Nei firewall, dispositivi dedicati al filtraggio del traffico, un pacchetto la cui intestazione rispetta determinati criteri (ad esempio specifiche combinazioni di indirizzi IP e numeri di porta di sorgente e destinazione) può essere scartato come azione conseguente al match. Nei dispositivi NAT (Network Address Translation, che vedremo nel dettaglio successivamente), un pacchetto in ingresso corrispondente a un dato numero di porta a livello di trasporto subisce invece come azione la riscrittura del numero di porta prima di essere inoltrato. L'astrazione match-action rappresenta dunque un principio unificante di grande potenza, posto alla base del concetto di inoltro generalizzato (generalized forwarding).
 ### Porte di uscita
-###
+
 
 # Il piano di controllo
 [da finire]
