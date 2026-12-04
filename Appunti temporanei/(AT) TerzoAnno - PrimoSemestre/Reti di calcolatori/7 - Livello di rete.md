@@ -124,13 +124,9 @@ All'interno di un router possono formarsi code di pacchetti sia presso le porte 
 Per analizzare in quali condizioni si formino code in ingresso o in uscita, si introduce un modello semplificato in cui il router dispone di $N$ porte di ingresso e $N$ porte di uscita operanti tutte alla medesima velocità di linea pari a $R_{\text{line}}$ pacchetti al secondo. Si assume inoltre che tutti i pacchetti abbiano la stessa lunghezza e arrivino alle porte di ingresso in modo sincrono, ossia che il tempo necessario per trasmettere un pacchetto su un collegamento coincida con il tempo richiesto per riceverlo e che, in ciascuno di questi intervalli temporali, su una linea di ingresso possa giungere al più un pacchetto. Si definisce quindi il tasso di trasferimento della struttura di commutazione $R_{\text{switch}}$ come la velocità alla quale i pacchetti vengono spostati dalle porte di ingresso verso le porte di uscita.
 
 La condizione critica di dimensionamento della struttura di commutazione è data dalla relazione:
-
 $$R_{\text{switch}} = N \cdot R_{\text{line}}$$
-
 Quando la struttura di commutazione è almeno $N$ volte più veloce dei singoli collegamenti in ingresso, l'accodamento alle porte di ingresso risulta trascurabile. Anche nello scenario peggiore, in cui arrivino contemporaneamente pacchetti su tutte le $N$ porte di ingresso e tutti siano destinati alla medesima porta di uscita, la struttura di commutazione riesce a elaborare e trasferire l'intero gruppo di $N$ pacchetti prima che giunga il gruppo successivo.
-
 #### Accodamento in ingresso e blocco HOL
-
 L'accodamento alle porte di ingresso si manifesta quando la struttura di commutazione è più lenta rispetto all'insieme complessivo delle porte di ingresso, oppure quando una contesa interna impedisce il trasferimento simultaneo dei pacchetti. In particolare, anche in una struttura di commutazione a matrice (crossbar), qualora due datagrammi presenti su porte di ingresso diverse debbano raggiungere la stessa porta di uscita, solo uno dei due può essere trasferito nello stesso intervallo temporale, mentre l'altro deve attendere nella propria coda di ingresso.
 
 La presenza di code alle porte di ingresso introduce un fenomeno particolarmente penalizzante noto come **blocco in testa alla coda** (**HOL, Head-of-the-Line blocking**), che si verifica quando un datagramma situato in testa alla coda di una porta di ingresso, bloccato in attesa a causa di una contesa sulla propria porta di uscita, impedisce l'inoltro dei datagrammi accodati dietro di esso, anche qualora questi ultimi siano diretti verso porte di uscita completamente libere.
