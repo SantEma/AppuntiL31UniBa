@@ -151,7 +151,40 @@ Per gestire la saturazione del buffer esistono diverse politiche di eliminazione
 
 In molti contesti risulta tuttavia più vantaggioso intervenire in modo preventivo, prima che il buffer si riempia completamente, al fine di fornire ai mittenti un segnale anticipato di congestione. Le tecniche che implementano politiche di eliminazione o marcatura preventiva dei pacchetti sono note collettivamente come algoritmi di **AQM (Active Queue Management, gestione attiva della coda)**. Secondo questo approccio, il router scarta casualmente qualche datagramma oppure ne marca opportunamente l'intestazione prima della saturazione totale della coda. In particolare, la marcatura preventiva può essere realizzata attraverso i bit di **Notifica Esplicita di Congestione (ECN, Explicit Congestion Notification)**, consentendo ai mittenti TCP di rilevare la congestione incipiente e ridurre in anticipo la propria finestra di congestione prima che si verifichino perdite estese. Tra i principali algoritmi AQM studiati e implementati nella pratica rientrano **RED (Random Early Detection)**, che costituisce una delle soluzioni più diffuse, insieme a politiche più recenti quali **PIE (Proportional Integral controller Enhanced)** e **CoDel**.
 ##### Scheduazione dei pacchetti
+Quando più datagrammi risultano contemporaneamente in attesa nel buffer di una porta di uscita, il router deve stabilire l'ordine con cui prelevarli e trasmetterli sul collegamento uscente. Questo compito è svolto dallo **schedulatore di pacchetti** (packet scheduler) della porta di uscita, il quale implementa una specifica disciplina di schedulazione del collegamento (link-scheduling discipline). Mentre il criterio più elementare gestisce tutti i pacchetti all'interno di un'unica coda secondo l'ordine di arrivo, le discipline più avanzate classificano i datagrammi in ingresso in diverse classi di traffico (ad esempio VoIP, traffico web e traffico residuo) in base ai campi dell'intestazione e assegnano a ciascuna classe una coda dedicata.
+###### First-In-First-Out (FIFO)
+La disciplina di schedulazione più semplice è denominata **First-In-First-Out (FIFO)**, nota anche come **FCFS (First-Come-First-Served)**, ovvero "primo arrivato, primo servito". 
 
+> [!info] Modello di coda FIFO generale
+> ![[Pasted image 20261207170902.png]]
+
+Secondo questo modello, tutti i pacchetti che giungono al buffer di uscita confluiscono in un'unica area di attesa e vengono trasmessi sul collegamento esattamente nell'ordine in cui sono arrivati. Se al momento dell'arrivo di un datagramma il collegamento è già impegnato nella trasmissione di un altro pacchetto, il nuovo arrivato rimane in coda in attesa del proprio turno. Qualora lo spazio disponibile nel buffer sia esaurito, interviene la politica di scarto dei pacchetti (packet-discarding policy) per decidere se eliminare il datagramma appena arrivato oppure rimuovere uno o più pacchetti già in coda per fargli posto.
+
+> [!info] Modello coda FIFO 
+> ![[Pasted image 20261207170943.png]]
+###### Code con priorità
+Nello scheduling basato su **code con priorità**, i pacchetti in arrivo alla porta di uscita vengono suddivisi in classi di traffico differenti in base ai campi dell'intestazione e ciascuna classe viene associata a una propria coda e a un determinato livello di priorità. 
+
+> [!info] Modello di coda con priorità generale
+> ![[Pasted image 20261207171100.png]]
+
+
+Lo schedulatore seleziona sempre il prossimo pacchetto da trasmettere prelevandolo dalla coda appartenente alla classe più prioritaria tra quelle non vuote. Di conseguenza, i datagrammi appartenenti a una classe a priorità inferiore (come il traffico web HTTP) vengono trasmessi sul collegamento soltanto dopo che le code delle classi a priorità superiore (come il traffico audio o VoIP, più sensibile al ritardo) si sono completamente svuotate.
+
+> [!info] Operazioni di coda con priorità
+> ![[Pasted image 20261207171139.png]]
+###### Round Robin e Weighted Fair Queuing (WFQ)
+Anche nella disciplina **Round Robin (RR)** i datagrammi vengono classificati e inseriti in code distinte per classe di traffico, ma senza imporre una rigida priorità assoluta di servizio. Lo schedulatore adotta invece un'alternanza ciclica a rotazione, trasmettendo a turno un datagramma da ciascuna coda: nella forma più semplice con due classi, viene inviato prima un pacchetto della classe 1, poi uno della classe 2, quindi nuovamente uno della classe 1 e così via. Nella sua versione più diffusa, detta **modalità conservativa** (work-conserving round robin), il collegamento non rimane mai inattivo fintanto che vi sono pacchetti in attesa di una qualsiasi classe, per cui, se al proprio turno la coda di una classe risulta vuota, lo schedulatore controlla e serve immediatamente quella successiva.
+
+Una generalizzazione del Round Robin ampiamente impiegata nei router reali è l'**accodamento equo ponderato** (**WFQ, Weighted Fair Queuing**).
+> [!info] Accodamento equo ponderato (WFQ)
+> ![[Pasted image 20261207171249.png]]
+
+Come nel Round Robin, i pacchetti in arrivo vengono classificati, inseriti nella coda della rispettiva classe e serviti in modo ciclico e conservativo, spostandosi immediatamente alla classe successiva quando una coda risulta vuota. La differenza sostanziale consiste nell'assegnazione di un **peso** $w_i$ a ciascuna classe $i$: in questo modo le diverse classi non ricevono necessariamente la medesima quota di servizio, ma ottengono una frazione della banda del collegamento proporzionale al proprio peso. In particolare, a ogni classe $i$ viene garantita una porzione della larghezza di banda almeno pari a:
+
+$$R \cdot \frac{w_i}{\sum_j w_j}$$
+
+dove $R$ rappresenta il tasso trasmissivo del collegamento e la somma al denominatore raccoglie i pesi delle classi considerate. Grazie a questo meccanismo, WFQ consente di ripartire in modo flessibile e controllato la banda tra le classi di traffico favorendone l'isolamento, e si riconduce esattamente al comportamento del Round Robin nel caso particolare in cui tutte le classi possiedano lo stesso peso.
 
 # Il piano di controllo
 [da finire]
