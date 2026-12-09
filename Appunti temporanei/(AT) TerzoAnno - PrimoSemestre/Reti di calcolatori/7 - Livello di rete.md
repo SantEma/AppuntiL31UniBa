@@ -184,7 +184,7 @@ $$R \cdot \frac{w_i}{\sum_j w_j}$$
 
 dove $R$ rappresenta il tasso trasmissivo del collegamento e la somma al denominatore raccoglie i pesi delle classi considerate. Grazie a questo meccanismo, WFQ consente di ripartire in modo flessibile e controllato la banda tra le classi di traffico favorendone l'isolamento, e si riconduce esattamente al comportamento del Round Robin nel caso particolare in cui tutte le classi possiedano lo stesso peso.
 ## Protocollo IP
-[da finire]
+Nel livello di rete, ci basiamo sul famoso proto
 
 # Il piano di controllo
 [da finire]
