@@ -59,13 +59,13 @@ Sebbene il principio logico della ricerca del prefisso più lungo sia lineare e 
 
 In una tabella di routing IPv4 reale, ogni riga $i$ (con $i$ compreso tra 1 e $n$, dove $n$ indica il numero totale di voci in tabella) memorizza l'indirizzo di rete di destinazione ($\text{Destination}[i]$), la relativa maschera di sottorete ($\text{Mask}[i]$) e il salto successivo ($\text{NextHop}[i]$), che può corrispondere all'indirizzo IP del router adiacente oppure a un'interfaccia locale nel caso di rete direttamente connessa. La necessità di valutare l'intera tabella per individuare il prefisso più lungo emerge chiaramente quando coesistono reti con prefissi annidati, come accade nella seguente tabella di esempio relativa a un router , nella quale figurano sia il prefisso `128.0.0.0/8` sia il prefisso più specifico `128.1.0.0/16`:
 
-| Destination | Mask | Next Hop |
-| :--- | :--- | :--- |
-| 30.0.0.0 | 255.0.0.0 | 40.0.0.7 |
-| 40.0.0.0 | 255.0.0.0 | IF1 (direct) |
-| **128.0.0.0** | **255.0.0.0** | **40.0.0.7** |
+| Destination   | Mask            | Next Hop         |
+| :------------ | :-------------- | :--------------- |
+| 30.0.0.0      | 255.0.0.0       | 40.0.0.7         |
+| 40.0.0.0      | 255.0.0.0       | IF1 (direct)     |
+| **128.0.0.0** | **255.0.0.0**   | **40.0.0.7**     |
 | **128.1.0.0** | **255.255.0.0** | **IF0 (direct)** |
-| 192.4.10.0 | 255.255.255.0 | 128.1.0.9 |
+| 192.4.10.0    | 255.255.255.0   | 128.1.0.9        |
 
 La procedura di ricerca LPM eseguita dal router per ogni datagramma in ingresso avente indirizzo IP di destinazione $D$ può essere formalizzata mediante il seguente pseudocodice:
 ```C
