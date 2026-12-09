@@ -162,7 +162,7 @@ La disciplina di schedulazione più semplice è denominata **First-In-First-Out 
 
 Secondo questo modello, tutti i pacchetti che giungono al buffer di uscita confluiscono in un'unica area di attesa e vengono trasmessi sul collegamento esattamente nell'ordine in cui sono arrivati. Se al momento dell'arrivo di un datagramma il collegamento è già impegnato nella trasmissione di un altro pacchetto, il nuovo arrivato rimane in coda in attesa del proprio turno. Qualora lo spazio disponibile nel buffer sia esaurito, interviene la politica di scarto dei pacchetti (packet-discarding policy) per decidere se eliminare il datagramma appena arrivato oppure rimuovere uno o più pacchetti già in coda per fargli posto.
 
-> [!info] Modello coda FIFO 
+> [!example] Modello coda FIFO 
 > ![[Pasted image 20261207170943.png]]
 > Le frecce numerate in alto indicano l’ordine di arrivo dei pacchetti, con il numero che indica l’ordine con cui il pacchetto è arrivato, quelle in basso mostrano la sequenza con cui i pacchetti sono trasmessi. L’intervallo durante il quale un pacchetto viene trasmesso (riceve il servizio) è contrassegnato dal rettangolo ombreggiato fra le due linee orizzontali. Dato che lo scheduling segue la strategia FIFO, cioè i pacchetti vengono inviati nello stesso ordine in cui sono arrivati, dopo la partenza del quarto pacchetto il collegamento resta inattivo fino all’arrivo del quinto.
 ###### Code con priorità
@@ -173,7 +173,7 @@ Nello scheduling basato su **code con priorità**, i pacchetti in arrivo alla po
 
 Lo schedulatore seleziona sempre il prossimo pacchetto da trasmettere prelevandolo dalla coda appartenente alla classe più prioritaria tra quelle non vuote. Di conseguenza, i datagrammi appartenenti a una classe a priorità inferiore (come il traffico web HTTP) vengono trasmessi sul collegamento soltanto dopo che le code delle classi a priorità superiore (come il traffico audio o VoIP, più sensibile al ritardo) si sono completamente svuotate.
 
-> [!info] Operazioni di coda con priorità
+> [!example] Operazioni di coda con priorità
 > ![[Pasted image 20261207171139.png]]
 > La figura mostra una coda con due classi di priorità; alla più alta appartengono i pacchetti 1, 3 e 4, mentre 2 e 5 appartengono alla classe con bassa priorità. Quando giunge il pacchetto 1, il collegamento è libero e questo inizia subito a essere trasmesso. Nel frattempo, pervengono i pacchetti 2 e 3 che sono posti nelle rispettive code. Dopo il primo invio viene selezionato il pacchetto 3 che, nonostante sia arrivato dopo, ha una classe di priorità più alta di 2. Una volta terminata la trasmissione del pacchetto 3 il pacchetto 2 inizia a essere trasmesso e durante la trasmissione sopraggiunge il pacchetto 4 ad alta priorità.
 ###### Round Robin e Weighted Fair Queuing (WFQ)

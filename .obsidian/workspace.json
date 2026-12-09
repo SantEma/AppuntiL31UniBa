@@ -11,12 +11,14 @@
             "id": "3c58014c8815a548",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "Appunti definitivi/(AD) PrimoAnno - PrimoSemestre/AESO/1 - Introduzione.pdf"
+                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-file-text",
-              "title": "1 - Introduzione"
+              "icon": "lucide-file",
+              "title": "7 - Livello di rete"
             }
           }
         ]
@@ -78,7 +80,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "2413337e7f34b214",
@@ -156,7 +159,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Appunti definitivi/(AD) PrimoAnno - PrimoSemestre/AESO/1 - Introduzione.pdf",
+                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -184,27 +187,38 @@
       "bases:Crea nuova Base": false
     }
   },
-  "active": "ab83996f0563bfdd",
+  "active": "3c58014c8815a548",
   "lastOpenFiles": [
-    "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/Programmazione/Teoria/1 - Programmazione e problemi.md",
-    "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/Programmazione/Teoria",
-    "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/Programmazione/Teoria/2 - Fasi di costruzione di un programma.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/9 - Sicurezza, Firewall e Crittografia.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/5 - Livello di trasporto.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/8 - Livello data link.md",
-    "README.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/Laboratorio/6 - Applicazioni di rete.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/1 - Introduzione.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/2 - Boolean and Vector Space Retrival Models.md",
-    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3.3 - (Slide Esempi) Esempi di componenti per il testo.pdf",
-    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3.2 - (Slide Esempi) Finestra di Dialogo Person.pdf",
-    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3.1 - (Slide Esempi) Prima Applicazione in Java SWING.pdf",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3 - Java.pdf",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/2 - Il paradigma Orientato agli Oggetti.pdf",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/1.2 - Esercitazione specifiche algebriche.pdf",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/1.1 - (Slide Esempi) Paradigmi di programmazione e astrazione.pdf",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/1 - Paradigmi di Programmazione e Astrazione.pdf",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Ingegneria del software/12 - Testing.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Ingegneria del software/11 - Manutenzione.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Ingegneria del software/10 - OO Design.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Ingegneria del software/9 - System design.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Ingegneria del software/8 - Analisi dei requisiti.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/Tracce/Tracce ricevimento/WhatsApp Image 2026-01-26 at 12.17.54 (3).jpeg",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/Tracce/Tracce ricevimento/WhatsApp Image 2026-01-26 at 12.17.54 (2).jpeg",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/Tracce/Tracce ricevimento/WhatsApp Image 2026-01-26 at 12.17.54 (1).jpeg",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/Tracce/Tracce ricevimento/WhatsApp Image 2026-01-26 at 12.17.54.jpeg",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/Tracce/Tracce ricevimento/WhatsApp Image 2026-01-26 at 12.17.53 (5).jpeg",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/Tracce/Tracce ricevimento/WhatsApp Image 2026-01-26 at 12.17.53 (4).jpeg",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/Tracce/Tracce ricevimento/WhatsApp Image 2026-01-26 at 12.17.53 (3).jpeg",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/Tracce/Tracce ricevimento/WhatsApp Image 2026-01-26 at 12.17.53 (2).jpeg",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/Tracce/Tracce ricevimento/WhatsApp Image 2026-01-26 at 12.17.53 (1).jpeg",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/Tracce/Tracce ricevimento/WhatsApp Image 2026-01-26 at 12.17.53.jpeg",
+    "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/Programmazione/Teoria/1 - Programmazione e problemi.md",
+    "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/Programmazione/Teoria/2 - Fasi di costruzione di un programma.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/9 - Sicurezza, Firewall e Crittografia.md",
+    "README.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/Laboratorio/6 - Applicazioni di rete.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/1 - Introduzione.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/2 - Boolean and Vector Space Retrival Models.md",
     "Appunti definitivi/(AD) PrimoAnno - SecondoSemestre/Inglese/README.md",
     "Appunti temporanei/(AT) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3 - Java.md",
     "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/AESO/1 - Introduzione.md",
@@ -213,7 +227,6 @@
     "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/AESO/8 - Thread, SMP e Microkernel.md",
     "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/AESO/11 - Gestione della memoria centrale.md",
     "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/AESO/12 - File System.md",
-    "Appunti temporanei/(AT) SecondoAnno - SecondoSemestre/ImmaginInutili/6 - JAVA - Stringhe e numeri_2.png",
     "Appunti temporanei/(AT) SecondoAnno - PrimoSemestre/Basi di Dati/1 - Introduzione.md",
     "Appunti temporanei/(AT) SecondoAnno - PrimoSemestre/ASD/1 - Algoritmi e Programmi.md",
     "Appunti temporanei/(AT) SecondoAnno - PrimoSemestre/ASD/2 - Algebra.md",
@@ -222,15 +235,6 @@
     "Appunti temporanei/(AT) PrimoAnno - SecondoSemestre/Laboratorio di Informatica/Esercizi Laboratorio di Informatica/Esercizio BMI con sentinella.md",
     "Appunti temporanei/(AT) PrimoAnno - SecondoSemestre/Linguaggi di programmazione/LDP-Flashcards.md",
     "Appunti temporanei/(AT) PrimoAnno - SecondoSemestre/Linguaggi di programmazione/6 - Automi a stati finiti (deterministici e non deterministici).md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261209161754.png",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261207171249.png",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261207165717.png",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261207171139.png",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261207171100.png",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261207170943.png",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261207170902.png",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261207165901.png",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261204174856.png",
     "Senza nome.canvas"
   ]
 }
