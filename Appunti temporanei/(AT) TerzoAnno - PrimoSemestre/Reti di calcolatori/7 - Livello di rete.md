@@ -135,7 +135,7 @@ La presenza di code alle porte di ingresso introduce un fenomeno particolarmente
 Il meccanismo possiamo vederlo tramite uno switch dotato di tre porte di ingresso e tre porte di uscita:
 
 > [!info] Blocco in testa (HOL) alla coda di input di uno switch
-> ![[Pasted image 20261207165901.png]
+> ![[Pasted image 20261207165901.png]]
 > All'istante $t$, sia in testa alla porta di ingresso superiore sia in testa alla porta di ingresso inferiore è presente un datagramma destinato alla porta di uscita superiore.
 > A causa della contesa sulla porta di uscita superiore, la struttura di commutazione può trasferire un solo datagramma, ad esempio quello della porta di ingresso superiore, bloccando l'altro nella coda inferiore. Un intervallo di tempo di pacchetto più tardi, il datagramma che si trova immediatamente dietro a quello bloccato nella coda inferiore (evidenziato in verde nelle slide e in grigio chiaro nel testo) subisce il blocco HOL: pur dovendo raggiungere la porta di uscita inferiore, che è libera e priva di contese, rimane fermo in coda in attesa che il pacchetto davanti a lui venga finalmente commutato. A causa di questo fenomeno, le prestazioni delle code di ingresso subiscono una forte degradazione, al punto che il throughput utilizzabile raggiunge soltanto il 58 percento della capacità complessiva. Per questa ragione, i router moderni sono progettati per evitare la formazione di code in ingresso, cosicché i fenomeni di accodamento e di perdita si concentrano prevalentemente alle porte di uscita.
 ##### Accodamento in uscita
