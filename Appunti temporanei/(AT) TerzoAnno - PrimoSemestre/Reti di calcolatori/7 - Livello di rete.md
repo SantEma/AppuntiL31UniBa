@@ -200,5 +200,7 @@ Trattiamo più in fondo il protocollo di Internet (IP, Internet Protocol).
 Esistono attualmente due versioni di IP, 
 1. IPv4: prima versione di IP
 2. IPv6, seconda versione di IP, intesa per sostituire la prima
+### IPv4
+#### Formato dei datagrammi IPv4
 # Il piano di controllo
 [da finire]
