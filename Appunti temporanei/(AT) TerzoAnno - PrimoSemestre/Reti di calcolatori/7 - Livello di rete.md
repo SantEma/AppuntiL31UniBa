@@ -165,6 +165,7 @@ Secondo questo modello, tutti i pacchetti che giungono al buffer di uscita confl
 
 > [!info] Modello coda FIFO 
 > ![[Pasted image 20261207170943.png]]
+> Le frecce numerate in alto indicano l’ordine di arrivo dei pacchetti, con il numero che indica l’ordine con cui il pacchetto è arrivato, quelle in basso mostrano la sequenza con cui i pacchetti sono trasmessi. L’intervallo durante il quale un pacchetto viene trasmesso (riceve il servizio) è contrassegnato dal rettangolo ombreggiato fra le due linee orizzontali. Dato che lo scheduling segue la strategia FIFO, cioè i pacchetti vengono inviati nello stesso ordine in cui sono arrivati, dopo la partenza del quarto pacchetto il collegamento resta inattivo fino all’arrivo del quinto.
 ###### Code con priorità
 Nello scheduling basato su **code con priorità**, i pacchetti in arrivo alla porta di uscita vengono suddivisi in classi di traffico differenti in base ai campi dell'intestazione e ciascuna classe viene associata a una propria coda e a un determinato livello di priorità. 
 
@@ -175,6 +176,7 @@ Lo schedulatore seleziona sempre il prossimo pacchetto da trasmettere prelevando
 
 > [!info] Operazioni di coda con priorità
 > ![[Pasted image 20261207171139.png]]
+> La figura mostra una coda con due classi di priorità; alla più alta appartengono i pacchetti 1, 3 e 4, mentre 2 e 5 appartengono alla classe con bassa priorità. Quando giunge il pacchetto 1, il collegamento è libero e questo inizia subito a essere trasmesso. Nel frattempo, pervengono i pacchetti 2 e 3 che sono posti nelle rispettive code. Dopo il primo invio viene selezionato il pacchetto 3 che, nonostante sia arrivato dopo, ha una classe di priorità più alta di 2. Una volta terminata la trasmissione del pacchetto 3 il pacchetto 2 inizia a essere trasmesso e durante la trasmissione sopraggiunge il pacchetto 4 ad alta priorità.
 ###### Round Robin e Weighted Fair Queuing (WFQ)
 Anche nella disciplina **Round Robin (RR)** i datagrammi vengono classificati e inseriti in code distinte per classe di traffico, ma senza imporre una rigida priorità assoluta di servizio. Lo schedulatore adotta invece un'alternanza ciclica a rotazione, trasmettendo a turno un datagramma da ciascuna coda: nella forma più semplice con due classi, viene inviato prima un pacchetto della classe 1, poi uno della classe 2, quindi nuovamente uno della classe 1 e così via. Nella sua versione più diffusa, detta **modalità conservativa** (work-conserving round robin), il collegamento non rimane mai inattivo fintanto che vi sono pacchetti in attesa di una qualsiasi classe, per cui, se al proprio turno la coda di una classe risulta vuota, lo schedulatore controlla e serve immediatamente quella successiva.
 
