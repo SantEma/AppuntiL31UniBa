@@ -1,10 +1,9 @@
-# Il piano dei dati
-## Introduzione
+# Introduzione
 Il ruolo principale del livello di rete è quello di trasferire pacchetti da un host a un altro. Per fare questo è possibile identificare due importanti funzioni:
-- **Inoltro (forwarding)**: quando un router riceve un pacchetto, lo deve trasferire sull’appropriato collegamento di uscita.
-- **Instradamento (routing)**: il livello di rete deve determinare il percorso che i pacchetti devono seguire tramite algoritmi di instradamento (algoritmi di routing).
+- **Inoltro (forwarding)**: quando un router riceve un pacchetto, lo deve trasferire sull’appropriato collegamento di uscita. Questa funzione è implementata nel piano dati.
+- **Instradamento (routing)**: il livello di rete deve determinare il percorso che i pacchetti devono seguire tramite algoritmi di instradamento (algoritmi di routing). Questa funzione è implementata nel piano di controllo di rete.
 
-Con **inoltro** quindi faremo riferimento all'azione locale con cui il router trasferisce i pacchetti da un’interfaccia di ingresso a quella di uscita. Poiché l’inoltro avviene su scala temporale molto piccola, dell’ordine di pochi nanosecondi, è usualmente implementato in hardware. Con instradamento **indicheremo**, invece, il processo globale di rete che determina i percorsi dei pacchetti nel loro viaggio dalla sorgente alla destinazione.
+Con **inoltro** quindi faremo riferimento all'azione locale con cui il router trasferisce i pacchetti da un’interfaccia di ingresso a quella di uscita. Poiché l’inoltro avviene su scala temporale molto piccola, dell’ordine di pochi nanosecondi, è usualmente implementato in hardware. Con **instradamento** indicheremo, invece, il processo globale di rete che determina i percorsi dei pacchetti nel loro viaggio dalla sorgente alla destinazione.
 
 Per inoltrare i pacchetti, i router estraggono da uno o più campi dell’intestazione (per esempio il campo Indirizzo di destinazione) i loro valori che utilizzano come indice nella **tabella di inoltro** (tabella di forwarding o forwarding table), un elemento chiave di qualsiasi router. Il risultato indica a quale interfaccia di uscita il pacchetto debba essere diretto.
 ### Modelli di servizio del livello di rete
@@ -12,10 +11,11 @@ Il livello di rete può offrire diversi servizi opzionali, tra cui:
 - **Consegna garantita**: questo servizio assicura che il pacchetto giunga, prima o poi, alla propria destinazione. 
 - **Consegna garantita con ritardo limitato**: questo servizio non solo garantisce la consegna del pacchetto, ma anche il rispetto di un limite di ritardo specificato (per esempio, 100 ms). 
 - **Consegna ordinata**: questo servizio garantisce che i pacchetti giungano alla destinazione nell’ordine in cui sono stati inviati. 
-- **Banda minima garantita**: questo servizio a livello di rete emula il comportamento di un collegamento trasmissivo con bit rate specificato (per esempio, 1 Mbps) tra host di invio e di destinazione, anche se l’effettivo percorso endto-end può attraversare diversi collegamenti fisici. Finché l’host di invio trasmette bit (sotto forma di pacchetti) a una velocità inferiore al bit rate specificato, non si verifica perdita di pacchetti.
-- **Servizi di sicurezza**: il livello di rete dell’host sorgente può cifrare tutti i datagrammi inviati; il livello di rete nell’host di destinazione ha il compito di decifrarli. Con questo tipo di servizio, la riservatezza viene fornita a tutti i segmenti del livello di trasporto. 
+- **Banda minima garantita**: questo servizio a livello di rete emula il comportamento di un collegamento trasmissivo con bit rate specificato (per esempio, 1 Mbps) tra host di invio e di destinazione, anche se l’effettivo percorso end-to-end può attraversare diversi collegamenti fisici. Finché l’host di invio trasmette bit (sotto forma di pacchetti) a una velocità inferiore al bit rate specificato, non si verifica perdita di pacchetti.
+- **Servizi di sicurezza**: il livello di rete dell’host sorgente può cifrare tutti i datagrammi inviati; il livello di rete nell'host di destinazione ha il compito di decifrarli. Con questo tipo di servizio, la riservatezza viene fornita a tutti i segmenti del livello di trasporto. 
 
-Il livello di rete di Internet mette a disposizione un solo servizio, noto come servizio **best-effort**, ossia “col massimo impegno possibile”. Con questo servizio, non c’è garanzia che i pacchetti vengano ricevuti nell’ordine in cui sono stati inviati, così come non è garantita la loro eventuale consegna. Non c’è garanzia sul ritardo end-to-end, così come non c’è garanzia su una larghezza di banda minima garantita.
+Il livello di rete di Internet mette a disposizione un solo servizio, noto come servizio **best-effort**, ossia “col massimo impegno possibile”. Con questo servizio, non c’è garanzia che i pacchetti vengano ricevuti nell'ordine in cui sono stati inviati, così come non è garantita la loro eventuale consegna. Non c’è garanzia sul ritardo end-to-end, così come non c’è garanzia su una larghezza di banda minima garantita.
+# Il piano dei dati
 ## Funzionalità e topologia di un router
 > [!info] Architettura di un router
 > ![[Pasted image 20261202193622.png]]
@@ -166,7 +166,6 @@ Nello scheduling basato su **code con priorità**, i pacchetti in arrivo alla po
 > [!info] Modello di coda con priorità generale
 > ![[Pasted image 20261207171100.png]]
 
-
 Lo schedulatore seleziona sempre il prossimo pacchetto da trasmettere prelevandolo dalla coda appartenente alla classe più prioritaria tra quelle non vuote. Di conseguenza, i datagrammi appartenenti a una classe a priorità inferiore (come il traffico web HTTP) vengono trasmessi sul collegamento soltanto dopo che le code delle classi a priorità superiore (come il traffico audio o VoIP, più sensibile al ritardo) si sono completamente svuotate.
 
 > [!info] Operazioni di coda con priorità
@@ -178,13 +177,12 @@ Una generalizzazione del Round Robin ampiamente impiegata nei router reali è l'
 > [!info] Accodamento equo ponderato (WFQ)
 > ![[Pasted image 20261207171249.png]]
 
-Come nel Round Robin, i pacchetti in arrivo vengono classificati, inseriti nella coda della rispettiva classe e serviti in modo ciclico e conservativo, spostandosi immediatamente alla classe successiva quando una coda risulta vuota. La differenza sostanziale consiste nell'assegnazione di un **peso** $w_i$ a ciascuna classe $i$: in questo modo le diverse classi non ricevono necessariamente la medesima quota di servizio, ma ottengono una frazione della banda del collegamento proporzionale al proprio peso. In particolare, a ogni classe $i$ viene garantita una porzione della larghezza di banda almeno pari a:
+Come nel Round Robin, i pacchetti in arrivo vengono classificati, inseriti nella coda della rispettiva classe e serviti in modo ciclico e conservativo, spostandosi immediatamente alla classe successiva quando una coda risulta vuota. La differenza sostanziale consiste nell'assegnazione di un **peso** $w_i$ a ciascuna classe $i$, in questo modo le diverse classi non ricevono necessariamente la medesima quota di servizio, ma ottengono una frazione della banda del collegamento proporzionale al proprio peso. In particolare, a ogni classe $i$ viene garantita una porzione della larghezza di banda almeno pari a:
 
 $$R \cdot \frac{w_i}{\sum_j w_j}$$
 
 dove $R$ rappresenta il tasso trasmissivo del collegamento e la somma al denominatore raccoglie i pesi delle classi considerate. Grazie a questo meccanismo, WFQ consente di ripartire in modo flessibile e controllato la banda tra le classi di traffico favorendone l'isolamento, e si riconduce esattamente al comportamento del Round Robin nel caso particolare in cui tutte le classi possiedano lo stesso peso.
 ## Protocollo IP
-Nel livello di rete, ci basiamo sul famoso proto
 
 # Il piano di controllo
 [da finire]
