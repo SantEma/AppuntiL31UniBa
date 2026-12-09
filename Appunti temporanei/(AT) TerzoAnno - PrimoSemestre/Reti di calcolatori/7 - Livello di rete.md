@@ -87,7 +87,6 @@ In questo schema assume un ruolo cruciale la **rotta di default** (**default rou
 Consideriamo una topologia lineare composta da quattro reti IP collegate in serie attraverso tre router, denominati da sinistra a destra R2, R1 e R3.
 ![[Pasted image 20261203171747.png]]
 La prima rete, `30.0.0.0/8`, è connessa tramite il router R2 (avente indirizzi `30.0.0.7` e `40.0.0.7`) alla rete `40.0.0.0/8`. Il router centrale R1 collega la rete `40.0.0.0/8`, sulla quale si affaccia con l'interfaccia `IF1` (`40.0.0.8/8`), alla rete `128.1.0.0/16`, raggiunta tramite l'interfaccia `IF0` (`128.1.0.8/16`). Infine, il router R3 interconnette la rete `128.1.0.0/16`, tramite l'interfaccia `IF1` (`128.1.0.9/16`), con la rete di destinazione finale `192.4.10.0/24`, alla quale è direttamente attestato mediante l'interfaccia `IF0` (`192.4.10.9/24`). Si supponga ora che un datagramma $D$ con indirizzo IP di destinazione `192.4.10.3` attraversi R1 e successivamente R3.
-
 ###### Inoltro presso il router R1
 Il router R1 riceve sull'interfaccia `IF1` (`40.0.0.8`) il datagramma $D$ destinato a `192.4.10.3` e consulta la propria tabella di routing, comprensiva della rotta di default verso R2 (`40.0.0.7`):
 
