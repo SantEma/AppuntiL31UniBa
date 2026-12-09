@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/2 - Boolean and Vector Space Retrival Models.md",
+                "file": "README.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2 - Boolean and Vector Space Retrival Models"
+              "title": "README"
             }
           }
         ]
@@ -158,7 +158,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/2 - Boolean and Vector Space Retrival Models.md",
+                "file": "README.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -188,7 +188,11 @@
   },
   "active": "3c58014c8815a548",
   "lastOpenFiles": [
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/8 - Livello data link.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/Laboratorio/6 - Applicazioni di rete.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/1 - Introduzione.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/2 - Boolean and Vector Space Retrival Models.md",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3.3 - (Slide Esempi) Esempi di componenti per il testo.pdf",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3.2 - (Slide Esempi) Finestra di Dialogo Person.pdf",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3.1 - (Slide Esempi) Prima Applicazione in Java SWING.pdf",
@@ -221,10 +225,6 @@
     "Appunti temporanei/(AT) PrimoAnno - SecondoSemestre/Linguaggi di programmazione/3 - Linguaggi liberi e dipendenti da contesto.md",
     "Appunti temporanei/(AT) PrimoAnno - SecondoSemestre/Linguaggi di programmazione/1 - Introduzione ai linguaggi di programmazione ed alla teoria dei linguaggi formali.md",
     "Appunti temporanei/(AT) PrimoAnno - SecondoSemestre/Laboratorio di Informatica/10 - Argomenti Avanzati.md",
-    "Appunti temporanei/(AT) PrimoAnno - SecondoSemestre/Laboratorio di Informatica/9 - Algoritmi Fondamentali.md",
-    "Appunti temporanei/(AT) PrimoAnno - SecondoSemestre/Laboratorio di Informatica/8 - Documentazione del software.md",
-    "Appunti temporanei/(AT) PrimoAnno - SecondoSemestre/Laboratorio di Informatica/7 - Debugging.md",
-    "Appunti temporanei/(AT) PrimoAnno - SecondoSemestre/Laboratorio di Informatica/6 - Testing.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261209161754.png",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261207171249.png",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261207165717.png",

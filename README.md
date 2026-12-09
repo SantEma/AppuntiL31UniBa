@@ -12,7 +12,7 @@ Per realizzare questi appunti utilizzo i seguenti plugin:
 **Attenzione**:
 - Le sintassi LaTeX potrebbero non vedersi correttamente su GitHub, in quel caso aprirli con Obsidian
 - **I PDF potrebbero non essere caricati subito**, se notate che comunque i file Markdown non sono modificati da tempo potreste tranquillamente seguire quelli.
-- Con questa repository non si intende sostituire completamente i libri di testo ma di estrarre il contenuto principale (e molte volte anche approfondimenti importanti e interessanti) di un corso. Anche se molte informazioni sono prese dai libri di testo, se possibile integrate con questi ultimi. **Non do nessuna garanzia su questi appunti e non li consiglio come unica fonte di informazioni**
+- Con questa repository non si intende sostituire completamente i libri di testo ma di estrarre il contenuto principale (e molte volte anche approfondimenti importanti e interessanti) di un corso. Anche se molte informazioni sono prese dai libri di testo, se possibile integrate con questi ultimi e affidatevi alle dispense relegate dal professore. **Non do nessuna garanzia su questi appunti e non li consiglio come unica fonte di informazioni**
 
 Per favore, nel caso troviate problemi nei file (errori di battitura, concettuali o qualunque altra cosa) potreste:
 1. Fare una pull request specificando dove gli errori sono presenti e aggiustarli (consigliato)
