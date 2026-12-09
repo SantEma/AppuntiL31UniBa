@@ -201,16 +201,12 @@ Esistono attualmente due versioni di IP,
 1. IPv4: prima versione di IP
 2. IPv6, seconda versione di IP, intesa per sostituire la prima
 ### IPv4
-
 Il protocollo Internet (**IP, Internet Protocol**) fornisce un servizio di consegna di tipo **best-effort** per trasportare i datagrammi dalla sorgente alla destinazione, indipendentemente dalla presenza e dalla tipologia delle reti intermedie attraversate lungo il percorso. IP è un protocollo **non orientato alla connessione**, in quanto ogni datagramma contiene al proprio interno gli indirizzi di sorgente e di destinazione e può seguire un percorso diverso dagli altri, ed è **non affidabile**, poiché non garantisce che i datagrammi arrivino a destinazione né che giungano nell'ordine in cui sono stati trasmessi. La versione storicamente più diffusa è **IPv4**, basata su indirizzi a 32 bit, affiancata dalla versione più recente **IPv6**, che adotta indirizzi a 128 bit.
-
 #### Formato dei datagrammi IPv4
-
 > [!info] Formato dei datagrammi IPv4
 > ![[Pasted image 20261209172816.png]]
 
 I campi che compongono un datagramma IPv4 sono i seguenti:
-
 - **Numero di versione** (version number): questi 4 bit specificano la versione del protocollo IP del datagramma (valore 4 per IPv4) e consentono al router di interpretarne correttamente il formato;
 - **Lunghezza dell'intestazione** (header length): poiché un datagramma IPv4 può contenere un numero variabile di opzioni incluse nell'intestazione, questi 4 bit indicano la dimensione dell'intestazione stessa (espressa in parole da 32 bit) e permettono di stabilire dove iniziano effettivamente i dati. La maggior parte dei datagrammi IPv4 non include opzioni, pertanto l'intestazione tipica misura 20 byte (mentre con le opzioni può raggiungere un massimo di 60 byte);
 - **Tipo di servizio** (TOS, type of service): questi bit sono stati introdotti nell'intestazione IPv4 per distinguere differenti tipologie di datagrammi, ad esempio quelli che richiedono basso ritardo, elevato throughput o maggiore affidabilità, consentendo di separare il traffico in tempo reale (come la telefonia) da altro traffico (come FTP). Lo specifico livello di servizio è gestito dall'amministratore del router; inoltre, due bit di questo campo sono impiegati per la notifica esplicita di congestione (ECN);
