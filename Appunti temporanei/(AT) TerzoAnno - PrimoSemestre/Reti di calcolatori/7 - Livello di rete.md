@@ -180,6 +180,10 @@ Lo schedulatore seleziona sempre il prossimo pacchetto da trasmettere prelevando
 ###### Round Robin e Weighted Fair Queuing (WFQ)
 Anche nella disciplina **Round Robin (RR)** i datagrammi vengono classificati e inseriti in code distinte per classe di traffico, ma senza imporre una rigida priorità assoluta di servizio. Lo schedulatore adotta invece un'alternanza ciclica a rotazione, trasmettendo a turno un datagramma da ciascuna coda: nella forma più semplice con due classi, viene inviato prima un pacchetto della classe 1, poi uno della classe 2, quindi nuovamente uno della classe 1 e così via. Nella sua versione più diffusa, detta **modalità conservativa** (work-conserving round robin), il collegamento non rimane mai inattivo fintanto che vi sono pacchetti in attesa di una qualsiasi classe, per cui, se al proprio turno la coda di una classe risulta vuota, lo schedulatore controlla e serve immediatamente quella successiva.
 
+> [!info] Operazioni di una coda round robin con due classi
+> ![[Pasted image 20261209161754.png]]
+> Nello schema i pacchetti 1, 2 e 4 sono assegnati alla prima classe e gli altri alla seconda. Il pacchetto 1 inizia a essere trasmesso subito dopo il suo ingresso nel buffer. Nel frattempo sopraggiungono i pacchetti 2 e 3 che vengono posti nelle rispettive code. Terminato il primo invio, lo scheduling cerca un pacchetto del secondo gruppo e quindi trasmette quello contrassegnato con il numero 3; poi estrae il pacchetto 2 dalla coda della prima classe e lo invia. Terminata la trasmissione e non essendoci altri pacchetti del secondo gruppo viene immediatamente inviato il pacchetto 4.
+
 Una generalizzazione del Round Robin ampiamente impiegata nei router reali è l'**accodamento equo ponderato** (**WFQ, Weighted Fair Queuing**).
 > [!info] Accodamento equo ponderato (WFQ)
 > ![[Pasted image 20261207171249.png]]
