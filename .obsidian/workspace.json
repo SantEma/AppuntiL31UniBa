@@ -11,12 +11,14 @@
             "id": "3c58014c8815a548",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/8 - Basi di dati sematiche.pdf"
+                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/2 - Boolean and Vector Space Retrival Models.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-file-text",
-              "title": "8 - Basi di dati sematiche"
+              "icon": "lucide-file",
+              "title": "2 - Boolean and Vector Space Retrival Models"
             }
           }
         ]
@@ -156,7 +158,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/8 - Basi di dati sematiche.pdf",
+                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/2 - Boolean and Vector Space Retrival Models.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -186,18 +188,18 @@
   },
   "active": "3c58014c8815a548",
   "lastOpenFiles": [
-    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/Domande esame (possibili) + schema per esercitazione.pdf",
-    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/8 - Basi di dati sematiche.pdf",
-    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/ASD/Esempio di prova d'esame.pdf",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/1 - Introduzione.md",
+    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3.3 - (Slide Esempi) Esempi di componenti per il testo.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3.2 - (Slide Esempi) Finestra di Dialogo Person.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3.1 - (Slide Esempi) Prima Applicazione in Java SWING.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3 - Java.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/2 - Il paradigma Orientato agli Oggetti.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/1.2 - Esercitazione specifiche algebriche.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/1.1 - (Slide Esempi) Paradigmi di programmazione e astrazione.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/1 - Paradigmi di Programmazione e Astrazione.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Ingegneria del software/12 - Testing.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Ingegneria del software/11 - Manutenzione.pdf",
     "Appunti definitivi/(AD) PrimoAnno - SecondoSemestre/Inglese/README.md",
-    "Appunti definitivi/(AD) PrimoAnno - SecondoSemestre/Inglese/INGLESE ESAME 7.pdf",
-    "Appunti definitivi/(AD) PrimoAnno - SecondoSemestre/Inglese/INGLESE ESAME 6.pdf",
-    "Appunti definitivi/(AD) PrimoAnno - SecondoSemestre/Inglese/INGLESE ESAME 5.pdf",
-    "Appunti definitivi/(AD) PrimoAnno - SecondoSemestre/Inglese/INGLESE ESAME 4.pdf",
-    "Appunti definitivi/(AD) PrimoAnno - SecondoSemestre/Inglese/INGLESE ESAME 3.pdf",
-    "Appunti definitivi/(AD) PrimoAnno - SecondoSemestre/Inglese/INGLESE ESAME 2.pdf",
-    "Appunti definitivi/(AD) PrimoAnno - SecondoSemestre/Inglese/INGLESE ESAME  1.pdf",
-    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Calcolo Numerico/EsameCovino/COVINO ESAME DOMANDE.pdf",
     "Appunti temporanei/(AT) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3 - Java.md",
     "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/AESO/1 - Introduzione.md",
     "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/AESO/9 - Concorrenza, Mutua Esclusione e Sincronizzazione OK.md",
