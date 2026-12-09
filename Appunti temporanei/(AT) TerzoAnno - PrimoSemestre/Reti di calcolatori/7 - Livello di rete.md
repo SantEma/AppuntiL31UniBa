@@ -249,7 +249,7 @@ Da tale relazione si ricava il valore standard del **TCP MSS (Maximum Segment Si
 $$\text{TCP MSS} = 1500 - 20 - 20 = 1460\text{ byte}$$
 
 Negoziare opportunamente il valore di MSS durante l'instaurazione della connessione TCP permette agli host di generare segmenti che producono datagrammi IP già compatibili con l'MTU della rete locale, evitando la frammentazione sul primo collegamento.
-#### Path MTU Discovery (PMTUD)
+##### Path MTU Discovery (PMTUD)
 Nonostante IPv4 supporti la frammentazione nei router intermedi, nella pratica moderna si cerca di evitarla il più possibile. La frammentazione introduce infatti un carico computazionale aggiuntivo sia sui router (costretti a suddividere il pacchetto, creare nuove intestazioni e ricalcolare i checksum) sia sugli host di destinazione (chiamati a bufferizzare e riassemblare i frammenti), amplifica l'effetto delle perdite di rete, poiché lo smarrimento di un singolo frammento rende inutilizzabile l'intero datagramma originale e impone la ritrasmissione dell'intero segmento a livello di trasporto, ed espone a problematiche di gestione e filtraggio del traffico.
 
 Per prevenire la frammentazione lungo l'intero cammino tra sorgente e destinazione, anche in presenza di collegamenti intermedi con MTU inferiore a quella della rete locale, gli host ricorrono al meccanismo di **Path MTU Discovery (PMTUD)**. L'obiettivo del PMTUD è scoprire dinamicamente la **Path MTU**, definita come il valore minimo tra le MTU di tutti i collegamenti attraversati lungo il percorso dalla sorgente alla destinazione.
