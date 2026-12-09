@@ -258,5 +258,6 @@ Il funzionamento del PMTUD si basa sull'uso combinato del flag **DF** dell'intes
 
 Alla ricezione del messaggio ICMP Tipo 3 Codice 4, l'host sorgente riduce la propria stima della Path MTU al valore segnalato dal router, adegua di conseguenza la dimensione massima dei datagrammi trasmessi (e quindi il TCP MSS effettivo) e ritrasmette i dati in pacchetti più piccoli, continuando a mantenere `DF = 1`. Qualora lungo la parte restante del percorso sia presente un ulteriore collegamento con MTU ancora minore, il meccanismo si ripete fino a convergere alla minima MTU dell'intero cammino, consentendo la consegna dei datagrammi senza alcuna frammentazione. Poiché i percorsi di rete possono variare dinamicamente nel tempo, la sorgente può inoltre tentare periodicamente di inviare pacchetti più grandi per verificare se la Path MTU del percorso corrente sia aumentata.
 #### Indirizzamento IPv4
+[da finire]
 # Il piano di controllo
 [da finire]
