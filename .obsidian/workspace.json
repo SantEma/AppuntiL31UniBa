@@ -187,7 +187,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -202,11 +203,12 @@
   },
   "active": "9bff0bfc1d7ca74c",
   "lastOpenFiles": [
-    "Pasted image 20261210184552.png",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7.1 - Esercizi sul livello di rete.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261210185050.png",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261210184552.png",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/6 - Applicazioni di rete.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/5 - Livello di trasporto.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7.1 - Esercizi sul livello di rete.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/3 - Web.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/2 - Architettura a livelli.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/1 - Introduzione.md",
@@ -220,7 +222,6 @@
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261209184234.png",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261209184000.png",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/8 - Livello data link.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261209172816.png",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/4 - DNS.md",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3 - Java.pdf",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/2 - Il paradigma Orientato agli Oggetti.pdf",
@@ -232,7 +233,6 @@
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Ingegneria del software/10 - OO Design.pdf",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Ingegneria del software/9 - System design.pdf",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Ingegneria del software/8 - Analisi dei requisiti.pdf",
-    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Basi di Dati/Tracce/Tracce ricevimento/WhatsApp Image 2026-01-26 at 12.17.54 (3).jpeg",
     "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/Programmazione/Teoria/1 - Programmazione e problemi.md",
     "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/Programmazione/Teoria/2 - Fasi di costruzione di un programma.md",
     "README.md",

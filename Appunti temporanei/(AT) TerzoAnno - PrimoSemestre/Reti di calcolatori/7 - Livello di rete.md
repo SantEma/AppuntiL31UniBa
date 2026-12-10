@@ -423,6 +423,9 @@ IPv6 nasce come risposta all'esaurimento dello spazio di indirizzamento di IPv4.
 Per rispondere in modo definitivo al problema della scarsità, IPv6 estende la lunghezza degli indirizzi da 32 a 128 bit, portando lo spazio di indirizzamento complessivo a $2^{128}$ combinazioni distinte (circa $3,4 \times 10^{38}$ indirizzi). Tale dimensione rende lo spazio virtualmente inesauribile, consentendo di assegnare un indirizzo globalmente univoco a ogni dispositivo senza dover ricorrere necessariamente a meccanismi di traduzione come il NAT. Oltre ad ampliare la capacità di indirizzamento, i progettisti colsero l'occasione per snellire il formato dell'intestazione sulla base dell'esperienza accumulata con IPv4, al fine di velocizzare l'elaborazione hardware presso i router.
 #### Formato dei datagrammi IPv6
 
+> [!info] Formato dei datagrammi IPv6
+> ![[Pasted image 20261210185050.png]]
+
 
 # Il piano di controllo
 [da finire]
