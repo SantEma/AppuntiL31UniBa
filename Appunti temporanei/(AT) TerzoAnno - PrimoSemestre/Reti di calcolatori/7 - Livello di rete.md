@@ -333,6 +333,22 @@ Un ruolo di particolare rilievo spetta agli indirizzi di **broadcast**, impiegat
 Altri indirizzi speciali che troviamo sono:
 - `0.0.0.0` (tutti i 32 bit a 0): identifica "questo host sulla rete corrente" e viene utilizzato come indirizzo sorgente da un host privo di indirizzo IP durante il bootstrap (oltre a rappresentare, nella forma `0.0.0.0/0`, la rotta di default nelle tabelle di instradamento);
 - **Indirizzo di loopback** `127.0.0.0/8` (`127.x.x.x`, con `127.0.0.1` come valore convenzionale più diffuso): qualunque datagramma inviato verso un indirizzo di loopback non viene mai immesso sul mezzo fisico esterno, ma viene reindirizzato internamente dal software di rete allo stesso host mittente, risultando indispensabile per collaudare lo stack TCP/IP locale e far comunicare processi residenti sulla medesima macchina
+#### Ottenimento di un indirizzo IPv4
+Quando un'organizzazione (come un'azienda o un'università) necessita di un blocco di indirizzi IP da distribuire sulle proprie sottoreti interne, si rivolge in primo luogo al proprio **ISP (Internet Service Provider)**, il quale le assegna una porzione contigua ricavata dal blocco più ampio di cui dispone. 
 
+> [!example] Esempio di assegnazione di porzione
+> Prendiamo un ISP a cui sia stato assegnato il blocco `200.23.16.0/20`, questo può suddividerlo in otto blocchi `/23` contigui e allocarne uno a ciascuna delle organizzazioni clienti, mantenendo così la coerenza gerarchica necessaria al supernetting.
+
+A monte degli ISP, la gestione e il coordinamento globale dello spazio di indirizzamento IP fanno capo a **ICANN (Internet Corporation for Assigned Names and Numbers)**, un'organizzazione internazionale senza scopo di lucro incaricata non solo dell'allocazione degli indirizzi IP, ma anche della gestione dei server root del DNS, dell'assegnazione dei nomi di dominio e della risoluzione delle relative controversie. Sotto il coordinamento di ICANN opera **IANA (Internet Assigned Numbers Authority)**, l'autorità che amministra materialmente il pool globale degli indirizzi IP (oltre ai numeri di Autonomous System e ai parametri standard dei protocolli Internet).
+
+IANA non distribuisce direttamente i blocchi di indirizzi ai singoli ISP o alle organizzazioni finali, bensì delega grandi porzioni dello spazio di indirizzamento a cinque registri regionali denominati **RIR (Regional Internet Registries)**, ciascuno competente per una specifica macro-area geografica. I RIR gestiscono le politiche di assegnazione nella propria regione e distribuiscono i blocchi di indirizzi agli ISP e ai registri locali (LIR, Local Internet Registries), i quali provvedono infine ad allocarli ai clienti finali.
+
+| RIR          | Nome esteso                                            | Area geografica di competenza                    |
+| :----------- | :----------------------------------------------------- | :----------------------------------------------- |
+| **RIPE NCC** | Réseaux IP Européens Network Coordination Centre       | Europa, Medio Oriente e parte dell'Asia centrale |
+| **ARIN**     | American Registry for Internet Numbers                 | Nord America e parte dei Caraibi                 |
+| **APNIC**    | Asia-Pacific Network Information Centre                | Asia e regione del Pacifico                      |
+| **LACNIC**   | Latin America and Caribbean Network Information Centre | America Latina e Caraibi                         |
+| **AfriNIC**  | African Network Information Centre                     | Continente africano                              |
 # Il piano di controllo
 [da finire]
