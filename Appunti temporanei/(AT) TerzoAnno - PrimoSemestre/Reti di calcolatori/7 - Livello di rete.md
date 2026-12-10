@@ -268,6 +268,9 @@ Gli indirizzi IPv4 non vengono assegnati in modo piatto e casuale, ma seguono un
 
 Questa organizzazione gerarchica risulta essenziale per la scalabilità di Internet, poiché consente ai router di inoltrare i datagrammi esaminando soltanto la parte di rete dell'indirizzo di destinazione e mantenendo nelle tabelle di inoltro una singola voce per intere reti, anziché una voce per ogni singolo host connesso al mondo.
 
+> [!example] Indirizzi delle interfacce e sottoreti
+> ![[Pasted image 20261210164345.png]]
+
 Poiché gli indirizzi IPv4 sono strutturati in modo gerarchico, tutte le interfacce appartenenti alla medesima porzione locale di rete condividono la stessa parte iniziale di bit. Nel linguaggio del protocollo IP, una **sottorete** (subnet) è definita come l'insieme di interfacce di dispositivi (host e router) che possiedono la medesima parte di rete nell'indirizzo IP e che sono in grado di raggiungersi fisicamente tra loro senza dover attraversare alcun router intermedio. 
 
 > [!example] Esempio di sottoreti
