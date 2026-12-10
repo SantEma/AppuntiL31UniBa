@@ -350,6 +350,7 @@ IANA non distribuisce direttamente i blocchi di indirizzi ai singoli ISP o alle 
 | **APNIC**    | Asia-Pacific Network Information Centre                | Asia e regione del Pacifico                      |
 | **LACNIC**   | Latin America and Caribbean Network Information Centre | America Latina e Caraibi                         |
 | **AfriNIC**  | African Network Information Centre                     | Continente africano                              |
+|              |                                                        |                                                  |
 #### Assegnazione automatica degli indirizzi ai client (DHCP)
 Mentre gli indirizzi dei router vengono solitamente configurati in modo manuale dall'amministratore di rete, la configurazione degli host avviene quasi sempre in maniera automatica tramite il **DHCP (Dynamic Host Configuration Protocol)**. DHCP consente a un dispositivo appena collegato a una rete di ricevere senza intervento manuale tutte le informazioni necessarie per operare, meritandosi la definizione di protocollo **plug-and-play** o **zero-conf**.
 
@@ -423,6 +424,8 @@ Pur permettendo agli operatori di prolungare la sopravvivenza di IPv4, il CGNAT 
 - Impedisce all'utente finale di utilizzare efficacemente il **DNAT (port forwarding)**. Anche configurando una regola di apertura delle porte sul proprio router domestico, nessun client su Internet può raggiungere direttamente l'indirizzo `100.64.x.x` dell'interfaccia WAN, poiché il traffico in ingresso si arresta sul gateway CGNAT controllato esclusivamente dall'ISP.
 - La condivisione dello stesso indirizzo IPv4 pubblico tra numerosi abbonati complica la tracciabilità a fini di sicurezza e di legge. L'ISP non può più identificare un utente solo mediante l'IP pubblico e la marca temporale, ma deve registrare o allocare in modo deterministico anche i blocchi di porte sorgente associati a ciascun cliente. 
 - La ripartizione delle porte disponibili riduce il numero massimo di connessioni simultanee apribili dal singolo utente, introduce possibili incompatibilità con protocolli VPN, applicazioni peer-to-peer e giochi online sensibili al doppio NAT, e comporta il rischio che eventuali blocchi o limitazioni imposti da servizi esterni a un indirizzo IP pubblico (a causa di abusi commessi da un singolo abbonato) colpiscano indistintamente tutti gli altri utenti che condividono il medesimo indirizzo pubblico dietro lo stesso CGNAT.
+### IPv6
+#### Formato dei datagrammi IPv6
 
 # Il piano di controllo
 [da finire]
