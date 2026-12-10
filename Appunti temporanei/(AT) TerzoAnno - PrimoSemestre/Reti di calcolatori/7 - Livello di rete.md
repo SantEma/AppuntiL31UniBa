@@ -333,7 +333,7 @@ Un ruolo di particolare rilievo spetta agli indirizzi di **broadcast**, impiegat
 Altri indirizzi speciali che troviamo sono:
 - `0.0.0.0` (tutti i 32 bit a 0): identifica "questo host sulla rete corrente" e viene utilizzato come indirizzo sorgente da un host privo di indirizzo IP durante il bootstrap (oltre a rappresentare, nella forma `0.0.0.0/0`, la rotta di default nelle tabelle di instradamento);
 - **Indirizzo di loopback** `127.0.0.0/8` (`127.x.x.x`, con `127.0.0.1` come valore convenzionale più diffuso): qualunque datagramma inviato verso un indirizzo di loopback non viene mai immesso sul mezzo fisico esterno, ma viene reindirizzato internamente dal software di rete allo stesso host mittente, risultando indispensabile per collaudare lo stack TCP/IP locale e far comunicare processi residenti sulla medesima macchina
-#### Ottenimento di un indirizzo IPv4
+##### Ottenimento di un indirizzo IPv4 
 Quando un'organizzazione (come un'azienda o un'università) necessita di un blocco di indirizzi IP da distribuire sulle proprie sottoreti interne, si rivolge in primo luogo al proprio **ISP (Internet Service Provider)**, il quale le assegna una porzione contigua ricavata dal blocco più ampio di cui dispone. 
 
 > [!example] Esempio di assegnazione di porzione
@@ -350,5 +350,6 @@ IANA non distribuisce direttamente i blocchi di indirizzi ai singoli ISP o alle 
 | **APNIC**    | Asia-Pacific Network Information Centre                | Asia e regione del Pacifico                      |
 | **LACNIC**   | Latin America and Caribbean Network Information Centre | America Latina e Caraibi                         |
 | **AfriNIC**  | African Network Information Centre                     | Continente africano                              |
+
 # Il piano di controllo
 [da finire]
