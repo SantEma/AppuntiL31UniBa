@@ -262,7 +262,7 @@ Un host dispone tipicamente di un solo collegamento verso la rete (o al più due
 
 Ogni indirizzo IPv4 ha una lunghezza fissa di 32 bit (equivalenti a 4 byte), il che mette a disposizione uno spazio teorico complessivo di $2^{32}$ indirizzi differenti (pari a 4.294.967.296, ovvero circa 4,3 miliardi di indirizzi). Per rendere più agevole la lettura e la configurazione da parte degli esseri umani, gli indirizzi IPv4 vengono abitualmente rappresentati mediante la **notazione decimale puntata** (dotted-decimal notation): i 32 bit dell'indirizzo sono suddivisi in quattro gruppi da 8 bit ciascuno (detti byte o ottetti), ogni ottetto viene convertito nel corrispondente numero decimale compreso tra 0 e 255, e i quattro numeri così ottenuti vengono separati da un punto. A titolo di esempio, l'indirizzo IPv4 `193.32.216.9` corrisponde alla sequenza binaria a 32 bit `11000001 00100000 11011000 00001001`, poiché 193 equivale in binario a `11000001`, 32 a `00100000`, 216 a `11011000` e 9 a `00001001`.
 
-Gli indirizzi IPv4 non vengono assegnati in modo piatto e casuale, ma seguono una struttura gerarchica: ogni indirizzo è idealmente suddiviso in due porzioni contigue. 
+Gli indirizzi IPv4 non vengono assegnati in modo piatto e casuale, ma seguono una struttura gerarchica, dove ogni indirizzo è idealmente suddiviso in due porzioni contigue:
 - La porzione più significativa (a sinistra) prende il nome di **identificatore di rete** (netid o prefisso di rete) e individua la specifica rete o sottorete alla quale l'interfaccia è collegata;
 - La porzione meno significativa (a destra) prende il nome di **identificatore di host** (hostid) e identifica univocamente la singola interfaccia all'interno di quella rete. 
 
