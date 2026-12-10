@@ -1,3 +1,8 @@
+
+> [!warning] Attenzione
+> Questa è una lezione di laboratorio, molto scarna di suo dalle slide. Ho fatto del mio meglio per riassumerla.
+> Se avete fatto già l'esonero (o se tu, che stai leggendo, sai che esiste un esonero nel tuo corso) vi consiglio di saltare completamente questo appunto
+
 Un'applicazione di rete, definita anche applicazione distribuita, ha lo scopo di fornire o realizzare un servizio destinato a un utente finale ed è costituita da più programmi in esecuzione, ovvero processi, che operano su host diversi. All'interno della comunicazione si distinguono due ruoli fondamentali: il **client**, ossia il processo che dà inizio alla comunicazione, e il **server**, ossia il processo che rimane in attesa di essere contattato.
 
 Nel contesto specifico di un'applicazione Internet, i processi comunicano sfruttando i servizi di trasporto messi a disposizione da Internet, vale a dire TCP oppure UDP, ai quali accedono attraverso la Socket API. Lo scambio dei messaggi tra i processi segue le regole di un protocollo di livello applicazione, il quale può essere pubblico, se definito da uno standard condiviso, oppure privato, quando viene progettato direttamente dagli sviluppatori dell'applicazione, come accade nelle esercitazioni di laboratorio.
@@ -54,3 +59,4 @@ Per collaudare un'applicazione di rete durante lo sviluppo non è necessario dis
 Per effettuare il test del server è possibile sostituire il client con il programma `netcat` (invocato con il comando `nc`), che consente di digitare manualmente le richieste da tastiera e visualizzare le risposte restituite dal server. Nel caso di un server TCP in ascolto sulla porta 57015 si utilizza il comando `nc 127.0.0.1 57015`, mentre nel caso di un server UDP si aggiunge il flag `-u`, eseguendo `nc -u 127.0.0.1 57015`.
 
 Per effettuare il test del client si può invece farlo dialogare con un server già funzionante, oppure si può avviare `netcat` in modalità di ascolto (tramite l'opzione `-l`) sulla porta attesa dal server, così da leggere le richieste spedite dal client e inviare manualmente le risposte da tastiera. Per simulare un server TCP sulla porta 57015 si esegue `nc -l 57015`, mentre per un server UDP si esegue `nc -u -l 57015`.
+

@@ -293,13 +293,7 @@ Le prime tre classi (A, B e C) erano dedicate all'indirizzamento **unicast**, ci
 
 Le ultime due classi non prevedono invece una suddivisione tra identificatore di rete e identificatore di host e non dispongono di una maschera di default per il routing unicast. Gli indirizzi di **Classe D** iniziano con i quattro bit `1110` (primo ottetto compreso tra 224 e 239) e sono riservati all'indirizzamento **multicast**, utilizzato per recapitare uno stesso datagramma a un gruppo specifico di host sottoscrittori. Gli indirizzi di **Classe E** iniziano con i quattro bit `1111` (primo ottetto compreso tra 240 e 255) e sono stati riservati per usi sperimentali e impieghi futuri (fatta eccezione per il valore estremo `255.255.255.255`, dedicato al broadcast limitato).
 
-| Classe | Bit iniziali | Intervallo del primo ottetto | Bit netid / hostid | Maschera di default | Numero di reti | Host per rete | Destinazione d'uso |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **A** | `0` | `0 - 127` (`1 - 126` assegnabili) | 8 / 24 | `255.0.0.0` (`/8`) | $2^7 = 128$ (126 utili) | $2^{24} - 2 = 16.777.214$ | Unicast (reti molto grandi) |
-| **B** | `10` | `128 - 191` | 16 / 16 | `255.255.0.0` (`/16`) | $2^{14} = 16.384$ | $2^{16} - 2 = 65.534$ | Unicast (reti medio-grandi) |
-| **C** | `110` | `192 - 223` | 24 / 8 | `255.255.255.0` (`/24`) | $2^{21} = 2.097.152$ | $2^8 - 2 = 254$ | Unicast (reti piccole) |
-| **D** | `1110` | `224 - 239` | Nessuna divisione | Non applicabile | Non applicabile | Non applicabile | Multicast |
-| **E** | `1111` | `240 - 255` | Nessuna divisione | Non applicabile | Non applicabile | Non applicabile | Riservata / sperimentale |
+![[Pasted image 20261210184552.png]]
 
 Con la rapida espansione di Internet, i **limiti del modello classful** divennero ben presto insostenibili. Il difetto strutturale principale risiedeva nella rigidità della suddivisione a tre sole taglie fisse (`/8`, `/16` e `/24`), del tutto inadeguata a rispecchiare le dimensioni reali delle reti aziendali e universitarie. Una sottorete di classe C, potendo indirizzare al massimo 254 host, risultava infatti insufficiente per la maggior parte delle organizzazioni di medie dimensioni; d'altra parte, assegnare una rete di classe B a un'organizzazione che necessitava, per esempio, di soli 2.000 indirizzi comportava lo spreco di oltre 63.000 indirizzi IPv4 inutilizzati e non riassegnabili ad altri. Qualora, per evitare tale spreco, si tentasse di assegnare alla stessa organizzazione più blocchi separati di classe C (nell'esempio, otto reti di classe C), si generava un secondo problema altrettanto grave: la proliferazione incontrollata delle voci nelle tabelle di instradamento dei router di dorsale di Internet. L'inefficienza allocativa del modello classful rischiava quindi di provocare contemporaneamente il rapido esaurimento dello spazio di indirizzamento IPv4 (in particolare delle reti di classe B) e la saturazione della memoria dei router globali.
 ##### Indirizzamento CIDR
@@ -322,7 +316,7 @@ Dal punto di vista formale, tuttavia, non è possibile aggregare arbitrariamente
 
 Il **calcolo del prefisso aggregato** a partire dagli indirizzi di rete dei blocchi da unificare si esegue in modo sistematico passando alla rappresentazione **binaria**. Si scrivono in formato binario a 32 bit gli indirizzi di rete dei blocchi interessati (concentrandosi in particolare sull'ottetto in cui i valori differiscono) e li si confronta bit per bit procedendo da sinistra verso destra, allo scopo di individuare la sequenza più lunga di bit iniziali identici condivisi da tutti i blocchi. Il numero $p$ di bit comuni consecutivi partendo dal bit più significativo fornisce direttamente la lunghezza del nuovo prefisso CIDR (`/p`). L'indirizzo di rete del blocco aggregato si ottiene mantenendo inalterati i $p$ bit comuni e imponendo a 0 tutti i rimanenti $32 - p$ bit a destra, mentre la corrispondente maschera di sottorete è formata da $p$ bit a 1 seguiti da $32 - p$ bit a 0. Affinché l'aggregazione sia esatta e priva di sovrapposizioni indesiderate, gli indirizzi originari devono coprire tutte le combinazioni possibili generate dai bit variabili immediatamente successivi al prefisso comune.
 ###### Esercizi sul subnetting e supernetting
-[da scrivere]
+Guardare il file ![[7.1 - Esercizi sul livello di rete]]
 ##### Indirizzi IPv4 speciali e di broadcast
 Non tutti i $2^{32}$ indirizzi definiti dallo spazio IPv4 possono essere liberamente assegnati a interfacce di host o router per il normale traffico unicast. Alcune combinazioni specifiche di bit nella porzione netid o nella porzione hostid rivestono infatti significati riservati, essenziali per il funzionamento del protocollo IP, per l'inizializzazione degli host e per la consegna collettiva dei messaggi.
 
@@ -424,7 +418,11 @@ Pur permettendo agli operatori di prolungare la sopravvivenza di IPv4, il CGNAT 
 - La condivisione dello stesso indirizzo IPv4 pubblico tra numerosi abbonati complica la tracciabilità a fini di sicurezza e di legge. L'ISP non può più identificare un utente solo mediante l'IP pubblico e la marca temporale, ma deve registrare o allocare in modo deterministico anche i blocchi di porte sorgente associati a ciascun cliente. 
 - La ripartizione delle porte disponibili riduce il numero massimo di connessioni simultanee apribili dal singolo utente, introduce possibili incompatibilità con protocolli VPN, applicazioni peer-to-peer e giochi online sensibili al doppio NAT, e comporta il rischio che eventuali blocchi o limitazioni imposti da servizi esterni a un indirizzo IP pubblico (a causa di abusi commessi da un singolo abbonato) colpiscano indistintamente tutti gli altri utenti che condividono il medesimo indirizzo pubblico dietro lo stesso CGNAT.
 ### IPv6
+IPv6 nasce come risposta all'esaurimento dello spazio di indirizzamento di IPv4. Con la grande diffusione di Internet, era inevitabile che i $2^{32}$ indirizzi di cui IPv4 disponeva, prima o poi sarebbero finiti.
+
+Per rispondere in modo definitivo al problema della scarsità, IPv6 estende la lunghezza degli indirizzi da 32 a 128 bit, portando lo spazio di indirizzamento complessivo a $2^{128}$ combinazioni distinte (circa $3,4 \times 10^{38}$ indirizzi). Tale dimensione rende lo spazio virtualmente inesauribile, consentendo di assegnare un indirizzo globalmente univoco a ogni dispositivo senza dover ricorrere necessariamente a meccanismi di traduzione come il NAT. Oltre ad ampliare la capacità di indirizzamento, i progettisti colsero l'occasione per snellire il formato dell'intestazione sulla base dell'esperienza accumulata con IPv4, al fine di velocizzare l'elaborazione hardware presso i router.
 #### Formato dei datagrammi IPv6
+
 
 # Il piano di controllo
 [da finire]
