@@ -424,7 +424,7 @@ Per rispondere in modo definitivo al problema della scarsità, IPv6 estende la l
 #### Formato dei datagrammi IPv6
 
 > [!info] Formato dei datagrammi IPv6
-> ![[Pasted image 20261210185050.png]]
+> ![[Pasted image 20261210185235.png]]
 
 
 # Il piano di controllo
