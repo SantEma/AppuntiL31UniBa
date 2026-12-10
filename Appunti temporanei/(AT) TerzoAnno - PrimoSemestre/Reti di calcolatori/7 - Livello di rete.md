@@ -350,7 +350,6 @@ IANA non distribuisce direttamente i blocchi di indirizzi ai singoli ISP o alle 
 | **APNIC**    | Asia-Pacific Network Information Centre                | Asia e regione del Pacifico                      |
 | **LACNIC**   | Latin America and Caribbean Network Information Centre | America Latina e Caraibi                         |
 | **AfriNIC**  | African Network Information Centre                     | Continente africano                              |
-|              |                                                        |                                                  |
 #### Assegnazione automatica degli indirizzi ai client (DHCP)
 Mentre gli indirizzi dei router vengono solitamente configurati in modo manuale dall'amministratore di rete, la configurazione degli host avviene quasi sempre in maniera automatica tramite il **DHCP (Dynamic Host Configuration Protocol)**. DHCP consente a un dispositivo appena collegato a una rete di ricevere senza intervento manuale tutte le informazioni necessarie per operare, meritandosi la definizione di protocollo **plug-and-play** o **zero-conf**.
 
