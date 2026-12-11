@@ -517,6 +517,5 @@ La combinazione tra la flessibilità del match multilivello e queste quattro azi
 | Switch di livello 2 | Indirizzo MAC di destinazione | Inoltra alla porta associata (o a tutte le altre porte in flooding) |
 | Firewall | Combinazioni di indirizzi IP sorgente/destinazione, protocollo IP e porte TCP/UDP | Inoltra il traffico autorizzato oppure scarta (drop) i pacchetti non consentiti |
 | Dispositivo NAT | Indirizzo IP e numero di porta TCP/UDP (sorgente o destinazione) | Modifica i campi indirizzo IP e porta di livello 4, quindi inoltra il pacchetto tradotto |
-
 # Il piano di controllo
 [da finire]
