@@ -515,6 +515,7 @@ Si definisce **percorso** (o cammino) una sequenza ordinata di nodi $(x_1, x_2, 
 $$c(x_1, x_2, \dots, x_p) = c(x_1, x_2) + c(x_2, x_3) + \dots + c(x_{p-1}, x_p)$$
 
 Tra una qualsiasi coppia di nodi $x$ e $y$ appartenenti a una rete connessa esistono in genere molteplici percorsi alternativi, ciascuno caratterizzato dal proprio costo totale. Tra tutti i cammini possibili che uniscono la sorgente alla destinazione, uno o più percorsi conseguono il valore minimo della somma dei costi e prendono il nome di **percorsi a costo minimo** (least-cost path). Il problema del cammino minimo consiste esattamente nell'individuare, data una sorgente e una destinazione (oppure una sorgente e tutte le possibili destinazioni), un percorso di costo minimo che le congiunga.
+Un caso particolare si presenta quando tutti gli archi del grafo hanno esattamente lo stesso costo (per esempio costo unitario pari a 1). In tale circostanza, il costo di qualsiasi cammino è direttamente proporzionale al numero di collegamenti attraversati, e il percorso a costo minimo coincide con il **percorso più breve** (shortest path), cioè il cammino caratterizzato dal minor numero di salti tra nodo sorgente e nodo destinazione.
 
 
 > [!info] Modello astratto di grafo di una rete di calcolatori
