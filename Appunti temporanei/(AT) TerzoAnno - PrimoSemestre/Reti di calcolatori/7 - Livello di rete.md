@@ -493,6 +493,7 @@ La combinazione tra la flessibilità del match multilivello e queste quattro azi
 
 # Il piano di controllo
 Come detto in [[#Introduzione]], il **piano di controllo** rappresenta la logica globale di rete che coordina il comportamento complessivo dell'infrastruttura. 
-
+Il suo compito quindi è quello stabilire come i datagrammi debbano essere instradati lungo i percorsi end-to-end dall'host sorgente all'host destinatario, insieme alla configurazione e la gestione delle componenti e dei servizi del livello di rete.
+Tutto questo è possibile grazie alle tabelle di inoltro tradizionali basate sull'indirizzo IP di destinazione e le tabelle dei flussi match-action, dove, sempre all'interno di questo piano, verranno calcolate, mantenute aggiornate nel caso di variazioni e installate nei singoli apparati
 
 Come abbiamo visto
