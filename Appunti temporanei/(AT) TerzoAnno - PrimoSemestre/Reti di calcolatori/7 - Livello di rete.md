@@ -521,3 +521,7 @@ Un caso particolare si presenta quando tutti gli archi del grafo hanno esattamen
 > [!info] Modello astratto di grafo di una rete di calcolatori
 > ![[Pasted image 20261216184845.png]]
 > Per comprendere, si consideri un grafo astratto di rete con sei nodi $N = \{u, v, w, x, y, z\}$ in cui, tra il nodo sorgente $u$ e il nodo destinazione $w$, sussistano diversi cammini ammissibili: un collegamento diretto $(u, w)$ avente costo 5, un cammino intermedio $(u, x, w)$ composto da un arco di costo 1 e uno di costo 3 per un costo totale di 4, e un cammino più articolato $(u, x, y, w)$ composto da tre archi ciascuno di costo 1. Nonostante quest'ultimo percorso attraversi un numero maggiore di router intermedi rispetto al collegamento diretto, il suo costo complessivo è pari a 3, il che lo identifica come il percorso a costo minimo tra $u$ e $w$.
+
+Esistono due criteri per classificare ogni algoritmo di instradamento:
+1. **Centralizzati** o **decentralizzati**:
+	- 
