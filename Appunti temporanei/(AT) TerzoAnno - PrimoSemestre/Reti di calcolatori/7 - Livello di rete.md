@@ -505,11 +505,18 @@ In linea di principio, il percorso ritenuto migliore coincide con il **percorso 
 Per formulare i problemi di instradamento si utilizza un grafo pesato.
 In generale, indichiamo la formula con $G=(N,E)$, dove:
 - $N$ indica l'insieme finito dei nodi (o vertici), che rappresentano nelle reti i vari router
-- $E$ indica l'insieme degli archi (o collegamenti), dove ciascun arco mette in connessione una coppia di nodi appartenenti a $N$. Questi rappresentano i collegamenti fisici
+- $E$ indica l'insieme degli archi (o collegamenti), dove ciascun arco mette in connessione una coppia di nodi appartenenti a $N$. Questi rappresentano i collegamenti fisici.
+
+Un arco che collega un nodo $x$ a un nodo $y$ viene denotato dalla coppia $(x, y) \in E$. Quando esiste un arco $(x, y)$ appartenente a $E$, si dice che il nodo $y$ è un **vicino (o adiacente)** del nodo $x$, e viceversa nel caso di collegamenti bidirezionali modellati tramite un grafo non orientato.
+A ogni arco $(x, y) \in E$ viene associato un valore numerico chiamato **costo del collegamento**, indicato con la notazione $c(x, y)$. Se due nodi $x$ e $y$ non sono direttamente connessi da un collegamento fisico, ovvero se $(x, y) \notin E$, si assume per convenzione che il costo tra di essi sia infinito, ponendo $c(x, y) = \infty$. Lo stesso costo quindi esprime una metrica di convenienza del collegamento e può essere definito secondo criteri differenti in base agli obiettivi dell'amministratore di rete o alle specifiche del protocollo di instradamento adottato.
+
+Si definisce **percorso** (o cammino) una sequenza ordinata di nodi $(x_1, x_2, \dots, x_p)$ tale che ogni coppia di nodi consecutivi nella sequenza costituisca un arco valido del grafo, ossia $(x_1, x_2) \in E$, $(x_2, x_3) \in E$, fino a $(x_{p-1}, x_p) \in E$. Il costo complessivo di un percorso è definito come la somma dei costi di tutti i singoli archi che lo compongono:
+
+$$c(x_1, x_2, \dots, x_p) = c(x_1, x_2) + c(x_2, x_3) + \dots + c(x_{p-1}, x_p)$$
+
+Tra una qualsiasi coppia di nodi $x$ e $y$ appartenenti a una rete connessa esistono in genere molteplici percorsi alternativi, ciascuno caratterizzato dal proprio costo totale. Tra tutti i cammini possibili che uniscono la sorgente alla destinazione, uno o più percorsi conseguono il valore minimo della somma dei costi e prendono il nome di **percorsi a costo minimo** (least-cost path). Il problema del cammino minimo consiste esattamente nell'individuare, data una sorgente e una destinazione (oppure una sorgente e tutte le possibili destinazioni), un percorso di costo minimo che le congiunga.
+
 
 > [!info] Modello astratto di grafo di una rete di calcolatori
 > ![[Pasted image 20261216184845.png]]
->
-
-Un arco che collega un nodo $x$ a un nodo $y$ viene denotato dalla coppia $(x, y) \in E$. Quando esiste un arco $(x, y)$ appartenente a $E$, si dice che il nodo $y$ è un **vicino (o adiacente)** del nodo $x$, e viceversa nel caso di collegamenti bidirezionali modellati tramite un grafo non orientato.
-A ogni arco $(x, y) \in E$ viene associato un valore numerico chiamato **costo del collegamento**, indicato con la notazione $c(x, y)$. Se due nodi $x$ e $y$ non sono direttamente connessi da un collegamento fisico, ovvero se $(x, y) \notin E$, si assume per convenzione che il costo tra di essi sia infinito, ponendo $c(x, y) = \infty$.
+> Per comprendere, si consideri un grafo astratto di rete con sei nodi $N = \{u, v, w, x, y, z\}$ in cui, tra il nodo sorgente $u$ e il nodo destinazione $w$, sussistano diversi cammini ammissibili: un collegamento diretto $(u, w)$ avente costo 5, un cammino intermedio $(u, x, w)$ composto da un arco di costo 1 e uno di costo 3 per un costo totale di 4, e un cammino più articolato $(u, x, y, w)$ composto da tre archi ciascuno di costo 1. Nonostante quest'ultimo percorso attraversi un numero maggiore di router intermedi rispetto al collegamento diretto, il suo costo complessivo è pari a 3, il che lo identifica come il percorso a costo minimo tra $u$ e $w$.
