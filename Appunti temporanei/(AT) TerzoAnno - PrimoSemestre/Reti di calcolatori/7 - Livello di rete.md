@@ -484,11 +484,12 @@ Una volta individuata la voce della flow table corrispondente al pacchetto ricev
 
 La combinazione tra la flessibilità del match multilivello e queste quattro azioni elementari permette a un unico apparato hardware programmabile di svolgere il ruolo unificato di dispositivi che nelle reti tradizionali richiedevano apparati fisicamente distinti, semplicemente caricando nella flow table l’insieme opportuno di regole dal controller.
 
-| Ruolo emulato | Campi utilizzati nella fase di Match | Azione applicata |
-| --- | --- | --- |
-| Router IP | Indirizzo IP di destinazione (prefisso più lungo) | Inoltra verso la porta di uscita corrispondente (eventualmente modificando gli indirizzi MAC per il salto successivo) |
-| Switch di livello 2 | Indirizzo MAC di destinazione | Inoltra alla porta associata (o a tutte le altre porte in flooding) |
-| Firewall | Combinazioni di indirizzi IP sorgente/destinazione, protocollo IP e porte TCP/UDP | Inoltra il traffico autorizzato oppure scarta (drop) i pacchetti non consentiti |
-| Dispositivo NAT | Indirizzo IP e numero di porta TCP/UDP (sorgente o destinazione) | Modifica i campi indirizzo IP e porta di livello 4, quindi inoltra il pacchetto tradotto |
+| Ruolo emulato       | Campi utilizzati nella fase di Match                                              | Azione applicata                                                                                                      |
+| ------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Router IP           | Indirizzo IP di destinazione (prefisso più lungo)                                 | Inoltra verso la porta di uscita corrispondente (eventualmente modificando gli indirizzi MAC per il salto successivo) |
+| Switch di livello 2 | Indirizzo MAC di destinazione                                                     | Inoltra alla porta associata (o a tutte le altre porte in flooding)                                                   |
+| Firewall            | Combinazioni di indirizzi IP sorgente/destinazione, protocollo IP e porte TCP/UDP | Inoltra il traffico autorizzato oppure scarta (drop) i pacchetti non consentiti                                       |
+| Dispositivo NAT     | Indirizzo IP e numero di porta TCP/UDP (sorgente o destinazione)                  | Modifica i campi indirizzo IP e porta di livello 4, quindi inoltra il pacchetto tradotto                              |
+
 # Il piano di controllo
 [da finire]
