@@ -492,4 +492,7 @@ La combinazione tra la flessibilità del match multilivello e queste quattro azi
 | Dispositivo NAT     | Indirizzo IP e numero di porta TCP/UDP (sorgente o destinazione)                  | Modifica i campi indirizzo IP e porta di livello 4, quindi inoltra il pacchetto tradotto                              |
 
 # Il piano di controllo
-[da finire]
+Come detto in [[#Introduzione]], il **piano di controllo** rappresenta la logica globale di rete che coordina il comportamento complessivo dell'infrastruttura. 
+
+
+Come abbiamo visto
