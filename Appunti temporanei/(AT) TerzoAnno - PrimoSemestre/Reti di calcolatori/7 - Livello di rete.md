@@ -569,5 +569,5 @@ Adottiamo la seguente notazione:
 > Qualora risulti $c < D(n)$, significa che il percorso verso $n$ attraverso $u$ è strettamente più conveniente di quello precedentemente noto: si aggiorna dunque il costo ponendo $D(n) = c$ e si propaga direttamente il next hop già stabilito per $u$, impostando $R(n) = R(u)$. Quando tutti i nodi sono entrati in $M$ (ovvero quando $M = N$), il ciclo termina e l'insieme delle triple $(n, D(n), R(n))$ costituisce già la tabella di routing finale pronta per l'inoltro dei pacchetti.
 
 
-> [!example] Esempio di costruzione di una tabella partendo da 
+> [!example] Esempio di costruzione di una tabella d9 routing partendo da un nodo
 > Contents
