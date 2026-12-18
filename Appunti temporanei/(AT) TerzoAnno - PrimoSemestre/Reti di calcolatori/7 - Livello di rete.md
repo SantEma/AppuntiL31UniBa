@@ -542,3 +542,11 @@ Affinché la diffusione dei pacchetti LSP in tutta la rete risulti affidabile, p
 - **Time-To-Live (TTL)**: Tempo di validità del pacchetto.
 
 Il funzionamento del reliable flooding si basa sul mantenimento, da parte di ciascun nodo, dell'LSP più recente ricevuto da ogni altro nodo della rete. Quando un router riceve un LSP da un proprio vicino, confronta il campo SEQNO del pacchetto in ingresso con quello dell'LSP precedentemente memorizzato per la medesima sorgente: se il pacchetto ricevuto possiede un SEQNO strettamente maggiore, e risulta quindi più aggiornato, il router lo salva sostituendo la versione precedente e lo inoltra a tutti i propri nodi adiacenti eccetto quello da cui il pacchetto è pervenuto. Se invece il SEQNO è minore o uguale a quello già noto, il pacchetto viene semplicemente scartato, evitando propagazioni ridondanti. Un nodo genera un nuovo LSP, incrementando progressivamente il proprio SEQNO, ogni volta che rileva una variazione nello stato o nel costo di uno dei propri collegamenti diretti e, in ogni caso, a intervalli periodici prestabiliti per preservare la coerenza complessiva del database topologico.
+
+Due meccanismi ulteriori garantiscono la correttezza del protocollo in presenza di guasti o riavvii: 
+1. Quando un router subisce un riavvio (reboot), il proprio contatore SEQNO viene inizializzato a 0. 
+2. Ogni nodo decrementa progressivamente il campo TTL di ciascun LSP conservato in memoria e nel momento in cui il TTL raggiunge il valore 0, il pacchetto scade e viene rimosso. 
+
+La scadenza basata sul TTL svolge una doppia funzione fondamentale: permette di eliminare dalla memoria dei router le informazioni obsolete relative a nodi non più attivi o isolati, e impedisce che gli LSP emessi dopo un reboot con SEQNO azzerato vengano scartati indefinitamente a causa della permanenza di vecchi pacchetti caratterizzati da numeri di sequenza più elevati.
+#### Algoritmo di Dijkstra
+Una volta ricevuti gli LSP provenienti da tutti i router, ciascun nodo è in grado di costruire la mappa globale della rete sotto forma di grafo pesato con costi non negativi sugli archi e di eseguire localmente l'**algoritmo di Dijkstra** per determinare i cammini a costo minimo dal nodo sorgente designato (indicato con $u$) verso tutti gli altri nodi del grafo. 
