@@ -532,3 +532,5 @@ Esistono tre criteri per classificare ogni algoritmo di instradamento:
 3. **Sensibili o insenbili al carico**:
 	- **Algoritmi sensibili al carico** (load-sensitive): i costi dei collegamenti variano dinamicamente per riflettere il livello attuale di congestione sul link, spingendo gli algoritmi a deviare il traffico verso percorsi momentaneamente più scarichi.  L'esperienza storica ha evidenziato come una forte dipendenza dei costi dal traffico istantaneo possa innescare severe oscillazioni delle rotte
 	- **Algoritmi insensibili al carico** (load-insensitive): si associano ai collegamenti costi che non riflettono direttamente la congestione momentanea, pur continuando ad adattarsi dinamicamente ai cambiamenti della topologia di rete. Questo tipo viene utilizzato principalmente dai principali protocolli di instradamento dinamici attualmente impiegati in Internet, come RIP, OSPF e BGP
+### Instradamento link-state(LS)
+Nell'instradamento **link-state (LS)** si assume che la topologia completa della rete e i costi di tutti i collegamenti siano noti e disponibili in ingresso all'algoritmo di calcolo dei percorsi
