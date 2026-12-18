@@ -552,3 +552,18 @@ La scadenza basata sul TTL svolge una doppia funzione fondamentale: permette di 
 Una volta raccolti gli LSP provenienti da tutti i router, ciascun nodo dispone della mappa completa della rete sotto forma di grafo pesato con costi non negativi sugli archi ed esegue localmente l'**algoritmo di Dijkstra** per calcolare la distanza (costo) minima da sé stesso verso ogni altro nodo e costruire la propria **next-hop routing table**, strutturata da **destionazione**, **distanza (costo)** e **next hop**.
 
 L'algoritmo procede in modo iterativo e soddisfa una proprietà invariante precisa, ossia al termine della $k$-esima iterazione, i percorsi a costo minimo sono determinati in via definitiva verso esattamente $k$ nodi di destinazione e, tra tutti i cammini minimi uscenti dalla sorgente, questi $k$ percorsi presentano i $k$ costi complessivi più bassi.
+Adottiamo la seguente notazione:
+- Si rappresenta la rete tramite il grafo $G = (N, E)$, dove $N$ è l'insieme dei nodi ed $E$ è l'insieme degli archi
+- Si indica con $\text{weight}(i, j)$ il costo associato all'arco $(i, j) \in E$
+- Fissato il nodo sorgente designato $s \in N$, l'algoritmo utilizza tre strutture fondamentali: $M \subseteq N$ denota l'insieme dei nodi già esaminati, per i quali il cammino minimo da $s$ è definitivo; $D(n)$ rappresenta la stima corrente della distanza (costo) del cammino minimo da $s$ al nodo $n$; infine, $R(n)$ memorizza il next hop (cioè il nodo direttamente adiacente a $s$) da utilizzare come primo salto lungo il cammino minimo da $s$ al nodo $n$
+
+
+> [!info] Pseudocodice algoritmo Dijkstra modificato
+> 
+> L'esecuzione quindi si divide in una fase di inizializzazione e in un ciclo iterativo di visita dei nodi. 
+> ![[Pasted image 20261218175254.png]]
+> Nella **fase di inizializzazione** si pone $M = \{s\}$ e si esamina ogni altro nodo $n \in N - \{s\}$: se esiste un collegamento diretto tra la sorgente e il nodo, ossia $(s, n) \in E$, si imposta $D(n) = \text{weight}(s, n)$ e $R(n) = n$, in quanto il primo salto verso un vicino diretto coincide con il vicino stesso; se invece non esiste alcun collegamento diretto, si imposta $D(n) = \infty$ e $R(n) = \text{null}$.
+> ![[Pasted image 20261218175314.png]]
+> Nella **fase di visita dei nodi**, finché $M \neq N$, si seleziona innanzitutto un nodo $u \in (N - M)$ che presenti il valore minimo di $D(u)$ tra tutti i nodi non ancora inseriti in $M$, e lo si aggiunge definitivamente a $M$ ponendo $M = M \cup \{u\}$. Successivamente, per ogni nodo $n \in (N - M)$ direttamente collegato a $u$, ossia tale che $(u, n) \in E$, si calcola il costo del cammino passante per $u$ come:
+>$$c = D(u) + \text{weight}(u, n)$$
+> Qualora risulti $c < D(n)$, significa che il percorso verso $n$ attraverso $u$ è strettamente più conveniente di quello precedentemente noto: si aggiorna dunque il costo ponendo $D(n) = c$ e si propaga direttamente il next hop già stabilito per $u$, impostando $R(n) = R(u)$. Quando tutti i nodi sono entrati in $M$ (ovvero quando $M = N$), il ciclo termina e l'insieme delle triple $(n, D(n), R(n))$ costituisce già la tabella di routing finale pronta per l'inoltro dei pacchetti.
