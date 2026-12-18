@@ -569,5 +569,10 @@ Adottiamo la seguente notazione:
 > Qualora risulti $c < D(n)$, significa che il percorso verso $n$ attraverso $u$ è strettamente più conveniente di quello precedentemente noto: si aggiorna dunque il costo ponendo $D(n) = c$ e si propaga direttamente il next hop già stabilito per $u$, impostando $R(n) = R(u)$. Quando tutti i nodi sono entrati in $M$ (ovvero quando $M = N$), il ciclo termina e l'insieme delle triple $(n, D(n), R(n))$ costituisce già la tabella di routing finale pronta per l'inoltro dei pacchetti.
 
 
-> [!example] Esempio di costruzione di una tabella d9 routing partendo da un nodo
-> Contents
+> [!example] Esempio di costruzione di una tabella di routing partendo da un nodo
+> Si consideri il grafo pesato a quattro nodi $N = \{a, b, c, d\}$ con sorgente $s = d$ e insieme di collegamenti $E = \{(a, b), (b, c), (c, d), (a, c), (b, d)\}$, caratterizzati dai pesi $\text{weight}(a, b) = 5$, $\text{weight}(b, c) = 3$, $\text{weight}(c, d) = 2$, $\text{weight}(a, c) = 10$ e $\text{weight}(b, d) = 11$. 
+> ![[Pasted image 20261218182901.png]]
+> Nella fase di inizializzazione si pone $M = \{d\}$: poiché $d$ è adiacente a $b$ (costo 11) e a $c$ (costo 2), ma non è direttamente connesso ad $a$, le righe iniziali della tabella sono $D(a) = \infty$ con $R(a) = \text{null}$, $D(b) = 11$ con $R(b) = b$, e $D(c) = 2$ con $R(c) = c$.
+> ![[Pasted image 20261218183118.png]]
+> 
+> 
