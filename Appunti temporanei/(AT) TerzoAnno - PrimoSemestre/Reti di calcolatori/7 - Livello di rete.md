@@ -567,3 +567,7 @@ Adottiamo la seguente notazione:
 > Nella **fase di visita dei nodi**, finché $M \neq N$, si seleziona innanzitutto un nodo $u \in (N - M)$ che presenti il valore minimo di $D(u)$ tra tutti i nodi non ancora inseriti in $M$, e lo si aggiunge definitivamente a $M$ ponendo $M = M \cup \{u\}$. Successivamente, per ogni nodo $n \in (N - M)$ direttamente collegato a $u$, ossia tale che $(u, n) \in E$, si calcola il costo del cammino passante per $u$ come:
 >$$c = D(u) + \text{weight}(u, n)$$
 > Qualora risulti $c < D(n)$, significa che il percorso verso $n$ attraverso $u$ è strettamente più conveniente di quello precedentemente noto: si aggiorna dunque il costo ponendo $D(n) = c$ e si propaga direttamente il next hop già stabilito per $u$, impostando $R(n) = R(u)$. Quando tutti i nodi sono entrati in $M$ (ovvero quando $M = N$), il ciclo termina e l'insieme delle triple $(n, D(n), R(n))$ costituisce già la tabella di routing finale pronta per l'inoltro dei pacchetti.
+
+
+> [!example] Esempio di costruzione di una
+> Contents
