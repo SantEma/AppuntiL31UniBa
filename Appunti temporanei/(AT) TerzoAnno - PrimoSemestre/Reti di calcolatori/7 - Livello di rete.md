@@ -618,8 +618,7 @@ Per quanto riguarda i tempi, ogni router RIP invia il proprio vettore delle dist
 Come metrica di costo RIP usa semplicemente il numero di salti (hop count) e fissa il valore di **infinito a 16 hop**. Questo vuol dire che una destinazione è valida solo se dista al massimo 15 salti, mentre un costo pari a 16 significa che è irraggiungibile. La soglia a 16 limita l'uso di RIP a reti piccole, ma serve anche come freno di sicurezza per impedire che eventuali loop di instradamento continuino all'infinito.
 #### Modifica dei costi e guasti dei collegamenti durante un instradamento distance-vector
 
-Nel distance-vector la rete reagisce in modo molto diverso a seconda che il costo di un collegamento scenda oppure salga (o che un collegamento si rompa).
-
+Nel distance-vector la rete reagisce in modo molto diverso a seconda che il costo di un collegamento scenda oppure salga:
 > [!example] Esempio di modifica dei costi 
 > ![[Pasted image 20261221180833.png]]
 > 
@@ -630,8 +629,7 @@ Prendiamo per esempio una rete con tre nodi $x$, $y$ e $z$ in cui $c(x, z) = 50$
 > 
 > In due passi l'algoritmo si è già stabilizzato.
 
-La rete riesce a recuperare bene anche quando un link si interrompe ma esistono strade alternative tramite altri vicini. 
-
+La rete riesce a recuperare bene anche quando un link si interrompe ma esistono strade alternative tramite altri vicini:
 > [!example] Esempio di collegamento tagliato all'interno di una rete
 > Immaginiamo una rete a sette nodi (da $A$ a $G$) con collegamenti di costo 1 in cui salta il link tra $F$ e $G$:
 > ![[Pasted image 20261221181635.png]]
@@ -640,3 +638,7 @@ La rete riesce a recuperare bene anche quando un link si interrompe ma esistono 
 > - Poiché $A$ raggiungeva $G$ proprio passando da $F$, aggiorna anche lui la distanza da $G$ a $\infty$; 
 > - Poco dopo $A$ riceve da $C$ l'annuncio di un percorso alternativo per $G$ di costo 2, quindi aggiorna la propria rotta a costo 3 via $C$ e avvisa $F$, che a sua volta aggiorna la propria tabella a costo 4 via $A$.
 
+I problemi seri nascono invece quando il costo di un collegamento cresce molto o quando un link si rompe lasciando una destinazione isolata, facendo nascere cicli di instradamento temporanei (**routing loop**) ed esponendo il **problema del conteggio all'infinito (count-to-infinity)**:
+
+> [!example] Esempio di nodo completamente irragiungibile
+> Tornando alla rete a tre nodi $x$, $y$ e $z$, prima del guasto $y$ arriva a $x$ direttamente con costo 4, mentre $z$ arriva a $x$ passando per $y$ con costo 5. Se il link $(y, x)$ sale improvvisamente da 4 a 60, il nodo $y$ cerca una strada migliore guardando l'ultimo vettore ricevuto da $z$, che dice $D_z(x) = 5$. Siccome $y$ non sa che il percorso di $z$ passa proprio da lui, decide di passare da $z$ e calcola $D_y(x) = c(y, z) + D_z(x) = 1 + 5 = 6$.
