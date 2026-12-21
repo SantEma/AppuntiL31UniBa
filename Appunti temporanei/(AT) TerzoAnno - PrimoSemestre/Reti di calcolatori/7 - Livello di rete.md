@@ -605,8 +605,8 @@ $$d_x(y) = \text{min}_{v} \ \{ c(x, v) + d_v(y) \}$$
 
 Contemporaneamente salva il vicino $v^*(y)$ che fornisce il minimo come next hop nella tabella di inoltro.
 
-> [!example] Esempio di una piccola ret
-> ![[Pasted image 20261221175239.png]]e
+> [!example] Esempio di una piccola rete
+> ![[Pasted image 20261221175239.png]]
 > Dal punto di vista pratico, quando un router $B$ riceve il vettore da un vicino $A$ e controlla una destinazione $E$, calcola il costo passando per $A$ sommando il costo del link $(B, A)$ al costo verso $E$ annunciato da $A$. Il nodo $B$ aggiorna il costo in tabella e imposta $A$ come next hop in due casi, ossia se il nuovo costo è più basso di quello salvato prima oppure se $A$ è già il next hop usato da $B$ per arrivare a $E$. La seconda regola è fondamentale perché permette al router di accorgersi subito se il percorso che sta usando è peggiorato o si è interrotto.
 
 Se il ricalcolo cambia almeno un valore dentro $D_x$, il nodo $x$ manda il vettore aggiornato a tutti i suoi vicini; altrimenti non invia niente. Se la rete e i costi restano stabili, questo scambio asincrono converge ai costi veri dei cammini minimi, portando ogni $D_x(y)$ a coincidere con $d_x(y)$. A quel punto lo scambio di messaggi si ferma e ogni router conosce il costo minimo e il next hop per ogni destinazione, senza però conoscere tutti i nodi intermedi del percorso.
@@ -622,6 +622,11 @@ Nel distance-vector la rete reagisce in modo molto diverso a seconda che il cost
 
 > [!example] Esempio di modifica dei costi 
 > ![[Pasted image 20261221180833.png]]
-> Prendiamo per esempio una rete con tre nodi $x$, $y$ e $z$ in cui $c(x, z) = 50$, $c(y, z) = 1$ e il collegamento $(y, x)$ passa da costo 4 a costo 1. Nella figura $\text{a}$ il nodo $y$ si accorge del calo, aggiorna $D_y(x)$ da 4 a 1 e avvisa $z$. 
-> Nella figura $b$ il nodo $z$ riceve l'annuncio, porta $D_z(x)$ da 5 a 2 e avvisa $y$; al tempo $t_2$ il nodo $y$ vede che il suo minimo non cambia e non manda più niente. In due passi l'algoritmo si è già stabilizzato.
+> 
+Prendiamo per esempio una rete con tre nodi $x$, $y$ e $z$ in cui $c(x, z) = 50$, $c(y, z) = 1$ e il collegamento $(y, x)$ passa da costo 4 a costo 1:
+> - Al tempo $t_0$ il nodo $y$ si accorge del calo, aggiorna $D_y(x)$ da 4 a 1 e avvisa $z$; 
+> - Al tempo $t_1$ il nodo $z$ riceve l'annuncio, porta $D_z(x)$ da 5 a 2 e avvisa $y$; 
+> - Al tempo $t_2$ il nodo $y$ vede che il suo minimo non cambia e non manda più niente.
+> 
+> In due passi l'algoritmo si è già stabilizzato.
 
