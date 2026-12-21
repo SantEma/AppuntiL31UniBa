@@ -579,3 +579,13 @@ Adottiamo la seguente notazione:
 > Alla terza e ultima iterazione rimane il solo nodo $u = a$, che viene aggiunto a $M = \{d, c, b, a\}$ senza che vi siano ulteriori nodi da rilassare. Poiché $M = N$, l'algoritmo si arresta e restituisce immediatamente la tabella di routing definitiva del nodo $d$
 > ![[Pasted image 20261218183610.png]]
 
+### Instradamento distance-vector
+A differenza dell'instradamento link-state, che presuppone la disponibilità di una mappa globale della rete, l'algoritmo **distance-vector (DV)** è **distribuito**, **iterativo**, **asincrono** e **auto-terminante**: 
+- È distribuito perché ciascun nodo riceve stime parziali esclusivamente dai propri vicini direttamente connessi, esegue un calcolo locale e trasmette i risultati ottenuti agli stessi vicini;
+- È iterativo perché questo ciclo di scambio e aggiornamento prosegue finché nessun nodo ha più nuove informazioni da comunicare; 
+- È asincrono perché i router non devono operare al passo tra loro né condividere un clock comune.
+- È auto-terminante poiché non richiede alcun segnale di arresto esplicito, infatti non appena gli aggiornamenti cessano di modificare le stime, il processo si blocca.
+
+crono nel senso che non richiede che tutti i nodi operino al passo con gli altri. Prima di presentare l’algoritmo usato dall'instradamento DV sarà bene discutere un’importante relazione esistente tra costi e percorsi a costo minimo. Sia $d_x(y)$ il costo del percorso a costo minimo dal nodo $x$ al nodo $y$. Allora i costi minimi sono correlati dalla nota formula di **Bellman-Ford**:
+
+$$d_x(y) = \text{min}_{v} \ \{ c(x, v) + d_v(y) \}$$
