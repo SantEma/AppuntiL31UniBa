@@ -642,3 +642,5 @@ I problemi seri nascono invece quando il costo di un collegamento cresce molto o
 
 > [!example] Esempio di nodo completamente irragiungibile
 > Tornando alla rete a tre nodi $x$, $y$ e $z$, prima del guasto $y$ arriva a $x$ direttamente con costo 4, mentre $z$ arriva a $x$ passando per $y$ con costo 5. Se il link $(y, x)$ sale improvvisamente da 4 a 60, il nodo $y$ cerca una strada migliore guardando l'ultimo vettore ricevuto da $z$, che dice $D_z(x) = 5$. Siccome $y$ non sa che il percorso di $z$ passa proprio da lui, decide di passare da $z$ e calcola $D_y(x) = c(y, z) + D_z(x) = 1 + 5 = 6$.
+> 
+> Così nasce un loop tra $y$ e $z$ dove i pacchetti diretti a $x$ rimbalzano avanti e indietro fra i due router. Quando $y$ annuncia il nuovo costo 6 a $z$, quest'ultimo (che usa $y$ come next hop verso $x$) aggiorna la sua distanza a $1 + 6 = 7$ e lo dice a $y$, il quale a sua volta sale a 8 e avvisa $z$. Questo palleggio a passi di 1 va avanti per 44 iterazioni, finché il costo calcolato da $z$ passando per $y$ supera il costo 50 del suo link diretto $(z, x)$, dove solo allora $z$ passa sul link diretto e la rete finalmente converge.
