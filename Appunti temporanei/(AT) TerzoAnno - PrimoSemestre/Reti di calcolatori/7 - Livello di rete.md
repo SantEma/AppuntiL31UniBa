@@ -557,7 +557,6 @@ Adottiamo la seguente notazione:
 - Si indica con $\text{weight}(i, j)$ il costo associato all'arco $(i, j) \in E$
 - Fissato il nodo sorgente designato $s \in N$, l'algoritmo utilizza tre strutture fondamentali: $M \subseteq N$ denota l'insieme dei nodi già esaminati, per i quali il cammino minimo da $s$ è definitivo; $D(n)$ rappresenta la stima corrente della distanza (costo) del cammino minimo da $s$ al nodo $n$; infine, $R(n)$ memorizza il next hop (cioè il nodo direttamente adiacente a $s$) da utilizzare come primo salto lungo il cammino minimo da $s$ al nodo $n$
 
-
 > [!info] Pseudocodice algoritmo Dijkstra modificato
 > 
 > L'esecuzione quindi si divide in una fase di inizializzazione e in un ciclo iterativo di visita dei nodi. 
@@ -568,12 +567,15 @@ Adottiamo la seguente notazione:
 >$$c = D(u) + \text{weight}(u, n)$$
 > Qualora risulti $c < D(n)$, significa che il percorso verso $n$ attraverso $u$ è strettamente più conveniente di quello precedentemente noto: si aggiorna dunque il costo ponendo $D(n) = c$ e si propaga direttamente il next hop già stabilito per $u$, impostando $R(n) = R(u)$. Quando tutti i nodi sono entrati in $M$ (ovvero quando $M = N$), il ciclo termina e l'insieme delle triple $(n, D(n), R(n))$ costituisce già la tabella di routing finale pronta per l'inoltro dei pacchetti.
 
-
 > [!example] Esempio di costruzione di una tabella di routing partendo da un nodo
 > Si consideri il grafo pesato a quattro nodi $N = \{a, b, c, d\}$ con sorgente $s = d$ e insieme di collegamenti $E = \{(a, b), (b, c), (c, d), (a, c), (b, d)\}$, caratterizzati dai pesi $\text{weight}(a, b) = 5$, $\text{weight}(b, c) = 3$, $\text{weight}(c, d) = 2$, $\text{weight}(a, c) = 10$ e $\text{weight}(b, d) = 11$. 
 > ![[Pasted image 20261218182901.png]]
 > Nella fase di inizializzazione si pone $M = \{d\}$: poiché $d$ è adiacente a $b$ (costo 11) e a $c$ (costo 2), ma non è direttamente connesso ad $a$, le righe iniziali della tabella sono $D(a) = \infty$ con $R(a) = \text{null}$, $D(b) = 11$ con $R(b) = b$, e $D(c) = 2$ con $R(c) = c$.
 > ![[Pasted image 20261218183118.png]]
 >Alla prima iterazione si cerca il minimo tra i nodi in $N - M = \{a, b, c\}$: il nodo scelto è $u = c$ con costo 2, che viene inserito in $M = \{d, c\}$. Esaminando i vicini di $c$ ancora esclusi da $M$ (ossia $a$ e $b$), si calcola per $a$ un costo pari a $D(c) + \text{weight}(c, a) = 2 + 10 = 12 < \infty$, aggiornando la riga di $a$ a $D(a) = 12$ e $R(a) = R(c) = c$; analogamente, per $b$ si calcola $D(c) + \text{weight}(c, b) = 2 + 3 = 5 < 11$, aggiornando la riga di $b$ a $D(b) = 5$ e $R(b) = R(c) = c$. 
-> Alla seconda iterazione, tra i nodi residui $\{a, b\}$, il minimo appartiene a $u = b$ con costo 5, per cui $M$ diventa $\{d, c, b\}$. L'unico vicino di $b$ non ancora in $M$ è $a$: il nuovo costo passando per $b$ risulta $D(b) + \text{weight}(b, a) = 5 + 5 = 10$, strettamente inferiore al precedente 12, il che porta ad aggiornare $D(a) = 10$ e $R(a) = R(b) = c$. Alla terza e ultima iterazione rimane il solo nodo $u = a$, che viene aggiunto a $M = \{d, c, b, a\}$ senza che vi siano ulteriori nodi da rilassare. Poiché $M = N$, l'algoritmo si arresta e restituisce immediatamente la tabella di routing definitiva del nodo $d$
+> 
+> Alla seconda iterazione, tra i nodi residui $\{a, b\}$, il minimo appartiene a $u = b$ con costo 5, per cui $M$ diventa $\{d, c, b\}$. L'unico vicino di $b$ non ancora in $M$ è $a$: il nuovo costo passando per $b$ risulta $D(b) + \text{weight}(b, a) = 5 + 5 = 10$, strettamente inferiore al precedente 12, il che porta ad aggiornare $D(a) = 10$ e $R(a) = R(b) = c$. 
+> 
+> Alla terza e ultima iterazione rimane il solo nodo $u = a$, che viene aggiunto a $M = \{d, c, b, a\}$ senza che vi siano ulteriori nodi da rilassare. Poiché $M = N$, l'algoritmo si arresta e restituisce immediatamente la tabella di routing definitiva del nodo $d$
 > ![[Pasted image 20261218183610.png]]
+
