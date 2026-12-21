@@ -586,6 +586,23 @@ A differenza dell'instradamento link-state, che presuppone la disponibilità di 
 - È asincrono perché i router non devono operare al passo tra loro né condividere un clock comune.
 - È auto-terminante poiché non richiede alcun segnale di arresto esplicito, infatti non appena gli aggiornamenti cessano di modificare le stime, il processo si blocca.
 
- rima di presentare l’algoritmo usato dall'instradamento DV sarà bene discutere un’importante relazione esistente tra costi e percorsi a costo minimo. Sia $d_x(y)$ il costo del percorso a costo minimo dal nodo $x$ al nodo $y$. Allora i costi minimi sono correlati dalla nota formula di **Bellman-Ford**:
+La base matematica del distance-vector è l'**equazione di Bellman-Ford**, che lega il costo vero $d_x(y)$ del cammino minimo tra il nodo $x$ e il nodo $y$ ai costi dei cammini minimi che partono dai vicini diretti di $x$:
+
+$$d_x(y) = \text{min}_{v} \  \{ c(x, v) + d_v(y) \}$$
+
+Il minimo si calcola su tutti i vicini $v$ collegati direttamente a $x$. Quindi, per andare da $x$ a $y$ spendendo il meno possibile, devo prima fare un salto verso un vicino $v$ pagando $c(x, v)$, e da lì seguire il percorso migliore fino a $y$ pagando $d_v(y)$; provando tutti i vicini e scegliendo la somma più bassa trovo il percorso ottimo. In più, il vicino $v^*$ che dà il minimo è esattamente il next hop a cui $x$ deve inoltrare i pacchetti diretti a $y$.
+
+Trasformando questa equazione in un algoritmo distribuito si ottiene l'**algoritmo di Bellman-Ford**. Siccome all'inizio nessun nodo conosce i costi reali $d_x(y)$, ogni nodo $x$ mantiene una stima $D_x(y)$ del costo minimo verso ogni destinazione $y \in N$ e raccoglie tutte queste stime nel proprio **vettore delle distanze** $D_x = [D_x(y) : y \in N]$, cioè una lista di coppie (Destination, Cost). In pratica ogni router $x$ tiene salvati tre dati: 
+1. Il costo $c(x, v)$ dei collegamenti verso i propri vicini diretti $v$;
+2. Il proprio vettore delle distanze $D_x$, espresso prima con la formula; 
+3. L'ultimo vettore $D_v = [D_v(y) : y \in N]$ ricevuto da ciascun vicino $v$.
+
+All'avvio, ogni nodo $x$ inizializza il proprio vettore ponendo $D_x(y) = c(x, y)$ per ogni nodo $y \in N$ (costo 0 verso sé stesso, costo $\infty$ verso i nodi non direttamente collegati o con link guasto), imposta come vuoti i vettori dei vicini e manda il proprio vettore iniziale $D_x$ a tutti i vicini diretti. Nei modelli teorici si suppone spesso che i nodi conoscano già in partenza l'elenco completo delle destinazioni della rete, mentre nei protocolli reali come RIP le destinazioni vengono scoperte mano a mano che arrivano gli annunci dei vicini.
+
+Dopo l'avvio, il router resta in attesa e si attiva ogni volta che cambia il costo di un suo collegamento diretto oppure arriva un vettore delle distanze da un vicino $v$. A quel punto salva il nuovo vettore e ricalcola le proprie stime per tutte le destinazioni $y \in N$ applicando la formula:
 
 $$d_x(y) = \text{min}_{v} \ \{ c(x, v) + d_v(y) \}$$
+
+Contemporaneamente salva il vicino $v^*(y)$ che fornisce il minimo come next hop nella tabella di inoltro. Dal punto di vista pratico, quando un router $B$ riceve il vettore da un vicino $A$ e controlla una destinazione $E$, calcola il costo passando per $A$ sommando il costo del link $(B, A)$ al costo verso $E$ annunciato da $A$. Il nodo $B$ aggiorna il costo in tabella e imposta $A$ come next hop in due casi: se il nuovo costo è più basso di quello salvato prima, oppure se $A$ è già il next hop usato da $B$ per arrivare a $E$. La seconda regola è fondamentale perché permette al router di accorgersi subito se il percorso che sta usando è peggiorato o si è interrotto.
+
+Se il ricalcolo cambia almeno un valore dentro $D_x$, il nodo $x$ manda il vettore aggiornato a tutti i suoi vicini; altrimenti non invia niente. Se la rete e i costi restano stabili, questo scambio asincrono converge ai costi veri dei cammini minimi, portando ogni $D_x(y)$ a coincidere con $d_x(y)$. A quel punto lo scambio di messaggi si ferma e ogni router conosce il costo minimo e il next hop per ogni destinazione, senza però conoscere tutti i nodi intermedi del percorso.
