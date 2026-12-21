@@ -630,3 +630,13 @@ Prendiamo per esempio una rete con tre nodi $x$, $y$ e $z$ in cui $c(x, z) = 50$
 > 
 > In due passi l'algoritmo si è già stabilizzato.
 
+La rete riesce a recuperare bene anche quando un link si interrompe ma esistono strade alternative tramite altri vicini. 
+
+> [!example] Esempio di collegamento tagliato all'interno di una rete
+> Immaginiamo una rete a sette nodi (da $A$ a $G$) con collegamenti di costo 1 in cui salta il link tra $F$ e $G$:
+> ![[Pasted image 20261221181635.png]]
+> In sequenza, con l'instradamento DV succede questo:
+> - Il nodo $F$ rileva il guasto, mette a $\infty$ la distanza verso $G$ e avvisa $A$; 
+> - Poiché $A$ raggiungeva $G$ proprio passando da $F$, aggiorna anche lui la distanza da $G$ a $\infty$; 
+> - Poco dopo $A$ riceve da $C$ l'annuncio di un percorso alternativo per $G$ di costo 2, quindi aggiorna la propria rotta a costo 3 via $C$ e avvisa $F$, che a sua volta aggiorna la propria tabella a costo 4 via $A$.
+
