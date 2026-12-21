@@ -619,10 +619,9 @@ Come metrica di costo RIP usa semplicemente il numero di salti (hop count) e fis
 #### Modifica dei costi e guasti dei collegamenti durante un instradamento distance-vector
 
 Nel distance-vector la rete reagisce in modo molto diverso a seconda che il costo di un collegamento scenda oppure salga:
-> [!example] Esempio di modifica dei costi 
-> ![[Pasted image 20261221180833.png]]
-> 
-Prendiamo per esempio una rete con tre nodi $x$, $y$ e $z$ in cui $c(x, z) = 50$, $c(y, z) = 1$ e il collegamento $(y, x)$ passa da costo 4 a costo 1:
+> [!example] Esempio di modifica dei costi al ribasso
+> ![[Pasted image 20261221183513.png]]
+> Prendiamo per esempio una rete con tre nodi $x$, $y$ e $z$ in cui $c(x, z) = 50$, $c(y, z) = 1$ e il collegamento $(y, x)$ passa da costo 4 a costo 1:
 > - Al tempo $t_0$ il nodo $y$ si accorge del calo, aggiorna $D_y(x)$ da 4 a 1 e avvisa $z$; 
 > - Al tempo $t_1$ il nodo $z$ riceve l'annuncio, porta $D_z(x)$ da 5 a 2 e avvisa $y$; 
 > - Al tempo $t_2$ il nodo $y$ vede che il suo minimo non cambia e non manda più niente.
@@ -641,6 +640,7 @@ La rete riesce a recuperare bene anche quando un link si interrompe ma esistono 
 I problemi seri nascono invece quando il costo di un collegamento cresce molto o quando un link si rompe lasciando una destinazione isolata, facendo nascere cicli di instradamento temporanei (**routing loop**) ed esponendo il **problema del conteggio all'infinito (count-to-infinity)**:
 
 > [!example] Esempio di nodo completamente irragiungibile
-> Tornando alla rete a tre nodi $x$, $y$ e $z$, prima del guasto $y$ arriva a $x$ direttamente con costo 4, mentre $z$ arriva a $x$ passando per $y$ con costo 5. Se il link $(y, x)$ sale improvvisamente da 4 a 60, il nodo $y$ cerca una strada migliore guardando l'ultimo vettore ricevuto da $z$, che dice $D_z(x) = 5$. Siccome $y$ non sa che il percorso di $z$ passa proprio da lui, decide di passare da $z$ e calcola $D_y(x) = c(y, z) + D_z(x) = 1 + 5 = 6$.
+> ![[Pasted image 20261221183524.png]]
+> Tornando alla rete a tre nodi $x$, $y$ e $z$, prima del guasto $y$ arriva a $x$ direttamente con costo 4, mentre $z$ arriva a $x$ passando per $y$ con costo 5. Se il link $(y, x)$ sale improvvisamente da 4 a 60, il nodo $y$ cerca una strada migliore guardando l'ultimo vettore ricevuto da $z$, che dice $D_z(x) = 5$, ma siccome $y$ non sa che il percorso di $z$ passa proprio da lui, decide di passare da $z$ e calcola $D_y(x) = c(y, z) + D_z(x) = 1 + 5 = 6$ (sempre grazie alla formula del minimo).
 > 
 > Così nasce un loop tra $y$ e $z$ dove i pacchetti diretti a $x$ rimbalzano avanti e indietro fra i due router. Quando $y$ annuncia il nuovo costo 6 a $z$, quest'ultimo (che usa $y$ come next hop verso $x$) aggiorna la sua distanza a $1 + 6 = 7$ e lo dice a $y$, il quale a sua volta sale a 8 e avvisa $z$. Questo palleggio a passi di 1 va avanti per 44 iterazioni, finché il costo calcolato da $z$ passando per $y$ supera il costo 50 del suo link diretto $(z, x)$, dove solo allora $z$ passa sul link diretto e la rete finalmente converge.
