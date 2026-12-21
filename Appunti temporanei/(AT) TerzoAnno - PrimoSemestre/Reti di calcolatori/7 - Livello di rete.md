@@ -616,3 +616,12 @@ L'esempio più noto di protocollo distance-vector è **RIP (Routing Information 
 Per quanto riguarda i tempi, ogni router RIP invia il proprio vettore delle distanze ai vicini diretti ogni **30 secondi**. Ogni rotta salvata in tabella ha poi un timer di scadenza di **180 secondi**, dove se non viene ricevuta nessuna conferma dal vicino che l'aveva annunciata, il router assume che il link o il vicino siano caduti e segna la rotta come irraggiungibile. Per reagire subito ai cambiamenti senza aspettare il ciclo dei 30 secondi, RIP usa anche il **triggered update** (aggiornamento su evento), che fa partire immediatamente un aggiornamento verso i vicini appena la tabella di routing cambia.
 
 Come metrica di costo RIP usa semplicemente il numero di salti (hop count) e fissa il valore di **infinito a 16 hop**. Questo vuol dire che una destinazione è valida solo se dista al massimo 15 salti, mentre un costo pari a 16 significa che è irraggiungibile. La soglia a 16 limita l'uso di RIP a reti piccole, ma serve anche come freno di sicurezza per impedire che eventuali loop di instradamento continuino all'infinito.
+#### Modifica dei costi e guasti dei collegamenti durante un instradamento distance-vector
+
+Nel distance-vector la rete reagisce in modo molto diverso a seconda che il costo di un collegamento scenda oppure salga (o che un collegamento si rompa).
+
+> [!example] Esempio di modifica dei costi 
+> ![[Pasted image 20261221180833.png]]
+> Prendiamo per esempio una rete con tre nodi $x$, $y$ e $z$ in cui $c(x, z) = 50$, $c(y, z) = 1$ e il collegamento $(y, x)$ passa da costo 4 a costo 1. Nella figura $\text{a}$ il nodo $y$ si accorge del calo, aggiorna $D_y(x)$ da 4 a 1 e avvisa $z$. 
+> Nella figura $b$ il nodo $z$ riceve l'annuncio, porta $D_z(x)$ da 5 a 2 e avvisa $y$; al tempo $t_2$ il nodo $y$ vede che il suo minimo non cambia e non manda più niente. In due passi l'algoritmo si è già stabilizzato.
+
