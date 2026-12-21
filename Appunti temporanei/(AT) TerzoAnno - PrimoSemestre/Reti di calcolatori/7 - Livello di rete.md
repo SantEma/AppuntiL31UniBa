@@ -586,6 +586,6 @@ A differenza dell'instradamento link-state, che presuppone la disponibilità di 
 - È asincrono perché i router non devono operare al passo tra loro né condividere un clock comune.
 - È auto-terminante poiché non richiede alcun segnale di arresto esplicito, infatti non appena gli aggiornamenti cessano di modificare le stime, il processo si blocca.
 
-crono nel senso che non richiede che tutti i nodi operino al passo con gli altri. Prima di presentare l’algoritmo usato dall'instradamento DV sarà bene discutere un’importante relazione esistente tra costi e percorsi a costo minimo. Sia $d_x(y)$ il costo del percorso a costo minimo dal nodo $x$ al nodo $y$. Allora i costi minimi sono correlati dalla nota formula di **Bellman-Ford**:
+ rima di presentare l’algoritmo usato dall'instradamento DV sarà bene discutere un’importante relazione esistente tra costi e percorsi a costo minimo. Sia $d_x(y)$ il costo del percorso a costo minimo dal nodo $x$ al nodo $y$. Allora i costi minimi sono correlati dalla nota formula di **Bellman-Ford**:
 
 $$d_x(y) = \text{min}_{v} \ \{ c(x, v) + d_v(y) \}$$
