@@ -672,3 +672,15 @@ Tra i vantaggi di OSPF ricordiamo i seguenti:
 
 ### BGP (instradamento tra ISP)
 Abbiamo appena appreso come gli ISP utilizzino OSPF per determinare i percorsi ottimali per le coppie sorgente-destinazione interne a un sistema autonomo. Per determinare i percorsi per le coppie sorgente-destinazione che interessano più sistemi autonomi, è tuttavia necessario un protocollo di instradamento **inter-AS (inter-autonomous system routing protocol)** che coordini più AS. Il **border gateway protocol**, detto **BGP**, rappresenta l’attuale standard de facto dei protocolli di instradamento tra sistemi autonomi in Internet.
+#### Ruolo di BGP
+Per capire il ruolo di BGP, si consideri un AS e un suo router qualsiasi. Si ricordi che ogni router ha una tabella di inoltro, fondamentale per il processo di inoltro dei pacchetti. Abbiamo visto che le occorrenze della tabella di inoltro corrispondenti a destinazioni interne all’AS vengono determinate dal protocollo di instradamento intra-AS, ma chi determina quelle esterne all’AS? Questo è precisamente il ruolo di BGP. 
+
+In BGP, i pacchetti non vengono instradati verso uno specifico indirizzo, ma piuttosto verso **prefissi** CIDR che rappresentano una sottorete o una collezione di sottoreti. Nel mondo di BGP, una destinazione potrebbe avere la forma 138.16.68/22, che include 1024 indirizzi IP. Quindi le occorrenze delle tabelle di inoltro hanno forma $(x,I)$ dove $x$ è un prefisso di rete e $I$ è un numero di interfaccia del router. 
+
+BGP mette quindi a disposizione di ciascun router un modo per:
+1. Ottenere informazioni sulla raggiungibilità dei prefissi di sottorete da parte dei sistemi confinanti. In particolare, BGP consente a ciascuna sottorete di comunicare la propria esistenza al resto di Internet.  
+2. Determinare i percorsi “ottimi” verso le sottoreti. Un router può venire a conoscenza di più cammini verso uno specifico prefisso; per determinare il migliore, esegue localmente BGP, sulla base delle informazioni di raggiungibilità e delle politiche del sistema.
+#### Distribuzione delle informazioni dei percorsi in BGP
+
+#### Selezione delle rotte migliori
+##### Instradamento hot potato
