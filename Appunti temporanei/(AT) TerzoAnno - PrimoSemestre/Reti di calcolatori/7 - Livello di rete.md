@@ -685,6 +685,17 @@ BGP mette quindi a disposizione di ciascun router un modo per:
 > [!example] Esempio di rete con 3 AS
 > ![[Pasted image 20261222153015.png]]
 > Si consideri la rete  con tre AS: AS1, AS2 e AS3, quest’ultimo con una sottorete di prefisso x. Ogni router, in ogni AS, funge sia da **router gateway**, vale a dire un router di bordo direttamente connesso a uno o più router di altri AS, sia da router interno, connesso cioè solo a host e router interni all’AS. In AS1, per esempio, il router 1c è un router gateway, mentre 1a, 1b e 1d sono router interni.
+> 
+> Esaminiamo ora come BGP distribuirebbe le informazioni di raggiungibilità del prefisso x a tutti i router. AS3 invia un messaggio BGP ad AS2, con l’annuncio dell’esistenza in AS3 di x; denotiamo tale messaggio con “AS3 x”. Quindi AS2 invia un messaggio BGP a AS1 con l’annuncio che x esiste ed è raggiungibile passando prima da AS2 per poi arrivare a AS3: “AS2 AS3 x”. In questo modo ogni AS verrà a conoscenza non solo dell’esistenza di x, ma anche dei percorsi per raggiungerlo.
+
+Benché questa sia l’idea generale, in realtà sono i router e non gli AS a inviare gli annunci. In BGP, coppie di router si scambiano informazioni di instradamento su connessioni TCP semipermanenti usando la porta 179. Ogni connessione TCP, con tutti i messaggi BGP che vi vengono inviati, è detta **sessione BGP**, di cui esistono due tipi:
+1. Nel caso in cui questa coinvolga due sistemi autonomi viene detta **sessione BGP esterna** (sessione eBGP),  
+2. Quella tra router dello stesso sistema autonomo è chiamata **sessione BGP interna** (sessione iBGP). 
+
+Generalmente, in BGP c’è una connessione TCP di questo tipo per ciascun collegamento che connette direttamente due router in due diversi sistemi autonomi.
+
+> [!example] Esempio di rete con 3 AS, con indicazioni eBGP e iBGP
+> ![[Pasted image 20261222155311.png]]
 
 #### Selezione delle rotte migliori
 ##### Instradamento hot potato
