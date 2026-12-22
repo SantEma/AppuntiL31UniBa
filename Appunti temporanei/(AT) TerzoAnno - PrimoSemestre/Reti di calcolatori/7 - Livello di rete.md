@@ -723,4 +723,8 @@ Quando un router interno a un AS apprende tramite BGP l'esistenza di due o più 
 
 Il router cerca quindi di far uscire i pacchetti dal proprio AS il più rapidamente possibile, ossia sostenendo il costo interno minimo, senza preoccuparsi minimamente del costo, della lunghezza o della qualità delle tratte rimanenti al di fuori del proprio AS fino alla destinazione finale. Per questa ragione, l'instradamento hot potato è classificato come un **algoritmo egoista**: esso ottimizza esclusivamente i costi interni al proprio sistema autonomo e ignora tutte le altre componenti del costo end-to-end esterne al proprio dominio amministrativo.
 
+> [!info] Passi per aggiungere una destinazione esterna al sistema autonomo in una tabella di inoltro
+> ![[Pasted image 20261222162939.png]]
+
+
 ##### Algoritmo di selezione delle rotte
