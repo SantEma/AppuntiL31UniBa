@@ -701,6 +701,21 @@ Generalmente, in BGP c’è una connessione TCP di questo tipo per ciascun colle
 > Esaminiamo ora come BGP distribuirebbe le informazioni di raggiungibilità del prefisso x ad AS1 e AS2. In router gateway 3a invia un messaggio eBGP “AS3 x” al router gateway 2c che a sua volta lo invia su una sessione iBGP a tutti i router di AS2 compreso il gateway 2a. Quest’ultimo quindi invia un messaggio eBGP “AS2 AS3 x” al router gateway 1c, che infine usa iBGP per inviare il messaggio “AS2 AS3 x” a tutti i router di AS1. Completato tale processo, ogni router di AS1 e AS2 è a conoscenza dell’esistenza di x e del percorso per raggiungerlo. 
 > 
 #### Selezione delle rotte migliori
+Quando un router annuncia un prefisso per una sessione BGP, include anche un certo numero di **attributi BGP**. In gergo, un prefisso assieme ai suoi attributi è detto **rotta** (route). Due dei più importanti attributi sono AS-PATH e NEXT-HOP:
+
+- **AS-PATH** elenca i sistemi autonomi attraverso i quali è passato l’annuncio del prefisso. Quando un prefisso attraversa un sistema autonomo, questi aggiunge il proprio ASN all’attributo ASPATH. 
+- **NEXT-HOP** riporta l’interfaccia del router che inizia l’AS-PATH. 
+
+
+> [!example] Rete con aggiunta del collegamento tra AS1 e AS3.
+> ![[Pasted image 20261222161502.png]]
+>Per esempio, consideriamo la rete da 3 AS, con due rotte da AS1 a x: una usa l’AS-PATH “AS2 AS3”, l’altra “AS3”. I router usano tale attributo per rilevare ed evitare gli annunci reiterati. Nello specifico, se un router vede che il proprio AS è contenuto nella lista di percorsi, rifiuta l’annuncio.
+>
+>L’attributo NEXTHOP per la rotta “AS2 AS3 x” da AS1 a x passando per AS2 è l’indirizzo IP dell’interfaccia a sinistra del router 2a; l’attributo NEXT-HOP per la rotta “AS3 x” da AS1 a x che salta AS2 è l’indirizzo IP dell’interfaccia più a sinistra del router 3d. Quindi ogni router di AS1 conosce ora due rotte per il prefisso x: 
+>- L’indirizzo IP dell’interfaccia più a sinistra del router 2a: AS2 AS3; 
+>- L’indirizzo IP dell’interfaccia più a sinistra del router 3d: AS3; x
+>  
+>  Ogni rotta è quindi scritta come una lista di tre elementi: NEXT-HOP, ASPATH, prefisso x. Si noti che NEXT-HOP è l’indirizzo IP di un router che non appartiene ad AS1, ma a una sottorete collegata direttamente ad AS1.
 
 ##### Instradamento hot potato
 ##### Algoritmo di selezione delle rotte
