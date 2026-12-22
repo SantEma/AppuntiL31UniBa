@@ -750,3 +750,6 @@ Nella pratica reale, BGP non adotta l'instradamento hot potato come unico criter
 > [!example] Esempio di hot potato misto alle regole
 > Applicando questo algoritmo completo al medesimo esempio del router 1b verso il prefisso $x$ (e supponendo uguale preferenza locale per entrambe le rotte), il risultato cambia rispetto all'hot potato puro. La regola 2 viene infatti valutata prima della regola 3: la rotta via AS2 (con AS-PATH composto da due sistemi autonomi, AS2 AS3, NEXT-HOP 2a e uscita dal router 1c) viene scartata a favore della rotta diretta via AS3 (con AS-PATH composto da un solo sistema autonomo, AS3, NEXT-HOP 3d e uscita dal router 1d). In questo modo, la politica complessiva di BGP supera il comportamento puramente egoista del solo instradamento hot potato e contribuisce a ridurre anche il ritardo complessivo end-to-end. 
 > Resta comunque fermo che le politiche di instradamento definite dall'amministratore dell'AS (che agiscono attraverso la preferenza locale e il controllo selettivo degli annunci) possono sempre prevalere su qualsiasi considerazione legata sia alla brevità dell'AS-PATH sia alla procedura hot potato.
+
+> [!info] Politiche di instradamento inter-AS e intra-AS
+> ![[Pasted image 20261222202458.png]]
