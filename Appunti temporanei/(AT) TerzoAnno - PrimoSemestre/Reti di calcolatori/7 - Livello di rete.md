@@ -658,6 +658,20 @@ In pratica, questo modello con la sua visione omogenea dei router risulta un po�
 
 Questi problemi possono essere risolti organizzando i router in **sistemi autonomi** (AS, Autonomous System), generalmente composti da gruppi di router posti sotto lo stesso controllo amministrativo. A volte i router e i collegamenti di un ISP formano un unico AS, gigante nel caso di ISP tier-1, altre volte gli ISP partizionano la loro rete in più AS. Un AS è identificato da un numero di sistema autonomo (ASN) univoco che gli viene assegnato da ICANN, esattamente come gli indirizzi IP. 
 
+
+In origine, lo standard BGP definiva gli ASN come numeri interi senza segno a 16 bit, mettendo a disposizione uno spazio complessivo di $2^{16}$ valori (da `0` a `65535`, pari a 65.536 identificativi). Con la continua espansione di Internet e la crescita del numero di reti autonome, questo spazio si è rivelato insufficiente; è stata pertanto introdotta l'estensione agli ASN a 32 bit (RFC 6793), che amplia la disponibilità a $2^{32}$ valori (da `0` a `4294967295`, oltre 4,29 miliardi di identificativi), inglobando nei primi 65.536 valori il vecchio spazio a 16 bit per mantenere la retrocompatibilità.
+
+Sia nello spazio a 16 bit sia in quello esteso a 32 bit, non tutti i valori sono assegnabili liberamente sull'Internet pubblica. Lo standard distingue infatti tra ASN pubblici (univoci a livello globale e instradabili su Internet), ASN privati (utilizzabili internamente da organizzazioni che non necessitano di un identificativo pubblico, ad esempio in reti isolate o connesse a un unico provider, in modo analogo agli indirizzi IP privati della RFC 1918) e valori riservati non assegnabili:
+
+| Formato | Intervallo ASN              | Categoria e utilizzo                                                                                            |
+| ------- | --------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| 16 bit  | `0` e `65535`               | Valori riservati (non assegnabili)                                                                              |
+| 16 bit  | `1` - `64511`               | ASN pubblici assegnati da IANA tramite i RIR (esclusi piccoli blocchi riservati a documentazione o transizione) |
+| 16 bit  | `64512` - `65534`           | Intervallo privato a 16 bit (1.023 valori riservati a uso interno, non instradabili sull'Internet pubblica)     |
+| 32 bit  | `65536` - `4199999999`      | ASN pubblici estesi assegnati da IANA tramite i RIR (al netto di piccoli blocchi riservati)                     |
+| 32 bit  | `4200000000` - `4294967294` | Intervallo privato a 32 bit (riservato a uso interno per reti private di grandi dimensioni)                     |
+| 32 bit  | `4294967295`                | Valore riservato (non assegnabile)                                                                              |
+
 I router di un AS eseguono lo stesso algoritmo di instradamento e gli uni hanno informazioni sugli altri. L’algoritmo di instradamento in esecuzione in un AS è detto **protocollo di instradamento interno al sistema autonomo** (intraAS routing protocol)
 
 OSPF è un protocollo link-state che utilizza il **flooding** (inondazione) per inviare in broadcast le informazioni riguardo lo stato dei collegamenti e l’algoritmo di Dijkstra per la determinazione del percorso a costo minimo. In OSPF, un router costruisce una mappa topologica, cioè un grafo, dell’intero sistema autonomo e manda in esecuzione (locale) l’algoritmo di Dijkstra per determinare un albero dei cammini minimi verso tutte le sottoreti (albero in cui il router stesso rappresenta il nodo radice). I costi dei collegamenti vengono fissati dall’amministratore di rete, che può scegliere di impostarli tutti a 1 (ottenendo di conseguenza l’instradamento con il minimo numero di hop), oppure in modo inversamente proporzionale alla capacità del collegamento (al fine di scoraggiare l’uso di collegamenti con poca banda). OSPF non impone una politica sulla scelta dei pesi dei collegamenti (lavoro che compete all’amministratore di rete), ma fornisce invece i meccanismi per determinare l’instradamento con percorso a costo minimo per un dato insieme di pesi dei collegamenti.
@@ -700,12 +714,40 @@ Generalmente, in BGP c’è una connessione TCP di questo tipo per ciascun colle
 > Notiamo che le linee di sessione BGP non sempre corrispondono ai collegamenti fisici. 
 > Esaminiamo ora come BGP distribuirebbe le informazioni di raggiungibilità del prefisso x ad AS1 e AS2. In router gateway 3a invia un messaggio eBGP “AS3 x” al router gateway 2c che a sua volta lo invia su una sessione iBGP a tutti i router di AS2 compreso il gateway 2a. Quest’ultimo quindi invia un messaggio eBGP “AS2 AS3 x” al router gateway 1c, che infine usa iBGP per inviare il messaggio “AS2 AS3 x” a tutti i router di AS1. Completato tale processo, ogni router di AS1 e AS2 è a conoscenza dell’esistenza di x e del percorso per raggiungerlo. 
 > 
+#### Formato dei pacchetti BGP
+Tutti i messaggi scambiati tra peer su una sessione BGP (sia eBGP sia iBGP) condividono un'intestazione comune di lunghezza fissa pari a 19 byte, seguita da un campo dati di lunghezza variabile il cui contenuto dipende dallo specifico tipo di messaggio trasportato.
+##### Intestazione comune e tipi di messaggio
+L'intestazione di ciascun pacchetto BGP è composta da tre campi sequenziali, seguiti dal payload:
+
+| Campo | Dimensione | Funzione |
+| --- | --- | --- |
+| **Marker** (Authentication) | 16 byte | Sequenza di 16 byte con tutti i bit impostati a 1, utilizzata per individuare l'inizio del messaggio BGP e garantire la sincronizzazione sul flusso TCP (prevista in origine anche per funzioni di autenticazione) |
+| **Length** | 2 byte | Lunghezza totale del messaggio BGP espressa in byte, comprensiva dei 19 byte dell'intestazione e del campo dati |
+| **Type** | 1 byte | Codice che identifica la tipologia del messaggio BGP contenuto nel campo dati |
+| **Data** | Variabile | Corpo del messaggio, strutturato secondo quanto previsto dallo specifico valore del campo Type |
+
+In base alle specifiche del protocollo (RFC 4271 e RFC 2918), il campo **Type** distingue cinque tipologie di messaggi BGP:
+- **Open**: consente di aprire una sessione BGP con un router vicino subito dopo l'instaurazione della connessione TCP sulla porta 179, negoziando i parametri di funzionamento della sessione.
+- **Keepalive**: messaggio periodico privo di payload dati, inviato regolarmente per confermare che la sessione BGP e il router adiacente sono ancora attivi e raggiungibili.
+- **Update**: costituisce il messaggio operativo fondamentale di BGP, responsabile del vero e proprio scambio delle informazioni di instradamento tra i peer (annuncio di nuovi percorsi e revoca di rotte non più valide).
+- **Notification**: segnala il rilevamento di condizioni di errore durante la sessione BGP e comporta normalmente la chiusura immediata della connessione.
+- **Route-Refresh**: introdotto dalla RFC 2918, permette a un router di richiedere al proprio vicino di riannunciare tutte le rotte conosciute; risulta particolarmente utile dopo una modifica delle politiche di instradamento locali, poiché consente di rivalutare le rotte senza dover chiudere e riaprire la sessione TCP.
+
+##### Struttura interna del messaggio UPDATE
+Il messaggio **UPDATE** è lo strumento mediante il quale i peer eBGP e iBGP pubblicano e ritirano le rotte. Subito dopo l'intestazione comune di 19 byte, il campo dati di un messaggio UPDATE è organizzato nei seguenti campi:
+- **Unfeasible Routes Length**: indica la lunghezza in byte del campo successivo `Withdrawn Routes`, segnalando quanto spazio occupano le rotte da rimuovere.
+- **Withdrawn Routes**: riporta l'elenco dei prefissi di rete che non sono più raggiungibili tramite il router mittente e che devono quindi essere ritirati dalle tabelle di instradamento dei router riceventi.
+- **Total Path Attribute Length**: indica la lunghezza complessiva in byte del blocco successivo `Path Attributes`.
+- **Path Attributes**: descrivono le proprietà del percorso associato ai prefissi annunciati nel messaggio. Tra gli attributi principali figurano:
+  - **ORIGIN**: indica il modo in cui il sistema autonomo di appartenenza della rete ha inserito originariamente il prefisso in BGP; assume valore `IGP` se la rotta proviene dal protocollo di instradamento interno dell'AS, oppure `INCOMPLETE` se è stata acquisita da altre fonti (per esempio mediante la configurazione di una rotta statica; storicamente era contemplato anche il valore `EGP`).
+  - **AS-PATH**: elenca in ordine la sequenza di sistemi autonomi da attraversare per raggiungere il prefisso annunciato (approfondito nella sezione seguente).
+  - **NEXT-HOP**: specifica l'indirizzo IP del router di frontiera dell'AS vicino verso cui inoltrare i pacchetti diretti al prefisso (anch'esso analizzato nella sezione seguente).
+- **Network Layer Reachability Information (NLRI)**: contiene l'elenco dei prefissi di rete raggiungibili attraverso il router che invia il messaggio UPDATE, tutti accomunati dal medesimo insieme di attributi di percorso. Ciascun prefisso viene codificato in forma compatta come coppia composta dalla lunghezza della maschera e dai soli byte significativi del prefisso; per esempio, il prefisso `193.204.187.0/24` è rappresentato come $\langle 24, 193.204.187 \rangle$.
 #### Selezione delle rotte migliori
 Quando un router annuncia un prefisso per una sessione BGP, include anche un certo numero di **attributi BGP**. In gergo, un prefisso assieme ai suoi attributi è detto **rotta** (route). Due dei più importanti attributi sono AS-PATH e NEXT-HOP:
 
-- **AS-PATH** elenca i sistemi autonomi attraverso i quali è passato l’annuncio del prefisso. Quando un prefisso attraversa un sistema autonomo, questi aggiunge il proprio ASN all’attributo ASPATH. 
+- **AS-PATH** elenca i sistemi autonomi attraverso i quali è passato l’annuncio del prefisso. Quando un prefisso attraversa un sistema autonomo, questi aggiunge il proprio ASN all'attributo ASPATH. 
 - **NEXT-HOP** riporta l’interfaccia del router che inizia l’AS-PATH. 
-
 
 > [!example] Rete con aggiunta del collegamento tra AS1 e AS3.
 > ![[Pasted image 20261222161502.png]]
@@ -745,7 +787,6 @@ Nella pratica reale, BGP non adotta l'instradamento hot potato come unico criter
 2. **AS-PATH più breve**: tra le rotte rimaste a parità di preferenza locale, si seleziona quella con l'AS-PATH più corto, ossia il percorso che attraversa il minor numero di sistemi autonomi.
 3. **Instradamento hot potato**: qualora permangano più rotte con la stessa preferenza locale e la medesima lunghezza dell'AS-PATH, si seleziona la rotta il cui router NEXT-HOP è più vicino secondo la metrica a costo minimo calcolata dal protocollo intra-AS.
 4. **Identificatori BGP**: se al termine dei criteri precedenti sussiste ancora più di una rotta candidata, il router risolve la parità ricorrendo agli identificatori BGP.
-
 
 > [!example] Esempio di hot potato misto alle regole
 > Applicando questo algoritmo completo al medesimo esempio del router 1b verso il prefisso $x$ (e supponendo uguale preferenza locale per entrambe le rotte), il risultato cambia rispetto all'hot potato puro. La regola 2 viene infatti valutata prima della regola 3: la rotta via AS2 (con AS-PATH composto da due sistemi autonomi, AS2 AS3, NEXT-HOP 2a e uscita dal router 1c) viene scartata a favore della rotta diretta via AS3 (con AS-PATH composto da un solo sistema autonomo, AS3, NEXT-HOP 3d e uscita dal router 1d). In questo modo, la politica complessiva di BGP supera il comportamento puramente egoista del solo instradamento hot potato e contribuisce a ridurre anche il ritardo complessivo end-to-end. 
