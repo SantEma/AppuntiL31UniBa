@@ -20,20 +20,6 @@
               "icon": "lucide-file",
               "title": "7 - Livello di rete"
             }
-          },
-          {
-            "id": "06ec0059520b2dde",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "7 - Livello di rete"
-            }
           }
         ]
       }
@@ -187,7 +173,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 315.968017578125
+    "width": 315.968017578125,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
