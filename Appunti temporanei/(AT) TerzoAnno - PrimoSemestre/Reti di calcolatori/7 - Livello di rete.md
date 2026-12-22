@@ -699,3 +699,4 @@ Generalmente, in BGP c’è una connessione TCP di questo tipo per ciascun colle
 
 #### Selezione delle rotte migliori
 ##### Instradamento hot potato
+##### Algoritmo di selezione delle rotte
