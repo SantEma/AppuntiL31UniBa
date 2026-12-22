@@ -696,7 +696,11 @@ Generalmente, in BGP c’è una connessione TCP di questo tipo per ciascun colle
 
 > [!example] Esempio di rete con 3 AS, con indicazioni eBGP e iBGP
 > ![[Pasted image 20261222155311.png]]
-
+> Nella figura vediamo una connessione sessione eBGP tra i gateway 2a e 1c e tra i router 2c e 3a. Esistono anche sessioni BGP interne tra router interni ai sistemi autonomi. La figura mostra la configurazione comune di una sessione BGP per ciascuna coppia di router interni a un sistema autonomo, creando una rete “a maglia completa” di connessioni TCP. 
+> Notiamo che le linee di sessione BGP non sempre corrispondono ai collegamenti fisici. 
+> Esaminiamo ora come BGP distribuirebbe le informazioni di raggiungibilità del prefisso x ad AS1 e AS2. In router gateway 3a invia un messaggio eBGP “AS3 x” al router gateway 2c che a sua volta lo invia su una sessione iBGP a tutti i router di AS2 compreso il gateway 2a. Quest’ultimo quindi invia un messaggio eBGP “AS2 AS3 x” al router gateway 1c, che infine usa iBGP per inviare il messaggio “AS2 AS3 x” a tutti i router di AS1. Completato tale processo, ogni router di AS1 e AS2 è a conoscenza dell’esistenza di x e del percorso per raggiungerlo. 
+> 
 #### Selezione delle rotte migliori
+
 ##### Instradamento hot potato
 ##### Algoritmo di selezione delle rotte
