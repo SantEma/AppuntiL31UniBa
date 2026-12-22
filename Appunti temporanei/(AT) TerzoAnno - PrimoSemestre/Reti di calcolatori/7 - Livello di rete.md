@@ -727,6 +727,26 @@ Il router cerca quindi di far uscire i pacchetti dal proprio AS il più rapidame
 > Per aggiungere un prefisso esterno $x$ alla tabella di inoltro di un router adottando la tecnica hot potato, è indispensabile la cooperazione tra il protocollo di instradamento inter-AS (BGP) e il protocollo di instradamento intra-AS attivo nel sistema autonomo (per esempio OSPF). La procedura si articola in quattro passi sequenziali:
 > ![[Pasted image 20261222162939.png]]
 
-Riprendendo in esempio lo schema a 3 router aggiornato, guardiamo come ragiona il router b1
+Riprendendo in esempio lo schema a 3 router aggiornato:
 
+> [!example] Esempio di instradamento hot-potato
+> Prendiamo in esempio il router b1, che deve trasportare dei pacchetti
+>
+> Per applicare l'instradamento hot potato, il router 1b consulta le proprie informazioni di routing intra-AS per calcolare il costo del percorso minimo verso il router NEXT-HOP 2a e il costo del percorso minimo verso il router NEXT-HOP 3d. Assumendo, a titolo esemplificativo, che il costo sia definito semplicemente come il numero di collegamenti attraversati:
+> - Il percorso minimo dal router 1b al router NEXT-HOP 2a passa attraverso il router 1c (sequenza 1b, 1c, 2a) e attraversa **2 collegamenti**, presentando quindi un costo intra-AS pari a 2.
+>  - Il percorso minimo dal router 1b al router NEXT-HOP 3d passa attraverso il router 1a e il router 1d (oppure attraverso 1c e 1d, con sequenza 1b, 1a, 1d, 3d o 1b, 1c, 1d, 3d) e attraversa **3 collegamenti**, presentando quindi un costo intra-AS pari a 3.
+> 
+> Poiché il costo verso 2a (pari a 2) è inferiore al costo verso 3d (pari a 3), l'algoritmo hot potato porta il router 1b a selezionare la prima rotta, quella con NEXT-HOP 2a. Il router 1b consulta quindi la propria tabella di inoltro configurata dal protocollo intra-AS per individuare l'interfaccia di uscita $I$ che si trova sul percorso minimo verso 2a (ossia l'interfaccia verso il router 1c) e aggiunge l'associazione $(x, I)$ alla propria tabella di inoltro.
+> 
+> Questo stesso scenario permette di osservare come due router appartenenti al medesimo sistema autonomo possano operare scelte opposte verso la stessa destinazione $x$. Mentre il router 1b instrada i pacchetti diretti a $x$ attraverso AS2, il **router 1d** (anch'esso in AS1) raggiunge il router NEXT-HOP 3d attraversando un solo collegamento (costo pari a 1), mentre per raggiungere il router NEXT-HOP 2a dovrebbe attraversare 2 collegamenti passando per 1c (costo pari a 2). Di conseguenza, applicando la medesima regola hot potato, il router 1d ignora AS2 e inoltra i pacchetti per $x$ direttamente verso AS3.
 ##### Algoritmo di selezione delle rotte
+Nella pratica reale, BGP non adotta l'instradamento hot potato come unico criterio decisionale, ma lo integra all'interno di un algoritmo di selezione delle rotte più articolato. Quando un router dispone di due o più rotte valide verso lo stesso prefisso, BGP applica in sequenza rigorosa le seguenti regole di eliminazione fino a individuare un'unica rotta:
+1. **Preferenza locale (politica dell'AS)**: a ciascuna rotta viene associato un valore di preferenza locale, configurato localmente sul router o appreso da un altro router dello stesso AS secondo le scelte amministrative del gestore della rete. Vengono mantenute esclusivamente le rotte con il valore di preferenza locale più alto.
+2. **AS-PATH più breve**: tra le rotte rimaste a parità di preferenza locale, si seleziona quella con l'AS-PATH più corto, ossia il percorso che attraversa il minor numero di sistemi autonomi.
+3. **Instradamento hot potato**: qualora permangano più rotte con la stessa preferenza locale e la medesima lunghezza dell'AS-PATH, si seleziona la rotta il cui router NEXT-HOP è più vicino secondo la metrica a costo minimo calcolata dal protocollo intra-AS.
+4. **Identificatori BGP**: se al termine dei criteri precedenti sussiste ancora più di una rotta candidata, il router risolve la parità ricorrendo agli identificatori BGP.
+
+
+> [!example] Esempio di hot potato misto alle regole
+> Applicando questo algoritmo completo al medesimo esempio del router 1b verso il prefisso $x$ (e supponendo uguale preferenza locale per entrambe le rotte), il risultato cambia rispetto all'hot potato puro. La regola 2 viene infatti valutata prima della regola 3: la rotta via AS2 (con AS-PATH composto da due sistemi autonomi, AS2 AS3, NEXT-HOP 2a e uscita dal router 1c) viene scartata a favore della rotta diretta via AS3 (con AS-PATH composto da un solo sistema autonomo, AS3, NEXT-HOP 3d e uscita dal router 1d). In questo modo, la politica complessiva di BGP supera il comportamento puramente egoista del solo instradamento hot potato e contribuisce a ridurre anche il ritardo complessivo end-to-end. 
+> Resta comunque fermo che le politiche di instradamento definite dall'amministratore dell'AS (che agiscono attraverso la preferenza locale e il controllo selettivo degli annunci) possono sempre prevalere su qualsiasi considerazione legata sia alla brevità dell'AS-PATH sia alla procedura hot potato.
