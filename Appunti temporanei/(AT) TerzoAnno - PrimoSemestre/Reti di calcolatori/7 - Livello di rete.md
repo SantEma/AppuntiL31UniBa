@@ -682,5 +682,9 @@ BGP mette quindi a disposizione di ciascun router un modo per:
 2. Determinare i percorsi “ottimi” verso le sottoreti. Un router può venire a conoscenza di più cammini verso uno specifico prefisso; per determinare il migliore, esegue localmente BGP, sulla base delle informazioni di raggiungibilità e delle politiche del sistema.
 #### Distribuzione delle informazioni dei percorsi in BGP
 
+> [!example] Esempio di rete con 3 AS
+> ![[Pasted image 20261222153015.png]]
+> Si consideri la rete  con tre AS: AS1, AS2 e AS3, quest’ultimo con una sottorete di prefisso x. Ogni router, in ogni AS, funge sia da **router gateway**, vale a dire un router di bordo direttamente connesso a uno o più router di altri AS, sia da router interno, connesso cioè solo a host e router interni all’AS. In AS1, per esempio, il router 1c è un router gateway, mentre 1a, 1b e 1d sono router interni.
+
 #### Selezione delle rotte migliori
 ##### Instradamento hot potato
