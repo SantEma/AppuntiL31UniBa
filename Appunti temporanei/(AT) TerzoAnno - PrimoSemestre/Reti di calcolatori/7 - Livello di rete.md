@@ -794,7 +794,22 @@ Nella pratica reale, BGP non adotta l'instradamento hot potato come unico criter
 > Resta comunque fermo che le politiche di instradamento definite dall'amministratore dell'AS (che agiscono attraverso la preferenza locale e il controllo selettivo degli annunci) possono sempre prevalere su qualsiasi considerazione legata sia alla brevità dell'AS-PATH sia alla procedura hot potato.
 
 ##### Politiche di instradamento
-[da finire]
+Nell'instradamento su Internet, il peso delle politiche decisionali cambia nettamente a seconda che si operi all'interno di un singolo sistema autonomo o tra sistemi autonomi diversi. In un protocollo **intra-AS** (come OSPF), tutti i router appartengono in genere alla stessa organizzazione e sono gestiti da un unico amministratore: le politiche di tipo commerciale hanno quindi un ruolo secondario e l'obiettivo principale resta trovare percorsi interni a costo minimo. Al contrario, nell'instradamento **inter-AS** gestito da BGP entrano in gioco organizzazioni indipendenti con interessi economici propri, per cui le **politiche commerciali** prevalgono di norma sulle considerazioni tecniche come la brevità dell'AS-PATH o il ritardo complessivo end-to-end.
+
+Per capire come le politiche commerciali influenzino concretamente BGP, si considerano i due tipi più comuni di rapporto economico tra sistemi autonomi:
+- **Relazione cliente-provider**: il cliente paga il provider per ottenere connettività verso il resto di Internet. In cambio, il provider annuncia i prefissi del cliente a tutti gli altri vicini e annuncia al cliente le rotte verso le altre destinazioni, così il traffico diretto verso o proveniente dal cliente può attraversare la rete del provider.
+- **Relazione di peering**: due AS (di solito ISP di livello simile) si collegano direttamente per scambiare traffico tra loro e verso i rispettivi clienti, spesso senza pagamenti reciproci. In genere un collegamento di peering è limitato a questo traffico diretto e non serve a trasportare dati per reti terze.
+
+Da questi accordi deriva il principio generale che guida il routing BGP in Internet: un ISP è normalmente disposto a far transitare traffico sulla propria rete quando almeno uno dei due estremi (sorgente o destinazione) è un proprio cliente pagante, mentre evita di fungere da **rete di transito gratuita** tra due altri provider o tra due peer. Lo stesso ragionamento vale per una rete cliente collegata a due o più provider (rete **multi-homed**): non volendo trasportare a proprie spese traffico destinato ad altri ISP, evita di comportarsi da ponte tra un provider e l'altro.
+
+Sul piano operativo, senza ripetere i criteri di selezione visti nella sezione precedente, BGP applica queste politiche in due punti del proprio funzionamento:
+- **Controllo selettivo degli annunci (in uscita)**: un AS non è tenuto a pubblicare a tutti i vicini nei messaggi `UPDATE` ogni rotta che conosce. Per impedire che il traffico altrui attraversi la propria rete, gli basta non annunciare quel percorso verso il vicino interessato (per esempio, una rete cliente connessa a due provider annuncia a ciascuno soltanto i propri prefissi interni e non le rotte apprese dall'altro; allo stesso modo, di norma un ISP non annuncia a un peer o a un provider le rotte apprese da un altro peer o provider).
+- **Preferenza locale (in ingresso)**: quando un AS apprende più percorsi alternativi verso lo stesso prefisso, assegna valori di preferenza locale più alti alle rotte più vantaggiose sul piano commerciale. Di solito un ISP privilegia le rotte apprese dai clienti (da cui ricava un guadagno), poi quelle dai peer (a costo nullo o ridotto) e solo come ultima scelta quelle dai provider (il cui transito comporta un costo). Criteri come la lunghezza dell'AS-PATH e l'instradamento hot potato intervengono solo dopo, a parità di preferenza locale.
+
+Il risultato finale è che la connettività globale di Internet non dipende solo da quali collegamenti fisici esistono o da quale strada sia più breve, ma soprattutto dalle rotte che gli AS accettano di annunciare e scegliere sulla base dei propri accordi commerciali.
+
+> [!info] Politiche di instradamento inter-AS e intra-AS
+> ![[Pasted image 20261222202458.png]]
 
 > [!info] Politiche di instradamento inter-AS e intra-AS
 > ![[Pasted image 20261222202458.png]]
