@@ -795,7 +795,7 @@ Nella pratica reale, BGP non adotta l'instradamento hot potato come unico criter
 > Resta comunque fermo che le politiche di instradamento definite dall'amministratore dell'AS (che agiscono attraverso la preferenza locale e il controllo selettivo degli annunci) possono sempre prevalere su qualsiasi considerazione legata sia alla brevità dell'AS-PATH sia alla procedura hot potato.
 
 ##### Politiche di instradamento
-
+[da finire]
 
 > [!info] Politiche di instradamento inter-AS e intra-AS
 > ![[Pasted image 20261222202458.png]]
@@ -804,3 +804,4 @@ Nella pratica reale, BGP non adotta l'instradamento hot potato come unico criter
 Parliamo ora più approfonditamente del piano di controllo via SDN
 
 [da finire]
+## ICMP
