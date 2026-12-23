@@ -803,3 +803,4 @@ Nella pratica reale, BGP non adotta l'instradamento hot potato come unico criter
 ## Il piano di controllo SDN
 Parliamo ora più approfonditamente del piano di controllo via SDN
 
+[da finire]
