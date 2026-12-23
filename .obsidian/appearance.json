@@ -1,4 +1,5 @@
 {
   "cssTheme": "Flexoki",
-  "showRibbon": true
+  "showRibbon": true,
+  "theme": "system"
 }
