@@ -1,7 +1,7 @@
 
 > [!warning] Attenzione
-> Questa è una lezione di laboratorio, molto scarna di suo dalle slide. Ho fatto del mio meglio per riassumerla.
-> Se avete fatto già l'esonero (o se tu, che stai leggendo, sai che esiste un esonero nel tuo corso) vi consiglio di saltare completamente questo appunto
+> Questa è una lezione di laboratorio, molto scarna di suo dalle slide. Ho fatto del mio meglio per riassumerla senza ripetere quello precedentemente detto.
+> Se avete fatto già l'esonero (o se tu, che stai leggendo, sai che esiste un esonero nel tuo corso) vi consiglio di saltare completamente questa parte
 
 Un'applicazione di rete, definita anche applicazione distribuita, ha lo scopo di fornire o realizzare un servizio destinato a un utente finale ed è costituita da più programmi in esecuzione, ovvero processi, che operano su host diversi. All'interno della comunicazione si distinguono due ruoli fondamentali: il **client**, ossia il processo che dà inizio alla comunicazione, e il **server**, ossia il processo che rimane in attesa di essere contattato.
 

@@ -829,3 +829,23 @@ In tutti questi scenari, poter contare su un controller centralizzato con vision
 
 Sulla rete Internet pubblica e nell'interconnessione tra diversi Sistemi Autonomi, invece, restano centrali i protocolli distribuiti tradizionali come **OSPF** e soprattutto **BGP**. Le ragioni sono sia di scala sia, soprattutto, amministrative e organizzative: Internet è composta da decine di migliaia di AS indipendenti, gestiti da ISP, aziende e organizzazioni con interessi economici e policy di instradamento differenti, che non possono né vogliono delegare il controllo delle proprie rotte a un unico controller centrale comune. Di conseguenza, **BGP** rimane indispensabile per collegare gli AS tra loro secondo politiche commerciali autonome e **OSPF** continua a essere ampiamente utilizzato dentro le reti tradizionali degli ISP. I due approcci quindi coesistono: SDN all'interno di data center, reti private e domini sotto un unico gestore, e protocolli distribuiti per garantire il funzionamento globale di Internet.
 ## ICMP
+Il protocollo ICMP (Internet Control Message Protocol) viene usato da host e router per scambiarsi informazioni a livello di rete, dove il suo uso più tipico è la notifica degli errori. 
+
+ICMP è spesso considerato parte di IP, ma dal punto di vista dell’architettura si trova esattamente sopra IP, dato che i suoi messaggi vengono trasportati nei datagrammi IP: ossia, i messaggi ICMP vengono trasportati come payload di IP, esattamente come i segmenti TCP o UDP. Allo stesso modo, se un host riceve un datagramma IP, che specifica ICMP come protocollo di livello superiore, allora effettua il demultiplexing dei contenuti del datagramma a ICMP, esattamente come farebbe per contenuti TCP o UDP. 
+
+I messaggi ICMP hanno un campo tipo e un campo codice e contengono l’intestazione e i primi 8 byte del datagramma IP che ha provocato la generazione del messaggio, in modo che il mittente possa determinare il datagramma che ha causato l’errore. 
+
+> [!info] Tipo di messaggio ICMP
+> ![[Pasted image 20261223124407.png]]
+
+Notiamo che i messaggi ICMP non vengono usati soltanto per segnalare condizioni d’errore.
+
+Il noto programma `ping` invia un messaggio ICMP di tipo 8 e codice 0 verso l’host specificato. L’host destinazione, vedendo la richiesta di echo, risponde con un messaggio ICMP di tipo 0 e codice 0. La maggior parte delle implementazioni TCP/IP implementa un server ping direttamente nel sistema operativo; in altre parole, il server non è un processo. 
+
+Un altro interessante messaggio ICMP è quello di riduzione del tasso di trasmissione. Lo scopo originario di questo messaggio, raramente usato, era un controllo di congestione che consentiva a un router congestionato di inviare un messaggio ICMP a un host, per forzarlo a ridurre il proprio tasso di trasmissione. Abbiamo visto precedentemente che TCP ha un meccanismo di controllo della congestione che opera a livello di trasporto e che i bit della notifica di congestione esplicita possono essere usati dai dispositivi del livello di rete per segnalare una congestione. 
+
+Anche `traceroute`, che consente di rilevare il percorso tra due host, utilizza messaggi ICMP. Per determinare i nomi e gli indirizzi dei router tra sorgente e destinazione, il programma invia una serie di datagrammi IP ordinari verso la destinazione, ciascuno dei quali trasporta un segmento UDP con un numero di porta improbabile, il primo con TTL pari a 1, il secondo pari a 2, il terzo pari a 3 e così via. Inoltre, la sorgente avvia un timer per ogni datagramma. Quando l’n-esimo datagramma giunge all’n-esimo router, quest’ultimo nota che TTL è appena scaduto. Secondo le regole del protocollo IP, il router lo scarta e invia alla sorgente un messaggio di errore ICMP (tipo 11 codice 0). Quando il messaggio giunge alla sorgente, questa ottiene il tempo di andata e ritorno a partire dal timer e dal nome e dall’indirizzo IP dell’n-esimo router indicati da ICMP.
+
+
+
+Durante l’esecuzione di una sessione HTTP potreste per esempio incontrare il messaggio “Rete di destinazione irraggiungibile” (Destination network unreachable). Questo messaggio ha origine da ICMP. Da qualche parte, un router IP non è stato in grado di trovare un percorso verso l’host specificato nella vostra applicazione Telnet (FTP, HTTP) e quindi ha composto e poi inviato al vostro host un messaggio ICMP di tipo 3 che indica l’errore.
