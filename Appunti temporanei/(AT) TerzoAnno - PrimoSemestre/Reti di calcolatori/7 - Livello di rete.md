@@ -796,6 +796,9 @@ Nella pratica reale, BGP non adotta l'instradamento hot potato come unico criter
 ##### Politiche di instradamento
 Nell'instradamento su Internet, il peso delle politiche decisionali cambia nettamente a seconda che si operi all'interno di un singolo sistema autonomo o tra sistemi autonomi diversi. In un protocollo **intra-AS** (come OSPF), tutti i router appartengono in genere alla stessa organizzazione e sono gestiti da un unico amministratore: le politiche di tipo commerciale hanno quindi un ruolo secondario e l'obiettivo principale resta trovare percorsi interni a costo minimo. Al contrario, nell'instradamento **inter-AS** gestito da BGP entrano in gioco organizzazioni indipendenti con interessi economici propri, per cui le **politiche commerciali** prevalgono di norma sulle considerazioni tecniche come la brevità dell'AS-PATH o il ritardo complessivo end-to-end.
 
+> [!info] Politiche di instradamento inter-AS e intra-AS
+> ![[Pasted image 20261222202458.png]]
+
 Per capire come le politiche commerciali influenzino concretamente BGP, si considerano i due tipi più comuni di rapporto economico tra sistemi autonomi:
 - **Relazione cliente-provider**: il cliente paga il provider per ottenere connettività verso il resto di Internet. In cambio, il provider annuncia i prefissi del cliente a tutti gli altri vicini e annuncia al cliente le rotte verso le altre destinazioni, così il traffico diretto verso o proveniente dal cliente può attraversare la rete del provider.
 - **Relazione di peering**: due AS (di solito ISP di livello simile) si collegano direttamente per scambiare traffico tra loro e verso i rispettivi clienti, spesso senza pagamenti reciproci. In genere un collegamento di peering è limitato a questo traffico diretto e non serve a trasportare dati per reti terze.
@@ -807,12 +810,6 @@ Sul piano operativo, senza ripetere i criteri di selezione visti nella sezione p
 - **Preferenza locale (in ingresso)**: quando un AS apprende più percorsi alternativi verso lo stesso prefisso, assegna valori di preferenza locale più alti alle rotte più vantaggiose sul piano commerciale. Di solito un ISP privilegia le rotte apprese dai clienti (da cui ricava un guadagno), poi quelle dai peer (a costo nullo o ridotto) e solo come ultima scelta quelle dai provider (il cui transito comporta un costo). Criteri come la lunghezza dell'AS-PATH e l'instradamento hot potato intervengono solo dopo, a parità di preferenza locale.
 
 Il risultato finale è che la connettività globale di Internet non dipende solo da quali collegamenti fisici esistono o da quale strada sia più breve, ma soprattutto dalle rotte che gli AS accettano di annunciare e scegliere sulla base dei propri accordi commerciali.
-
-> [!info] Politiche di instradamento inter-AS e intra-AS
-> ![[Pasted image 20261222202458.png]]
-
-> [!info] Politiche di instradamento inter-AS e intra-AS
-> ![[Pasted image 20261222202458.png]]
 ## Il piano di controllo SDN
 Richiamando la distinzione tra piano dei dati e piano di controllo introdotta in [[#Introduzione]] e in [[#Il piano di controllo]], il **piano di controllo SDN (Software-Defined Networking)** costituisce la logica globale di rete che governa non solo l'inoltro dei pacchetti tra i dispositivi, ma anche la configurazione e la gestione coordinata dei dispositivi stessi e dei relativi servizi. Nella terminologia SDN i dispositivi di inoltro vengono chiamati **packet switch** (o semplicemente **switch**) anziché router, proprio perché, grazie all'inoltro generalizzato le decisioni locali non si basano più sul solo indirizzo IP di destinazione ma possono considerare campi di intestazione dei livelli 2, 3 e 4.
 
@@ -860,7 +857,6 @@ Il noto programma `ping` invia un messaggio ICMP di tipo 8 e codice 0 verso l’
 > [!example] Esempio di ping accettato
 > ![[Pasted image 20261223130518.png]]
 
-
 Un altro interessante messaggio ICMP è quello di riduzione del tasso di trasmissione. Lo scopo originario di questo messaggio, raramente usato, era un controllo di congestione che consentiva a un router congestionato di inviare un messaggio ICMP a un host, per forzarlo a ridurre il proprio tasso di trasmissione. Abbiamo visto precedentemente che TCP ha un meccanismo di controllo della congestione che opera a livello di trasporto e che i bit della notifica di congestione esplicita possono essere usati dai dispositivi del livello di rete per segnalare una congestione. 
 
 Anche `traceroute` (visto in [[Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/1 - Introduzione|1 - Introduzione]]), che consente di rilevare il percorso tra due host, utilizza messaggi ICMP. Per determinare i nomi e gli indirizzi dei router tra sorgente e destinazione, il programma invia una serie di datagrammi IP ordinari verso la destinazione, ciascuno dei quali trasporta un segmento UDP con un numero di porta improbabile, il primo con TTL pari a 1, il secondo pari a 2, il terzo pari a 3 e così via. Inoltre, la sorgente avvia un timer per ogni datagramma. Quando l’n-esimo datagramma giunge all’n-esimo router, quest’ultimo nota che TTL è appena scaduto. Secondo le regole del protocollo IP, il router lo scarta e invia alla sorgente un messaggio di errore ICMP (tipo 11 codice 0). Quando il messaggio giunge alla sorgente, questa ottiene il tempo di andata e ritorno a partire dal timer e dal nome e dall’indirizzo IP dell’n-esimo router indicati da ICMP.
@@ -868,3 +864,5 @@ Anche `traceroute` (visto in [[Appunti temporanei/(AT) TerzoAnno - PrimoSemestre
 > [!example] Esempio di traceroute accettato
 > ![[Pasted image 20261223130748.png]]
 > Come fa traceroute a sapere quando smettere di inviare segmenti UDP? Ricordiamo che la sorgente incrementa il campo TTL di ciascun datagramma inviato. Pertanto, uno di questi alla fine completerà il percorso verso l’host di destinazione. Dato che questo datagramma contiene un segmento UDP con un numero di porta improbabile, l’host di destinazione restituisce alla sorgente un messaggio ICMP di porta non raggiungibile (tipo 3 codice 3). L’host sorgente, quando riceve questo particolare messaggio ICMP, sa che non deve inviare ulteriori pacchetti. Il programma traceroute standard in effetti invia blocchi di tre pacchetti con identico TTL e di conseguenza offre tre risultati per ciascun TTL. In questo modo, l’host sorgente apprende quanti e quali sono i router che lo separano dalla destinazione, nonché il tempo di andata e ritorno. Notiamo che il programma client traceroute deve essere in grado di istruire il sistema operativo per generare datagrammi UDP con valori specifici di TTL e deve anche essere in grado di recepire notifiche da parte del sistema operativo all’arrivo di messaggi ICMP.
+
+Come sappiamo, ICMP esiste per tutti e due i protocolli IP (IPv4 e IPv6), con ICMPv6 che presenta nuovi tipi e codici, insieme alla redifizione di vecchi
