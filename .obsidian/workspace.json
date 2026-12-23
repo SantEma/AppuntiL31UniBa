@@ -11,12 +11,17 @@
             "id": "1ce5691ce7b106fe",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/2 - Cinematica.pdf"
+                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
-              "icon": "lucide-file-text",
-              "title": "2 - Cinematica"
+              "icon": "lucide-file",
+              "title": "7 - Livello di rete"
             }
           }
         ]
@@ -156,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/2 - Cinematica.pdf",
+                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -170,8 +175,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 315.968017578125,
-    "collapsed": true
+    "width": 315.968017578125
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -186,8 +190,8 @@
   },
   "active": "1ce5691ce7b106fe",
   "lastOpenFiles": [
-    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/01 - Vettori.pdf",
     "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/2 - Cinematica.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/01 - Vettori.pdf",
     "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/02a - Esercizi Meccanica - Cinematica.pdf",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
     "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica",
