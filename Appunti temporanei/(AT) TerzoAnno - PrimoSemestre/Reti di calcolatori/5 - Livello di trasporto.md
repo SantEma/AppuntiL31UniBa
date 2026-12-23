@@ -242,7 +242,7 @@ Per illustrare il meccanismo procederemo in due fasi: analizzeremo prima un mode
 > 3. **Ricezione di un `ACK` con valore $y$:** grazie agli `ACK` cumulativi, se $y > \text{SendBase}$, il mittente aggiorna `SendBase = y` e, se restano altri segmenti in transito privi di riscontro, riavvia il timer per il nuovo segmento più vecchio in sospeso.
 
 La logica del mittente semplificato è riassunta dal seguente pseudocodice:
-```text
+```c
 NextSeqNum = InitialSeqNumber
 SendBase = InitialSeqNumber
 
