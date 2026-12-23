@@ -850,3 +850,5 @@ Un altro interessante messaggio ICMP è quello di riduzione del tasso di trasmis
 
 Anche `traceroute` (visto in [[Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/1 - Introduzione|1 - Introduzione]]), che consente di rilevare il percorso tra due host, utilizza messaggi ICMP. Per determinare i nomi e gli indirizzi dei router tra sorgente e destinazione, il programma invia una serie di datagrammi IP ordinari verso la destinazione, ciascuno dei quali trasporta un segmento UDP con un numero di porta improbabile, il primo con TTL pari a 1, il secondo pari a 2, il terzo pari a 3 e così via. Inoltre, la sorgente avvia un timer per ogni datagramma. Quando l’n-esimo datagramma giunge all’n-esimo router, quest’ultimo nota che TTL è appena scaduto. Secondo le regole del protocollo IP, il router lo scarta e invia alla sorgente un messaggio di errore ICMP (tipo 11 codice 0). Quando il messaggio giunge alla sorgente, questa ottiene il tempo di andata e ritorno a partire dal timer e dal nome e dall’indirizzo IP dell’n-esimo router indicati da ICMP.
 
+> [!example] Esempio di traceroute accettato
+> ![[Pasted image 20261223130748.png]]
