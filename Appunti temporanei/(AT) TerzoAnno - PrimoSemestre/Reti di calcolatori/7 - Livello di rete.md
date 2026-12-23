@@ -650,7 +650,7 @@ Per evitare i cicli di instradamento tra nodi adiacenti e arginare il problema d
 - Il **poisoned reverse** (inversione avvelenata) applica lo stesso principio in modo esplicito. Se il nodo $y$ raggiunge la destinazione $d$ passando per il vicino $x$, continua a includere $d$ nel vettore delle distanze inviato a $x$, ma dichiara intenzionalmente una distanza infinita, annunciando $D_y(d) = \infty$ anche se conosce il proprio costo reale finito. Il nodo $y$ continua a inviare questo valore infinito per tutto il tempo in cui $x$ rimane il suo next hop verso $d$: vedendo una distanza infinita attraverso $y$, il nodo $x$ non proverà mai a usare $y$ come alternativa verso $d$. Se in seguito $y$ trova un cammino minimo diverso che non passa più per $x$, smette di avvelenare la rotta e comunica a $x$ il proprio costo reale; a quel punto, se $x$ decide a sua volta di instradare verso $d$ tramite $y$, sarà $x$ ad annunciare $D_x(d) = \infty$ verso $y$. Rispetto allo split horizon, il poisoned reverse segnala in modo esplicito l'indisponibilità del percorso invece di limitarsi a ometterlo.
 
 Nonostante siano efficaci in molti scenari pratici, né lo split horizon né il poisoned reverse risolvono in modo definitivo il problema del conteggio all'infinito, visto che prevedono soltanto  casi in cui i cicli di instradamento si formino tra due nodi direttamente adiacenti. Non hanno quindi modo di rilevare né di bloccare i loop più complessi formati da tre o più nodi.
-### OSPF (instradamento interno tra sistemi autonomi)
+## OSPF (instradamento interno tra sistemi autonomi)
 Nel nostro studio degli algoritmi di instradamento abbiamo visto la rete semplicemente come una collezione di router interconnessi. Ciascun router era indistinguibile dagli altri nel senso che tutti eseguivano lo stesso algoritmo per calcolare l’instradamento attraverso la rete. 
 In pratica, questo modello con la sua visione omogenea dei router risulta un po’ semplicistico per almeno due importanti motivi:
 - **Scalabilità**: al crescere del numero di router, il tempo richiesto per calcolare, memorizzare e comunicare le informazioni di instradamento diventa proibitivo. Attualmente, Internet è costituita da centinaia di milioni di host. Archiviare le informazioni di instradamento su ciascuno di essi richiederebbe chiaramente un’enorme quantità di memoria, e il traffico generato dalla comunicazione broadcast degli aggiornamenti non lascerebbe banda per i pacchetti di dati. Un algoritmo distance-vector con interazioni tra un così grande numero di router non convergerebbe mai. Ovviamente, si deve fare qualcosa per ridurre la complessità del calcolo dei percorsi nelle reti di grandi dimensioni.
@@ -683,10 +683,9 @@ Tra i vantaggi di OSPF ricordiamo i seguenti:
 - **Percorsi con lo stesso costo**: quando più percorsi verso una destinazione hanno lo stesso costo, OSPF consente di usarli senza doverne scegliere uno per trasportare tutto il traffico;
 - **Supporto integrato per l’instradamento unicast e multicast**: per consentire l’instradamento multicast viene impiegata una semplice estensione di OSPF, MOSPF (multicast OSPF), che utilizza il database dei collegamenti OSPF e aggiunge un nuovo tipo di annuncio sullo stato dei collegamenti al meccanismo di broadcast;
 - **Supporto alle gerarchie in un dominio di instradamento**: la novità forse più significativa di OSPF è la possibilità di strutturare i sistemi autonomi in modo gerarchico. Un sistema autonomo OSPF può essere configurato in aree che eseguono diversi algoritmi di instradamento OSPF: ciascun router in un’area invia lo stato dei suoi collegamenti agli altri router nell’area. In ogni area, uno o più router di **confine d’area** (area border router) si fa carico dell’instradamento dei pacchetti indirizzati all'esterno. Un’area di un sistema autonomo OSPF è configurata per essere **l’area di dorsale** (backbone area), il cui ruolo principale è quello di instradare il traffico tra le altre aree nel sistema autonomo. La dorsale contiene sempre tutti i router di confine del sistema autonomo, ma non necessariamente soltanto quelli. L’instradamento nell'area di un sistema autonomo richiede che i pacchetti siano instradati dapprima verso il proprio router di confine (instradamento intra-area) e da questi, attraverso la dorsale, al router di confine dell’area di destinazione, che provvede a farli pervenire alla destinazione finale;
-
-### BGP (instradamento tra ISP)
+## BGP (instradamento tra ISP)
 Abbiamo appena appreso come gli ISP utilizzino OSPF per determinare i percorsi ottimali per le coppie sorgente-destinazione interne a un sistema autonomo. Per determinare i percorsi per le coppie sorgente-destinazione che interessano più sistemi autonomi, è tuttavia necessario un protocollo di instradamento **inter-AS (inter-autonomous system routing protocol)** che coordini più AS. Il **border gateway protocol**, detto **BGP**, rappresenta l’attuale standard de facto dei protocolli di instradamento tra sistemi autonomi in Internet.
-#### Ruolo di BGP
+### Ruolo di BGP
 Per capire il ruolo di BGP, si consideri un AS e un suo router qualsiasi. Si ricordi che ogni router ha una tabella di inoltro, fondamentale per il processo di inoltro dei pacchetti. Abbiamo visto che le occorrenze della tabella di inoltro corrispondenti a destinazioni interne all’AS vengono determinate dal protocollo di instradamento intra-AS, ma chi determina quelle esterne all’AS? Questo è precisamente il ruolo di BGP. 
 
 In BGP, i pacchetti non vengono instradati verso uno specifico indirizzo, ma piuttosto verso **prefissi** CIDR che rappresentano una sottorete o una collezione di sottoreti. Nel mondo di BGP, una destinazione potrebbe avere la forma 138.16.68/22, che include 1024 indirizzi IP. Quindi le occorrenze delle tabelle di inoltro hanno forma $(x,I)$ dove $x$ è un prefisso di rete e $I$ è un numero di interfaccia del router. 
@@ -694,7 +693,7 @@ In BGP, i pacchetti non vengono instradati verso uno specifico indirizzo, ma piu
 BGP mette quindi a disposizione di ciascun router un modo per:
 1. Ottenere informazioni sulla raggiungibilità dei prefissi di sottorete da parte dei sistemi confinanti. In particolare, BGP consente a ciascuna sottorete di comunicare la propria esistenza al resto di Internet.  
 2. Determinare i percorsi “ottimi” verso le sottoreti. Un router può venire a conoscenza di più cammini verso uno specifico prefisso; per determinare il migliore, esegue localmente BGP, sulla base delle informazioni di raggiungibilità e delle politiche del sistema.
-#### Distribuzione delle informazioni dei percorsi in BGP
+### Distribuzione delle informazioni dei percorsi in BGP
 
 > [!example] Esempio di rete con 3 AS
 > ![[Pasted image 20261222153015.png]]
@@ -714,7 +713,7 @@ Generalmente, in BGP c’è una connessione TCP di questo tipo per ciascun colle
 > Notiamo che le linee di sessione BGP non sempre corrispondono ai collegamenti fisici. 
 > Esaminiamo ora come BGP distribuirebbe le informazioni di raggiungibilità del prefisso x ad AS1 e AS2. In router gateway 3a invia un messaggio eBGP “AS3 x” al router gateway 2c che a sua volta lo invia su una sessione iBGP a tutti i router di AS2 compreso il gateway 2a. Quest’ultimo quindi invia un messaggio eBGP “AS2 AS3 x” al router gateway 1c, che infine usa iBGP per inviare il messaggio “AS2 AS3 x” a tutti i router di AS1. Completato tale processo, ogni router di AS1 e AS2 è a conoscenza dell’esistenza di x e del percorso per raggiungerlo. 
 > 
-#### Formato dei pacchetti BGP
+### Formato dei pacchetti BGP
 Tutti i messaggi scambiati tra peer su una sessione BGP (sia eBGP sia iBGP) condividono un'intestazione comune di lunghezza fissa pari a 19 byte, seguita da un campo dati di lunghezza variabile il cui contenuto dipende dallo specifico tipo di messaggio trasportato.
 ##### Intestazione comune e tipi di messaggio
 L'intestazione di ciascun pacchetto BGP è composta da tre campi sequenziali, seguiti dal payload:
@@ -732,7 +731,6 @@ In base alle specifiche del protocollo (RFC 4271 e RFC 2918), il campo **Type** 
 - **Update**: costituisce il messaggio operativo fondamentale di BGP, responsabile del vero e proprio scambio delle informazioni di instradamento tra i peer (annuncio di nuovi percorsi e revoca di rotte non più valide).
 - **Notification**: segnala il rilevamento di condizioni di errore durante la sessione BGP e comporta normalmente la chiusura immediata della connessione.
 - **Route-Refresh**: introdotto dalla RFC 2918, permette a un router di richiedere al proprio vicino di riannunciare tutte le rotte conosciute; risulta particolarmente utile dopo una modifica delle politiche di instradamento locali, poiché consente di rivalutare le rotte senza dover chiudere e riaprire la sessione TCP.
-
 ##### Struttura interna del messaggio UPDATE
 Il messaggio **UPDATE** è lo strumento mediante il quale i peer eBGP e iBGP pubblicano e ritirano le rotte. Subito dopo l'intestazione comune di 19 byte, il campo dati di un messaggio UPDATE è organizzato nei seguenti campi:
 - **Unfeasible Routes Length**: indica la lunghezza in byte del campo successivo `Withdrawn Routes`, segnalando quanto spazio occupano le rotte da rimuovere.
@@ -743,7 +741,7 @@ Il messaggio **UPDATE** è lo strumento mediante il quale i peer eBGP e iBGP pub
   - **AS-PATH**: elenca in ordine la sequenza di sistemi autonomi da attraversare per raggiungere il prefisso annunciato (approfondito nella sezione seguente).
   - **NEXT-HOP**: specifica l'indirizzo IP del router di frontiera dell'AS vicino verso cui inoltrare i pacchetti diretti al prefisso (anch'esso analizzato nella sezione seguente).
 - **Network Layer Reachability Information (NLRI)**: contiene l'elenco dei prefissi di rete raggiungibili attraverso il router che invia il messaggio UPDATE, tutti accomunati dal medesimo insieme di attributi di percorso. Ciascun prefisso viene codificato in forma compatta come coppia composta dalla lunghezza della maschera e dai soli byte significativi del prefisso; per esempio, il prefisso `193.204.187.0/24` è rappresentato come $\langle 24, 193.204.187 \rangle$.
-#### Selezione delle rotte migliori
+### Selezione delle rotte migliori
 Quando un router annuncia un prefisso per una sessione BGP, include anche un certo numero di **attributi BGP**. In gergo, un prefisso assieme ai suoi attributi è detto **rotta** (route). Due dei più importanti attributi sono AS-PATH e NEXT-HOP:
 
 - **AS-PATH** elenca i sistemi autonomi attraverso i quali è passato l’annuncio del prefisso. Quando un prefisso attraversa un sistema autonomo, questi aggiunge il proprio ASN all'attributo ASPATH. 
@@ -794,3 +792,5 @@ Nella pratica reale, BGP non adotta l'instradamento hot potato come unico criter
 
 > [!info] Politiche di instradamento inter-AS e intra-AS
 > ![[Pasted image 20261222202458.png]]
+
+[riprendere da Piano di controllo]
