@@ -605,6 +605,10 @@ $$d_x(y) = \text{min}_{v} \ \{ c(x, v) + d_v(y) \}$$
 
 Contemporaneamente salva il vicino $v^*(y)$ che fornisce il minimo come next hop nella tabella di inoltro.
 
+
+> [!info] Pseudocodice dell'algoritmo Bellman-Ford
+> ![[Pasted image 20261223114228.png]]
+
 > [!example] Esempio di una piccola rete
 > ![[Pasted image 20261221175239.png]]
 > Dal punto di vista pratico, quando un router $B$ riceve il vettore da un vicino $A$ e controlla una destinazione $E$, calcola il costo passando per $A$ sommando il costo del link $(B, A)$ al costo verso $E$ annunciato da $A$. Il nodo $B$ aggiorna il costo in tabella e imposta $A$ come next hop in due casi, ossia se il nuovo costo è più basso di quello salvato prima oppure se $A$ è già il next hop usato da $B$ per arrivare a $E$. La seconda regola è fondamentale perché permette al router di accorgersi subito se il percorso che sta usando è peggiorato o si è interrotto.
@@ -793,4 +797,4 @@ Nella pratica reale, BGP non adotta l'instradamento hot potato come unico criter
 > [!info] Politiche di instradamento inter-AS e intra-AS
 > ![[Pasted image 20261222202458.png]]
 
-[riprendere da Piano di controllo]
+##

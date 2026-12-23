@@ -11,17 +11,12 @@
             "id": "1ce5691ce7b106fe",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "pdf",
               "state": {
-                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
+                "file": "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/2 - Cinematica.pdf"
               },
-              "icon": "lucide-file",
-              "title": "7 - Livello di rete"
+              "icon": "lucide-file-text",
+              "title": "2 - Cinematica"
             }
           }
         ]
@@ -83,8 +78,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "2413337e7f34b214",
@@ -162,7 +156,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
+                "file": "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/2 - Cinematica.pdf",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -176,7 +170,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 315.968017578125
+    "width": 315.968017578125,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -191,18 +186,21 @@
   },
   "active": "1ce5691ce7b106fe",
   "lastOpenFiles": [
-    "Pasted image 20261222202458.png",
-    "Pasted image 20261222162939.png",
-    "Pasted image 20261222161502.png",
-    "Pasted image 20261222155311.png",
-    "Pasted image 20261222155300.png",
-    "Pasted image 20261222153015.png",
-    "Pasted image 20261221183524.png",
-    "Pasted image 20261221183513.png",
-    "Pasted image 20261221180833.png",
-    "Pasted image 20261221175239.png",
-    "Pasted image 20261221181635.png",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/01 - Vettori.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/2 - Cinematica.pdf",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/02a - Esercizi Meccanica - Cinematica.pdf",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
+    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261223114228.png",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261222202458.png",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261222162939.png",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261222161502.png",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261222155311.png",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261222155300.png",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261222153015.png",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261221183524.png",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261221183513.png",
+    "Pasted image 20261221180833.png",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/6 - Applicazioni di rete.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7.1 - Esercizi sul livello di rete.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/8 - Livello data link.md",
@@ -222,10 +220,6 @@
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/1.2 - Esercitazione specifiche algebriche.pdf",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/1.1 - (Slide Esempi) Paradigmi di programmazione e astrazione.pdf",
     "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/1 - Paradigmi di Programmazione e Astrazione.pdf",
-    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Ingegneria del software/12 - Testing.pdf",
-    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Ingegneria del software/11 - Manutenzione.pdf",
-    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Ingegneria del software/10 - OO Design.pdf",
-    "Appunti definitivi/(AD) SecondoAnno - SecondoSemestre/Ingegneria del software/9 - System design.pdf",
     "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/Programmazione/Teoria/1 - Programmazione e problemi.md",
     "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/Programmazione/Teoria/2 - Fasi di costruzione di un programma.md",
     "README.md",
