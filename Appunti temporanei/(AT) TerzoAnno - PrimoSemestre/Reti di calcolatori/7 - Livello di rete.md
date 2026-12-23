@@ -842,6 +842,10 @@ Notiamo che i messaggi ICMP non vengono usati soltanto per segnalare condizioni 
 
 Il noto programma `ping` invia un messaggio ICMP di tipo 8 e codice 0 verso l’host specificato. L’host destinazione, vedendo la richiesta di echo, risponde con un messaggio ICMP di tipo 0 e codice 0. La maggior parte delle implementazioni TCP/IP implementa un server ping direttamente nel sistema operativo; in altre parole, il server non è un processo. 
 
+> [!example] Esempio di ping accettato
+> ![[Pasted image 20261223130518.png]]
+
+
 Un altro interessante messaggio ICMP è quello di riduzione del tasso di trasmissione. Lo scopo originario di questo messaggio, raramente usato, era un controllo di congestione che consentiva a un router congestionato di inviare un messaggio ICMP a un host, per forzarlo a ridurre il proprio tasso di trasmissione. Abbiamo visto precedentemente che TCP ha un meccanismo di controllo della congestione che opera a livello di trasporto e che i bit della notifica di congestione esplicita possono essere usati dai dispositivi del livello di rete per segnalare una congestione. 
 
 Anche `traceroute` (visto in [[Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/1 - Introduzione|1 - Introduzione]]), che consente di rilevare il percorso tra due host, utilizza messaggi ICMP. Per determinare i nomi e gli indirizzi dei router tra sorgente e destinazione, il programma invia una serie di datagrammi IP ordinari verso la destinazione, ciascuno dei quali trasporta un segmento UDP con un numero di porta improbabile, il primo con TTL pari a 1, il secondo pari a 2, il terzo pari a 3 e così via. Inoltre, la sorgente avvia un timer per ogni datagramma. Quando l’n-esimo datagramma giunge all’n-esimo router, quest’ultimo nota che TTL è appena scaduto. Secondo le regole del protocollo IP, il router lo scarta e invia alla sorgente un messaggio di errore ICMP (tipo 11 codice 0). Quando il messaggio giunge alla sorgente, questa ottiene il tempo di andata e ritorno a partire dal timer e dal nome e dall’indirizzo IP dell’n-esimo router indicati da ICMP.
