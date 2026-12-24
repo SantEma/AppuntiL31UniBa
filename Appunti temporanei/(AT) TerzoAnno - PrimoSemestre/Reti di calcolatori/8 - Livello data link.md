@@ -35,7 +35,12 @@ Nel livello di collegamento, la trasmissione fisica dei frame attraverso un cana
 > 
 > Presso il nodo ricevente giungono le sequenze $D'$ ed $EDC'$, le quali possono differire dai valori originali $D$ ed $EDC$ qualora il canale abbia introdotto errori di bit. Il compito del ricevitore consiste nello stabilire, disponendo esclusivamente di $D'$ ed $EDC'$, se i dati ricevuti coincidano effettivamente con quelli inviati. Un principio fondamentale da ricordare è che nessuna tecnica di rilevazione degli errori può garantire un'affidabilità pari al 100%: esiste sempre la possibilità che si verifichino errori di bit non rilevati (undetected bit errors), ossia configurazioni di bit corrotti che il ricevitore interpreta erroneamente come valide, consegnando così un datagramma alterato al livello di rete oppure elaborando campi di intestazione corrotti. L'obiettivo progettuale consiste quindi nel ridurre al minimo la probabilità di tali eventi. In linea generale, schemi più sofisticati che impiegano un campo EDC di dimensioni maggiori assicurano un livello di affidabilità più elevato, a fronte tuttavia di un maggiore sovraccarico (overhead), sia in termini di banda occupata dai bit di controllo trasmessi sul collegamento, sia in termini di complessità computazionale richiesta al trasmettitore e al ricevitore.
 
-Le principali tecniche considerate a livello di collegamento sono il controllo di parità e il controllo a ridondanza ciclica (CRC).
+Le principali tecniche considerate a livello di collegamento sono due:
+- La tecnica più elementare di rilevamento degli errori impiega un singolo **bit di parità**. In questo schema il mittente aggiunge un bit extra ai dati da trasmettere, impostandone il valore affinché il numero complessivo di bit uguali a 1 risulti pari. Il ricevitore effettua la verifica controllando la parità della sequenza ricevuta: tale meccanismo garantisce l'individuazione di un singolo bit errato, ma non è sufficiente a proteggere in modo affidabile da alterazioni multiple.
+- Il **controllo a ridondanza ciclica**, noto con l'acronimo **CRC (Cyclic Redundancy Check)**, rappresenta una tecnica di rilevamento più avanzata e robusta rispetto al singolo bit di parità. A differenza di quest'ultimo, il CRC è progettato per rilevare efficacemente anche errori che coinvolgono più bit all'interno dello stesso frame. Grazie alla sua elevata efficacia, il CRC costituisce lo schema di riferimento impiegato a livello di collegamento nei principali standard di rete, tra cui **Ethernet** e **WiFi 802.11**
+
+
+
 ### Controllo di parità
 [da finire]
 ## Collegamenti e protocolli di accesso multiplo
