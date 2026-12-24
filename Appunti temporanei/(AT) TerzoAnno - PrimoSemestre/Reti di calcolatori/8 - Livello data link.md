@@ -37,4 +37,6 @@ Nel livello di collegamento, la trasmissione fisica dei frame attraverso un cana
 
 Le principali tecniche considerate a livello di collegamento sono il controllo di parità e il controllo a ridondanza ciclica (CRC).
 ### Controllo di parità
+[da finire]
 ## Collegamenti e protocolli di accesso multiplo
+[da finire]
