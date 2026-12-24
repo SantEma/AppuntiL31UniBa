@@ -1,5 +1,6 @@
-Come ben sappiamo dai capitoli precedenti, i datagrammi attraversano una serie di collegamenti, cablati e wireless, che iniziano all’host sorgente, passano attraverso una serie di commutatori di pacchetto (switches), router e switch, e raggiungono la destinazione. 
-[da completare con un introduzione]
+Come abbiamo visto nei capitoli precedenti, il livello di rete offre un servizio di comunicazione tra due host, occupandosi dell'inoltro e dell'instradamento dei datagrammi attraverso la rete. Nel loro percorso dall'host sorgente all'host di destinazione, i datagrammi attraversano una successione di collegamenti, cablati e wireless, passando attraverso diversi dispositivi intermedi, quali router e switch.
+
+Proseguendo nella discesa lungo la pila protocollare, dal livello di rete al **livello di collegamento (Data Link Layer)**, ci interessa ora comprendere come avvenga il trasferimento dei datagrammi attraverso ciascuno dei singoli collegamenti che costituiscono il percorso end-to-end.
 ## Introduzione
 Prima di cominciare, guardiamo qualche termine chiave:
 - Per **nodo**, faremo riferimento a qualunque dispositivo che opera a livello di collegamento
