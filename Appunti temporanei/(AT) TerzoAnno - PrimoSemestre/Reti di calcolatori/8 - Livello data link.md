@@ -38,6 +38,6 @@ Nel livello di collegamento, la trasmissione fisica dei frame attraverso un cana
 
 Le principali tecniche considerate a livello di collegamento sono due:
 - La tecnica più elementare di rilevamento degli errori impiega un singolo **bit di parità**. In questo schema il mittente aggiunge un bit extra ai dati da trasmettere, impostandone il valore affinché il numero complessivo di bit uguali a 1 risulti pari. Il ricevitore effettua la verifica controllando la parità della sequenza ricevuta: tale meccanismo garantisce l'individuazione di un singolo bit errato, ma non è sufficiente a proteggere in modo affidabile da alterazioni multiple.
-- Il **controllo a ridondanza ciclica**, noto con l'acronimo **CRC (Cyclic Redundancy Check)**, rappresenta una tecnica di rilevamento più avanzata e robusta rispetto al singolo bit di parità. A differenza di quest'ultimo, il CRC è progettato per rilevare efficacemente anche errori che coinvolgono più bit all'interno dello stesso frame. È quello più utilizzato nei protocolli di questo livello
+- Il **controllo a ridondanza ciclica**, noto con l'acronimo **CRC (Cyclic Redundancy Check)**, rappresenta una tecnica di rilevamento più avanzata e robusta rispetto al singolo bit di parità. A differenza di quest'ultimo, il CRC è progettato per rilevare efficacemente anche errori che coinvolgono più bit all'interno dello stesso frame. Oggi è quello più utilizzato proprio per la sua affidabilità
 ## Collegamenti e protocolli di accesso multiplo
 [da finire]
