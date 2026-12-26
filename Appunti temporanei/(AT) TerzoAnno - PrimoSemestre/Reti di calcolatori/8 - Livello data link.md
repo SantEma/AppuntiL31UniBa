@@ -45,6 +45,7 @@ Le principali tecniche considerate a livello di collegamento sono due:
 
 > [!important] Approfondimento sul rilevamento e correzione degli errori
 > Trovate i riferimenti all'interno del libro di Kurose, in particolare al capitolo 6.2 e i sottocapitoli 6.2.1, 6.2.2 e 6.2.3
+> Sono allegati all'interno del file [[8.1 ]]
 
 ## Collegamenti e protocolli di accesso multiplo
 [da finire]
