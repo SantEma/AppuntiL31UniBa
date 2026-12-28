@@ -48,4 +48,8 @@ Le principali tecniche considerate a livello di collegamento sono due:
 > Sono allegati all'interno del file [[8.1 - EsempiCorrezioneErrori-Kurose.pdf]].
 
 ## Collegamenti e protocolli di accesso multiplo
-[da finire]
+Esistono due tipi di collegamenti di rete:
+- **Collegamento punto a punto**: è costituito da un trasmittente a un’estremità del collegamento e da un unico ricevente all’altra. Molti protocolli del livello di collegamento sono stati progettati per questi collegamenti, tra cui PPP (point-to-point protocol) e HDLC (high-level data link control). 
+- **Collegamento broadcast**: può avere più nodi trasmittenti e riceventi connessi allo stesso canale broadcast condiviso. Il termine broadcast indica che, quando un nodo trasmette un frame, il canale lo diffonde e tutti gli altri nodi ne ricevono una copia. Ethernet e Wireless LAN sono esempi di tecnologie con collegamenti broadcast.
+
+In un canale broadcast condiviso esiste il **problema dell'accesso multiplo**
