@@ -52,4 +52,15 @@ Esistono due tipi di collegamenti di rete:
 - **Collegamento punto a punto**: è costituito da un trasmittente a un’estremità del collegamento e da un unico ricevente all’altra. Molti protocolli del livello di collegamento sono stati progettati per questi collegamenti, tra cui PPP (point-to-point protocol) e HDLC (high-level data link control). 
 - **Collegamento broadcast**: può avere più nodi trasmittenti e riceventi connessi allo stesso canale broadcast condiviso. Il termine broadcast indica che, quando un nodo trasmette un frame, il canale lo diffonde e tutti gli altri nodi ne ricevono una copia. Ethernet e Wireless LAN sono esempi di tecnologie con collegamenti broadcast.
 
-In un canale broadcast condiviso esiste il **problema dell'accesso multiplo**
+In un canale broadcast condiviso esiste il **problema dell'accesso multiplo**, ossia, dato che tutti i nodi sono in grado di trasmettere frame, può accadere che due o più lo facciano nello stesso istante. In tal caso tutti i nodi ricevono contemporaneamente più frame e tra questi si genera una **collisione** a causa della quale nessuno dei nodi riceventi riuscirà a interpretare i frame. Di conseguenza con la collisione si verifica una perdita di frame, mentre il canale rimane inutilizzato. È chiaro che, se una situazione di questo genere dovesse ripetersi con eccessiva frequenza, gran parte della banda del canale risulterebbe sprecata. Per far sì che questo problema scompaia, occorre coordinare le trasmissioni dei nodi attivi, ed è un compito che spetta ai protocolli di accesso multiplo.
+
+In generale, possiamo dividere questi protocolli di accesso multiplo in 3 categorie:
+- **Protocolli a suddivisione del canale (channel partitioning protocol)**, di cui fanno parte TDMA e FDMA;
+- **Protocolli ad accesso casuale (random access protocol)**, di cui fanno parte ALOHA, CSMA e CSMA/CD; 
+- **Protocolli a rotazione (taking-turn protocol)**, di cui fanno parte polling e token passing
+### Protocolli a suddivisione del canale
+Come abbiamo precedentemente visto all'inizio nella lezione [[Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/1 - Introduzione|1 - Introduzione]], esistono due possibili suddivisioni di un canale, ossia il multiplexing a divisione di tempo, TDM (time-division multiplexing) e quello a divisione di frequenza, FDM (frequency division multiplexing).
+
+Di questi due, oggi esistono le versioni ad accesso multiplo:
+- Nello schema **TDMA (Time Division Multiple Access)** l'accesso al canale è organizzato in round, ciascuno dei quali è diviso in slot temporali di durata fissa assegnati ai vari nodi. Ogni nodo può trasmettere esclusivamente nel proprio slot; qualora un nodo risulti inattivo e non abbia dati da inviare, il relativo slot rimane inutilizzato, comportando uno spreco di capacità.
+- Nello schema **FDMA (Frequency Division Multiple Access)** lo spettro del canale è ripartito in bande di frequenza dedicate e assegnate in modo esclusivo ai singoli nodi. Analogamente al TDMA, le bande associate ai nodi inattivi rimangono inutilizzate, generando uno spreco di risorse trasmissive.
