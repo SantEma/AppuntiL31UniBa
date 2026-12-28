@@ -1,162 +1,183 @@
-La progettazione di sistemi usabili richiede una discontinuità concettuale e metodologica profonda rispetto all'impostazione ingegneristica tradizionale. Nella progettazione tradizionale, definita **orientata al sistema** (System-Centred Design), il punto di partenza del processo è rappresentato dalla specifica formale dei requisiti funzionali. In tale contesto, l'oggetto primario di attenzione del progettista è il sistema in sé e la sua architettura hardware/software. L'utente finale riveste un ruolo marginale e passivo; gli sforzi del team di sviluppo si concentrano sulla realizzazione tecnica delle funzionalità descritte nel documento di specifica, nell'intento di raggiungere un rapporto costo/qualità ritenuto accettabile dall'organizzazione.
+## Progettare vs realizzare
+> [!info] Definizione di Progettare e Realizzare
+> Prima di costruire qualsiasi sistema informatico, è fondamentale distinguere due concetti base:
+> - **Progettare** (dal latino *proicere*, gettare avanti; in inglese *to design*): significa *"immaginare, ideare qualcosa che ancora non c'è e studiare il modo per attuarla"*. La progettazione è il ponte che unisce **ciò che esiste** (la conoscenza della situazione attuale) a **ciò che vogliamo che esista** (la descrizione della situazione desiderata, *"ciò che potrebbe essere"*), passando attraverso i **bisogni e i desideri** delle persone.
+> - **Realizzare** (dal latino *res*, realtà): significa *"rendere reale e concreto ciò che è stato ideato, attuandolo praticamente"*.
 
-Al contrario, **la progettazione dell'interazione** (Interaction Design) **e la progettazione centrata sull'essere umano** (Human-Centred Design, HCD) pongono l'utente al centro dell'intero ciclo di vita del prodotto. Il progettista non si limita a implementare funzioni, ma studia preventivamente e con estremo rigore le caratteristiche psico-fisiche, le abitudini, le limitazioni cognitive e le necessità dell'utente. L'obiettivo primario si sposta dalla semplice creazione di funzionalità alla modellazione dell'interazione che intercorre tra il sistema e la persona.
-### Limiti dell'approccio funzionale ed esemplificazioni pratiche
-L'esperienza applicativa dimostra che progettare unicamente sulla base delle funzionalità tecniche produce sistemi rigidi e difficilmente usabili. 
+### L'approccio tradizionale contro il nuovo approccio
+- **Approccio tradizionale (orientato al sistema):** ci si chiede semplicemente quali funzioni tecniche il sistema debba fornire al suo utente, dopodiché le si progetta e le si realizza.
+- **Nuovo approccio (orientato all'utente):** ci si chiede prima quali siano i **"casi d'uso"** dell'utente rispetto al sistema, ovvero come e perché la persona userà quello strumento, e si progetta l'interazione di conseguenza.
 
-> [!example] Esempio di limite di approccio funzionale
-> Un esempio emblematico di questo fallimento è rappresentato dai sistemi audio-video domestici. Tali sistemi vengono tradizionalmente progettati secondo una logica modulare perfetta dal punto di vista ingegneristico: ogni componente (amplificatore, lettore DVD, televisore, decoder) offre un insieme articolato di funzioni governabili da un proprio pannello e da un telecomando dedicato. Sebbene questo garantisca un'elevata flessibilità di configurazione tecnica, l'usabilità complessiva per l'utente risulta drammaticamente compromessa, costringendolo a gestire una pluralità di interfacce complesse e non coordinate.
+Per applicare questo nuovo approccio in modo pratico, prima ancora di progettare le funzioni del sistema, bisogna svolgere **quattro analisi fondamentali** (spesso complesse):
+1. **Analisi dell'utente:** studiare le sue caratteristiche psico-fisiche e socio-culturali.
+2. **Analisi dei bisogni:** capire i suoi bisogni e le sue aspettative in relazione al sistema.
+3. **Analisi del contesto:** studiare il contesto specifico in cui verrà usato il sistema.
+4. **Analisi dei "casi d'uso":** definire le situazioni concrete di utilizzo.
 
-Analizzando il caso specifico del telecomando televisivo, emerge una profonda discrepanza tra la prospettiva del progettista e la realtà d'uso. Mentre il progettista tende a rendere accessibili sul dispositivo tutte le combinazioni di comandi potenzialmente disponibili (dando origine a dispositivi con decine di pulsanti inutilizzati), l'utente medio desidera compiere sequenze di azioni semplici, come accendere l'impianto e selezionare un canale. Un approccio orientato all'HCD avrebbe condotto a un dispositivo essenziale con pochi comandi visibili legati ai casi d'uso frequenti, relegando i comandi di configurazione avanzata a livelli di accesso secondari.
-## Analisi fondamentali dell'HCD
-### Le quattro analisi preliminari
-Per strutturare un sistema interattivo realmente rispondente alle esigenze umane, l'Human-Centred Design stabilisce che la progettazione delle funzionalità debba essere sempre preceduta da quattro analisi fondamentali:
-1. **Analisi dell'utente**: esplorazione delle caratteristiche fisiche, cognitive, psicologiche e socio-culturali del pubblico di destinazione.
-2. **Analisi dei bisogni**: esame dettagliato delle necessità esplicite e implicite, nonché delle aspettative dell'utente nei confronti del sistema.
-3. **Analisi del contesto**: studio dell'ambiente specifico (fisico, organizzativo, sociale e tecnologico) all'interno del quale avverrà l'interazione.
-4. **Analisi dei casi d'uso**: identificazione e formalizzazione dei compiti specifici e delle sequenze di interazione utili a raggiungere scopi concreti per l'utente.
-### I quattro livelli di maturità della progettazione
-La qualità e la maturità di un processo di progettazione possono essere modellate secondo quattro livelli gerarchici progressivi:
-- **Primo livello**: il prodotto funziona da un punto di vista strettamente tecnico e computazionale.
-- **Secondo livello**: il prodotto fornisce le funzioni richieste e risponde alle specifiche, ma rimane ancorato a una prospettiva orientata al sistema (system-centred design).
-- **Terzo livello**: il prodotto è facile da imparare e da usare, incarnando appieno la filosofia dell'Human-Centred Design.
-- **Quarto livello**: il prodotto diventa "invisibile" durante l'uso.
+## Livelli di maturità della progettazione e il "Prodotto Invisibile"
+La qualità della progettazione di un prodotto attraversa **4 livelli di maturità**:
+1. **Primo livello:** il prodotto funziona (non si blocca, esegue il codice).
+2. **Secondo livello (*System-Centered Design*):** il prodotto fornisce le funzioni richieste.
+3. **Terzo livello (*Human-Centred Design*):** il prodotto è facile da imparare e da usare.
+4. **Quarto livello:** il prodotto diventa **"invisibile"** durante l'uso (permette all'utente di concentrarsi sul compito e non sullo strumento).
 
-Un artefatto interattivo raggiunge il massimo grado di usabilità quando assume la qualifica di prodotto "invisibile". In questa condizione, l'utente concentra le proprie risorse cognitive esclusivamente sul compito che sta svolgendo e non sullo strumento impiegato. L'interfaccia si dissolve nella percezione del soggetto; l'artefatto riacquista visibilità unicamente quando si verifica un malfunzionamento, un errore imprevisto o un'interruzione inattesa del flusso operativo.
-## Ingegneria dell'usabilità e modelli del ciclo di vita del software
-L'ingegneria dell'usabilità comprende, nella sua accezione più ampia, l'insieme integrato delle pratiche, dei metodi e dei processi adottati nello sviluppo dei sistemi interattivi a partire dalla fase di rilevazione dei requisiti. La disciplina si fonda su tre principi cardine imprescindibili:
-1. **Focalizzazione precoce e continua sull'utente**: comprensione diretta e costante delle caratteristiche cognitive e comportamentali degli utenti lungo tutto il progetto.
-2. **Misurazione empirica**: effettuazione costante di prove d'uso con l'utente mediante l'uso di metriche quantitative e analisi qualitative.
-3. **Sviluppo iterativo per prototipi successivi**: affinamento progressivo della soluzione progettuale attraverso cicli ripetuti di prototipazione, test e revisione.
-### Il modello "a cascata" 
-Il modello di sviluppo tradizionale adottato dall'ingegneria del software è il modello "a cascata", articolato in una sequenza rigida di fasi: definizione dei requisiti, analisi e progettazione dell'architettura, specifica di progetto, codifica, integrazione e test, rilascio e manutenzione. 
-![[Pasted image 20261014160901.png]]
-Sebbene il modello a cascata presenti vantaggi teorici legati alla chiara definizione logica delle fasi e alla presenza di checkpoint gestionali, esso risulta strutturalmente inadeguato per la realizzazione di sistemi interattivi usabili. Il problema risiede nella presunzione di poter "congelare" i requisiti iniziali prima della realizzazione. Poiché il sistema nella sua interezza viene mostrato all'utente soltanto al termine della catena produttiva, eventuali difetti di impostazione o incomprensioni dei bisogni emergono quando il costo economico e temporale della modifica è diventato ormai proibitivo.
+> [!info] Cosa significa "Prodotto Invisibile"?
+> Un prodotto è **invisibile** quando permette all'utente di pensare e concentrarsi esclusivamente sul **compito** che sta svolgendo e non sullo strumento che sta usando. Lo strumento torna a essere "visibile" (cioè ci accorgiamo della sua presenza e ci pensiamo) solo quando c'è qualcosa che non va o si rompe.
 
-L'impossibilità di definire requisiti perfetti a priori trova una spiegazione teorica nel principio del ciclo compito-artefatto (Task-Artifact Cycle). Il principio stabilisce che:
-$$\text{I bisogni dell'utente} \longrightarrow \text{fanno nascere lo strumento} \longrightarrow \text{lo strumento modifica i bisogni dell'utente}$$
-L'introduzione di ogni nuovo manufatto tecnologico modifica inevitabilmente l'ambiente operativo dell'utente e il suo modo di agire, facendo emergere nuovi bisogni prima non ipotizzabili. Si innesca così un processo evolutivo continuo e circolare tra la tecnologia e l'essere umano e di conseguenza, la bontà di uno strumento non può mai essere valutata "sulla carta" a prescindere dall'osservazione empirica dell'uso reale.
-### Il modello iterativo e la distribuzione dinamica delle risorse
-Per ovviare ai limiti della rigidità sequenziale, l'ingegneria dell'usabilità adotta modelli di sviluppo iterativi per prototipi successivi. In questo framework, la progettazione avanza per approssimazioni successive: si realizza un primo prototipo preliminare, lo si sottopone a test empirico con l'utente, si analizzano le reazioni e si modificano i requisiti e l'architettura per la produzione della versione successiva.
-![[Pasted image 20261014161012.png]]
-Come evidenziato nel modello dello **Unified Software Development Process**, all'interno di un ciclo iterativo le diverse attività (requisiti, progettazione, prototipazione, test, rilascio) non si susseguono in modo monolitico, ma procedono in parallelo per tutta la durata del progetto. Ciò che varia da un'iterazione all'altra è il peso relativo e l'allocazione delle risorse dedicate a ciascuna attività:
-- Nelle **prime iterazioni**, lo sforzo maggiore si concentra sulla definizione dei requisiti e sulla progettazione di massima, impiegando prototipi a bassa fedeltà e mock-up.
-- Nelle **iterazioni intermedie e avanzate**, il carico di lavoro si sposta progressivamente verso la prototipazione ad alta fedeltà, i test di usabilità approfonditi e le attività di codifica e rilascio.
+---
+## Ingegneria del Software vs Ingegneria dell'Usabilità
+Per ottenere sistemi realmente usabili è necessario seguire tre direttrici fondamentali (formalizzate dallo standard **ISO 9241-210**, ex ISO 13407, *Human-Centred Design Process for Interactive Systems*):
+- **Progetto centrato sull'utente:** comprendere gli utenti, i loro compiti e il contesto d'uso;
+- **Sviluppo iterativo:** articolato in 4 step di sviluppo ciclici per ottenere e raffinare un prototipo;
+- **Valutazione dei prototipi:** possibilmente condotta con gli utenti finali (o, in alternativa, tramite ispettori ed esperti di usabilità).
 
-I principali **vantaggi** del modello iterativo includono:
-- Visibilità precocemente garantita del prodotto (seppur parziale).
-- Possibilità di sperimentare empiricamente le scelte progettuali e scartare tempestivamente quelle errate.
-- Correttezza concettuale nella gestione di sistemi complessi sottoposti a co-evoluzione.
+![[IUM_Pasted image 20261013162008.png]]
 
-Di contro, i principali **svantaggi e criticità** comprendono:
-- Difficoltà nella stima preventiva dei costi e dei tempi di sviluppo complessivi.
-- Rischio di divergenza del progetto qualora le modifiche non siano gestite da un controllo rigoroso.
-- Complessità di comunicazione tra committente, dirigenti e team di progetto dovuta alla fluidità delle specifiche.
-### Integrazione nel ciclo a cascata e il modello "a stella"
-Nel tentativo di conciliare la flessibilità dell'usabilità con i processi industriali tradizionali, sono state proposte soluzioni che integrano attività centrate sull'utente (interviste, scenari, prototipi e test) come input diretti all'interno delle tradizionali fasi a cascata.
+> [!info] Definizioni di Ingegneria del Software e Ingegneria dell'Usabilità
+> - **Ingegneria del software:** è la disciplina che si occupa dei problemi tecnici e di gestione dello sviluppo dei sistemi software di qualità e senza sprechi; studia, tra l'altro, i vari modelli dei processi di progettazione e sviluppo dei sistemi software.
+> - **Ingegneria dell'usabilità:** è la disciplina che studia le tecniche, i metodi e i processi che possono essere utilizzati per progettare e sviluppare sistemi **usabili**. Nella sua accezione più ampia, comprende la totalità delle pratiche utilizzate nel processo di progettazione e sviluppo dei sistemi interattivi, a partire dalla raccolta e analisi iniziale dei requisiti. Questo approccio dimostra che l'usabilità non è un semplice ritocco estetico finale, ma un processo olistico che guida e struttura l'intero ciclo di vita del prodotto.
 
-Un approccio radicalmente non sequenziale è rappresentato dal **ciclo di vita a stella** (Star Life Cycle). In tale modello, la fase di **valutazione** occupa una posizione centrale e radiale rispetto a tutte le altre attività:
-- Analisi dei compiti e analisi funzionale.
-- Requisiti e specifiche.
-- Progettazione concettuale e formale.
-- Prototipazione.
-- Implementazione.
-![[Pasted image 20261014161837.png]]
+> [!info] La misurabilità secondo Jakob Nielsen (*Usability Engineering*, 1994)
+> *"L'ingegneria dell'usabilità è un processo, basato sull'ingegneria classica, che consiste nello specificare, quantitativamente e in anticipo, quali caratteristiche e in qual misura il prodotto finale da ingegnerizzare dovrà possedere. Questo processo è seguito dall'effettiva realizzazione del prodotto, e dalla dimostrazione che esso effettivamente possiede le caratteristiche pianificate.*
+> *L'ingegneria non è il processo di costruire un sistema perfetto con risorse infinite. Piuttosto, l'ingegneria è il processo di costruire economicamente un sistema funzionante che soddisfa una necessità. In assenza di specifiche misurabili di usabilità, non c'è alcun modo di determinare le esigenze di usabilità di un prodotto, o di misurare se il prodotto soddisfi o meno tali esigenze. Se non possiamo misurare l'usabilità, non possiamo avere un'ingegneria dell'usabilità."*
 
-Il modello a stella non impone alcun ordine di esecuzione prestabilito: il team di progettazione può avviare il processo da una qualsiasi delle punte della stella, a condizione che ogni transizione da un'attività all'altra passi obbligatoriamente attraverso un ciclo di valutazione empirica.
-## Standard ISO 9241-210 per i processi HCD
-Lo standard internazionale di riferimento per la progettazione dei sistemi interattivi usabili è l'**ISO 9241-210** (che ha sostituito ed evoluto lo storico ISO 13407). La norma definisce l'Human-Centred Design come:
-> [!info] Definizione HCD secondo ISO 9241-210
-> Un approccio allo sviluppo dei sistemi interattivi specificamente orientato alla creazione di sistemi usabili. È un'attività multidisciplinare che incorpora la conoscenza e le tecniche dei fattori umani e dell'ergonomia.
+### I 3 principi cardine dell'Ingegneria dell'Usabilità
+1. **Centralità dell'utente (Focalizzazione sull'utente):** mantenere una costante focalizzazione sull'utente, dall'inizio e per tutta la durata della progettazione, è fondamentale per evitare l'errore comune di sviluppare soluzioni tecniche eccellenti ma inutilizzabili o distaccate dalle reali necessità del pubblico di riferimento.
+2. **Testing continuo e basato sui dati (Prove con l'utente):** condurre test continui lungo tutto il processo, combinando **analisi qualitative** (opinioni, comportamenti) e **misure quantitative** (tempi di esecuzione, numero di errori), permette di validare le scelte di design basandosi su feedback reali e dati oggettivi, eliminando le supposizioni.
+3. **Sviluppo iterativo:** adottare un modello di progettazione e sviluppo iterativo basato su prototipi successivi garantisce grande flessibilità, poiché permette di testare idee, individuare difetti precocemente a basso costo e affinare progressivamente l'interfaccia fino a raggiungere la soluzione ottimale.
 
-L'applicazione dell'ergonomia richiede di considerare espressamente le capacità, i limiti, le abilità e le necessità dell'essere umano. I benefici derivanti dall'adozione dello standard includono un incremento della produttività, il miglioramento della qualità del lavoro, la riduzione dei costi di formazione e supporto tecnico, e un netto aumento della soddisfazione dell'utente.
-### I quattro principi caratterizzanti
-Qualunque sia la metodologia specifica o il framework organizzativo adottato, lo standard ISO 9241-210 stabilisce che un processo si definisce Human-Centred solo se soddisfa quattro requisiti fondamentali:
-1. **Coinvolgimento attivo degli utenti** e comprensione chiara dei requisiti dei compiti e del contesto.
-2. **Assegnazione appropriata delle funzioni** tra le persone e la tecnologia.
-3. **Iterazione sistematica delle soluzioni di progetto**.
-4. **Progettazione multidisciplinare**, con il coinvolgimento di competenze diversificate.
-### Le quattro fasi operative dello standard ISO 9241-210
-Preceduto da una fase preliminare di pianificazione del processo HCD, il ciclo di vita operativo dello standard si articola in quattro attività cicliche interconnesse:
-1. **Comprendere e specificare il contesto d'uso**:
-	- Definire le caratteristiche psicofisiche, cognitive e culturali degli utenti.
-	- Identificare le mansioni e i compiti che gli utenti dovranno eseguire.
-	- Specificare l'ambiente fisico, sociale, organizzativo e tecnologico in cui avverrà l'uso.
-2. **Specificare i requisiti dell'utente e di business**:
-	- Formalizzare i requisiti operativi dell'utente e gli obiettivi dell'organizzazione.
-	- Stabilire le metriche e gli obiettivi misurabili di usabilità.
-	- Identificare eventuali vincoli legislativi, tecnici o di mercato.
-3. **Produrre soluzioni di progettazione**:
-	- Sviluppare proposte concettuali e di dettaglio avvalendosi di competenze multidisciplinari.
-	- Rendere concrete le soluzioni realizzando simulazioni, storyboard e prototipi a fedeltà crescente.
-	- Sottoporre le soluzioni a test preliminari e gestire l'iterazione delle proposte.
-4. **Valutare il progetto rispetto ai requisiti**:
-	- Predisporre il piano di valutazione e condurre test di usabilità empirici.
-	- Fornire feedback diretto al team di sviluppo per guidare i cicli di riprogettazione.
-	- Effettuare validazioni sul campo, monitoraggio a lungo termine e documentazione sistematica dei risultati.
+---
+## I modelli di sviluppo: dal modello "a Cascata" a quello "Iterativo"
 
-Qualora la valutazione evidenzi che la soluzione non soddisfa integralmente i requisiti stabiliti, il processo riparte iterativamente rientrando nella fase 1, 2 o 3. Il rilascio avviene unicamente quando la soluzione soddisfa tutti i requisiti prefissati.
-## Ruolo dell'utente e professioni dell'usabilità
-Sebbene il modello ISO 9241-210 richieda la presenza dell'utente, le modalità del suo coinvolgimento possono variare in base alle scelte organizzative. Nel classico User-Centred Design (UCD), l'utente partecipa attivamente nella fase iniziale di rilevazione dei requisiti e nella fase di valutazione dei prototipi, rimanendo escluso dall'attività di progettazione e codifica svolta dai tecnici.
+### Il Modello Tradizionale "a Cascata" (Waterfall)
+> [!example] Schema del modello a cascata
+> ![[IUM_Pasted image 20261013163746.png]]
 
-Tuttavia, si è evidenziato come l'ascolto passivo e incondizionato delle **richieste individuali degli utenti possa rivelarsi dannoso** (Human-Centred Design Considered Harmful). Accogliere ogni singola richiesta di modifica formulata dai clienti rischia di compromettere l'architettura del software, rendendolo inutilmente complesso e incoerente a ogni nuova release. 
+Il **modello tradizionale** di sviluppo (noto come *modello a cascata*) si basa su un approccio rigidamente lineare e sequenziale: *Requisiti $\rightarrow$ Analisi e progettazione $\rightarrow$ Realizzazione $\rightarrow$ Test $\rightarrow$ Rilascio*.
+- **Pro:** Si distingue per avere fasi logiche ben definite, in cui ogni step si conclude fornendo direttamente gli input necessari alla fase successiva. Questa struttura a blocchi consente di inserire chiari punti di controllo (*check-point*) di verifica tra un passaggio e l'altro, rendendo l'intero processo *apparentemente* molto ben controllabile da un punto di vista gestionale.
+- **Contro:** La natura sequenziale impone una grave inflessibilità: una volta presa una decisione (ad esempio sui requisiti o sul design), è **estremamente costoso tornare indietro** in termini di tempo e budget per correggere o modificare il lavoro fatto in fasi avanzate. Procedendo senza iterazioni, il committente e l'utente vedono il sistema solo alla fine del lunghissimo ciclo di sviluppo, con l'altissimo rischio di trovarsi di fronte a un risultato finale insoddisfacente o che non risponde più ai bisogni iniziali. Per la progettazione di sistemi interattivi è un modello **concettualmente sbagliato e di fatto non funziona**.
 
-Per superare questa criticità, si propone l'**Activity-Centred Design** (ACD). L'ACD sposta il focus dall'utente come individuo alle attività strutturate che le persone devono svolgere. Concentrandosi sulla logica e sulle regole dell'attività, l'ACD fornisce un modello concettuale coerente; i suggerimenti o le richieste degli utenti che non si armonizzano con la struttura dell'attività vengono rigorosamente scartati dal progettista.
-### Le professioni dell'usabilità e i team multidisciplinari
-L'adozione dei processi dell'ingegneria dell'usabilità e dell'HCD richiede competenze diversificate che superano la figura del singolo sviluppatore software. Come formalizzato dalla Usability Professional Association (UPA), i team di sviluppo multidisciplinari integrano diverse figure specialistiche:
-- **User Experience Practitioner**: responsabile dell'impostazione globale dell'esperienza utente.
-- **Interface Designer**: specializzato nella modellazione visiva e d'interazione delle schermate.
-- **Usability Practitioner / Specialist**: esperto nella conduzione dei test d'usabilità e delle valutazioni empiriche.
-- **Information Architect**: responsabile dell'organizzazione logica e strutturale delle informazioni e dei percorsi di navigazione.
-- **Usability Manager**: coordinatore dei processi e del budget legato alle attività di usabilità all'interno dell'organizzazione.
-### Valutazione costi e benefici
-L'integrazione delle attività di usabilità richiede un investimento economico iniziale legato alla conduzione di test e alla produzione di prototipi. Tuttavia, l'analisi costi-benefici dimostra che le attività di usabilità generano un ritorno sull'investimento (ROI) ampiamente positivo:
-- Riducono drasticamente i costi di riprogettazione tardiva (modificare un'idea su un prototipo cartaceo costa una frazione trascurabile rispetto alla modifica del codice sorgente già rilasciato).
-- Riducono i tempi e i costi di formazione e addestramento del personale.
-- Abbattono le richieste di assistenza tecnica post-vendita e i costi di help-desk.
-## Istanze pratiche dell'HCD: UCD Sprint e Design Thinking
-L'Human-Centred Design descritto dallo standard ISO 9241-210 costituisce un modello generale e astratto. Nello sviluppo applicativo reale, tale modello astratto viene istanziato ed eseguito attraverso metodologie concrete, tra le quali assumono primaria rilevanza lo **User-Centred Design Sprint (UCD Sprint)** e il **Design Thinking**.
-### User-Centred Design Sprint (UCD Sprint)
-Lo UCD Sprint è una metodologia procedurale passo-dopo-passo sviluppata per favorire la generazione di idee e la progettazione guidata all'interno dei team software. Derivato dal Design Sprint, l'UCD Sprint fornisce passaggi prescrittivi definiti che lo rendono particolarmente adatto per contesti didattici o per team poco esperti.
+> [!question] Domanda d'esame: Differenza tra modello iterativo e modello a cascata
 
-La metodologia si suddivide in tre macro-fasi operative:
-1. **Discovery**:
-	- Initial mapping: comprensione della visione d'insieme e dell'idea generale.
-	- User group analysis & Interviewing: studio dei gruppi di utenti e interviste sul campo.
-	- Defining UX goals: formalizzazione degli obiettivi di esperienza utente.
-	- Mapping and selecting target: identificazione e selezione del bersaglio progettuale.
-	- Defining design brief: documentazione formale delle specifiche di sintesi.
-2. **Design**:
-	- Exploring webs & Defining focus: esplorazione dei riferimenti e selezione dei compiti utente da testare.
-	- Brainstorming designs & Selecting good design: produzione di schizzi preliminari e selezione della soluzione migliore.
-	- Happy paths & Low-fi prototypes: modellazione dei flussi d'interazione e realizzazione di prototipi a bassa fedeltà.
-3. **Reality check**:
-	- User testing & Prototype review: test d'uso su prototipi cartacei e revisione con esperti.
-	- Realistic clickable prototype: sviluppo di prototipi interattivi e cliccabili.
-	- 5 users tests & Analysing results: esecuzione di test d'usabilità con un campione di 5 utenti e analisi dei dati.
-	- Decide next steps: decisione motivata sull'avanzamento o sul riciclo del processo.
-### Il Design Thinking
-Il Design Thinking viene formalmente definito come un'ideologia supportata da un processo operativo correlato:
-- **L'ideologia del Design Thinking**: afferma che un approccio pratico, empatico e centrato sull'utente alla risoluzione dei problemi è in grado di sbloccare l'innovazione, conducendo a elementi di differenziazione e vantaggio competitivo.
-- **Il processo del Design Thinking**: definisce la sequenza di sei fasi operative attraverso le quali l'ideologia viene concretizzata.
-#### Le sei fasi del processo di Design Thinking
-Le sei fasi del Design Thinking comprendono:
-1. **Empatizzare**: condurre ricerche sul campo per acquisire una comprensione profonda di ciò che gli utenti fanno, dicono, pensano e provano.
-2. **Definire**: combinare le informazioni raccolte nell'analisi per individuare i problemi reali degli utenti e far emergere le opportunità di innovazione.
-3. **Ideare**: condurre sessioni di brainstorming ad ampio spettro per generare una vasta gamma di idee creative capaci di rispondere ai bisogni insoddisfatti.
-4. **Prototipare**: costruire rappresentazioni tangibili e verificabili per un sottoinsieme delle idee generate, al fine di comprendere quali componenti funzionano e quali no.
-5. **Testare**: ritornare dagli utenti reali per sottoporre a verifica i prototipi, verificando se la soluzione risponde alle loro esigenze.
-6. **Implementare**: mettere in pratica la visione progettuale, assicurandosi che la soluzione sia resa operativa e impatti positivamente sul contesto d'uso.
+### Perché il modello a cascata fallisce? Il "Ciclo Compito-Artefatto"
+> [!example] Schema del ciclo compito-artefatto
+> ![[IUM_Pasted image 20261013164844.png]]
 
-Le sei fasi si raggruppano in tre macro-aree di attività cognitiva:
-- **Understand** (Empatizzare, Definire): esplorazione dello spazio del problema.
-- **Explore** (Ideare, Prototipare): esplorazione dello spazio delle soluzioni.
-- **Materialize** (Testare, Implementare): concretizzazione e rilascio dell'artefatto.
-![[Pasted image 20261014162433.png]]
-### Sintesi comparativa tra UCD Sprint, Design Thinking e ISO 9241-210
-Le evidenti affinità tra UCD Sprint e Design Thinking derivano dal fatto che entrambe le metodologie condividono la medesima radice concettuale sancita dallo standard ISO 9241-210. La scelta tra l'uno o l'altro approccio dipende principalmente dalle caratteristiche del team e dagli obiettivi di lavoro:
-- Lo **UCD Sprint** si rivela particolarmente indicato per contesti nei quali si necessita di una guida fortemente strutturata e prescrittiva (utile per team giovani o novizi).
-- Il **Design Thinking** offre un quadro ideale per contesti orientati all'innovazione aperta, alla riflessione strategica e al coinvolgimento di stakeholder aziendali eterogenei.
+Il motivo per cui non si può fissare tutto all'inizio è spiegato dal **ciclo compito-artefatto**, che illustra la dinamica di continua evoluzione tra le necessità umane e le soluzioni tecnologiche:
+1. I **bisogni dell'utente** fanno nascere un nuovo **strumento** (o artefatto), concepito appositamente per risolvere un problema o facilitare un determinato compito.
+2. Tuttavia, il processo non si esaurisce con la creazione della soluzione: l'introduzione e l'utilizzo dello **strumento** modifica inevitabilmente l'ambiente, le abitudini e il modo in cui l'utente lavora e vive, trasformando nel tempo i bisogni stessi dell'utente, facendo nascere **nuovi bisogni** e cambiando i compiti.
 
-In entrambi i casi, l'elemento discriminante risiede nel rispetto indiscutibile dei principi dell'Human-Centred Design: focalizzazione sull'utente, misurazione empirica e iterazione costante.
+Questa continua interazione evidenzia come la progettazione non sia mai un processo statico con un traguardo definitivo: risolvere un problema odierno introducendo una nuova tecnologia altera lo scenario di partenza, generando nuove sfide, aspettative e necessità che danno inizio a un nuovo ciclo di sviluppo. Di conseguenza, **anche i requisiti evolvono durante il processo!**
 
+### Il Modello Corretto: Sviluppo Iterativo
+> [!example] Schema del modello iterativo per prototipi successivi
+> ![[IUM_Pasted image 20261013164853.png]]
+
+Il **modello iterativo** rappresenta l'approccio corretto ed efficace per la progettazione di sistemi interattivi, basandosi su uno **sviluppo per prototipi successivi**. Dopo aver raccolto i *Requisiti iniziali* (che segnano l'inizio del processo), si entra in un ciclo continuo e dinamico composto da quattro fasi: **Requisiti (1) $\rightarrow$ Progettazione (2) $\rightarrow$ Prototipazione (3) $\rightarrow$ Test & Rilascio (4)**, tornando indietro per correggere e affinare.
+
+- **Pro del modello iterativo:** Estrema flessibilità e capacità di adattamento. Il prodotto si vede fin da subito (anche se parziale) e si perfeziona per aggiustamenti successivi; le scelte effettuate possono essere sperimentate anticipatamente scartando subito quelle sbagliate. Man mano che si sviluppano e si testano i prototipi con gli utenti, emergono nuove informazioni e si comprendono meglio i bisogni reali: l'approccio iterativo permette di accogliere questi cambiamenti in corso d'opera, ridefinendo continuamente le specifiche iniziali a ogni nuovo ciclo per garantire che il sistema finale sia davvero utile, utilizzabile e soddisfacente. È il modello concettualmente corretto per la realizzazione di sistemi complessi.
+- **Contro del modello iterativo:** Difficoltà di stima dei costi in anticipo (a preventivo); si rischia di far divergere il processo (non finire mai) per troppe richieste di modifiche; la fluidità delle specifiche rende più difficile la comunicazione fra le persone coinvolte (team di progetto e committente).
+
+### Altre varianti di modelli di sviluppo
+
+#### 1. Unified Software Development Process (Jacobson, Booch, Rumbaugh)
+> [!example] Distribuzione delle risorse nelle iterazioni dello Unified Process
+> ![[IUM_Pasted image 20261013165338.png]]
+
+Nel contesto di un processo di sviluppo iterativo, come quello delineato nello *Unified Software Development Process*, è fondamentale comprendere che **le diverse attività hanno pesi diversi** a seconda della fase temporale in cui ci si trova.
+Il grafico mostra che le attività (*Requisiti, Progettazione, Prototipazione, Test e Rilascio*) non sono fasi isolate che si chiudono per far iniziare la successiva, ma scorrono in parallelo lungo le diverse iterazioni assorbendo una quantità di **risorse** variabile nel **tempo**:
+- Nelle prime iterazioni, la curva dei **Requisiti** raggiunge il suo picco massimo assorbendo gran parte dello sforzo, per poi assottigliarsi man mano che il progetto avanza.
+- Le attività di **Progettazione**, **Prototipazione** e **Test** si gonfiano progressivamente nelle iterazioni centrali.
+- Il **Rilascio** domina la parte finale del ciclo di vita.
+
+In qualsiasi momento (o iterazione) il team sta lavorando un po' su tutto: mantenere le curve "aperte" lungo tutto il grafico significa che, anche a progetto avanzato, è sempre possibile dedicare una frazione di risorse per rivedere un requisito o sistemare un aspetto del design, correggendo il tiro senza i costi enormi del modello a cascata.
+
+#### 2. Ciclo a cascata integrato con l'usabilità
+> [!example] Integrazione delle attività di usabilità nel ciclo a cascata
+> ![[IUM_Pasted image 20261013170233.png]]
+
+Questo diagramma illustra un tentativo pratico di integrare l'usabilità all'interno di un tradizionale ciclo di sviluppo software "a cascata". Per ovviare alla rigidità dell'approccio sequenziale, vengono "innestate" specifiche attività centrate sull'utente come input vitali per le fasi classiche del processo:
+- L'analisi diretta degli utenti (attraverso interviste e visite sul posto) alimenta le specifiche dei requisiti e il progetto dell'architettura.
+- La definizione degli scenari e delle specifiche dell'interfaccia guida la progettazione, sfociando nell'aggiunta di una fase intermedia interamente dedicata alla realizzazione di prototipi e test (fase 4) prima di passare alla codifica e all'integrazione del codice.
+
+Pur rappresentando un passo avanti rispetto al modello tradizionale "cieco", si configura come un **compromesso strutturale**: cerca di forzare pratiche esplorative all'interno di uno schema fondamentalmente monodirezionale. Se i test sui prototipi dovessero evidenziare la necessità di stravolgere le idee di partenza, la natura "a cascata" renderebbe comunque faticoso e costoso tornare indietro a riscrivere le specifiche iniziali.
+
+#### 3. Ciclo di vita "a Stella" (Hix & Hartson, 1993)
+> [!example] Schema del ciclo di vita a stella
+> ![[IUM_Pasted image 20261013170324.png]]
+
+Il **ciclo di vita a stella** rappresenta un approccio radicalmente diverso e altamente flessibile: la sua caratteristica rivoluzionaria è che **non esiste alcun ordine prestabilito** tra le fasi di lavoro, né un percorso rigidamente sequenziale dall'inizio alla fine.
+- Il cuore nevralgico dell'intero processo è la **Valutazione**, posizionata fisicamente e concettualmente al centro del sistema.
+- Tutte le altre attività operative (*analisi dei compiti / funzionale, specifica dei requisiti, progettazione concettuale / specifica formale, prototipazione e implementazione*) sono disposte a raggiera e collegate direttamente a questo nucleo centrale in modo bidirezionale.
+
+Il team può passare liberamente da un'attività all'altra in base alle necessità del momento, ma **deve sempre transitare per il centro**: ogni volta che si completa un piccolo passo (che sia la stesura di un requisito o la creazione di un prototipo), questo deve essere immediatamente sottoposto a valutazione prima di decidere quale sarà la mossa successiva. Questa validazione continua garantisce che l'usabilità non sia un test finale, ma un filtro costante che permette di scovare errori sul nascere e adattare il progetto in tempo reale.
+
+---
+## Lo Standard ISO 9241-210: Human-Centred Design (HCD)
+> [!question] Domanda d'esame: Human-Centered Design (ISO 9241-210)
+
+> [!info] Definizione formale di HCD secondo ISO 9241-210 (ex ISO 13407)
+> *"La progettazione centrata sull'essere umano (human-centred design, spesso chiamata anche **User-Centred Design – UCD**) è un approccio allo sviluppo dei sistemi interattivi specificamente orientato alla creazione di sistemi usabili.*
+> *È un'attività multi-disciplinare che incorpora la conoscenza e le tecniche dei fattori umani e dell'ergonomia. L'applicazione dei fattori umani e dell'ergonomia alla progettazione dei sistemi interattivi ne potenzia l'efficacia e l'efficienza, migliora le condizioni del lavoro umano e contrasta i possibili effetti avversi dell'uso sulla salute, sulla sicurezza e sulle prestazioni.*
+> *Applicare l'ergonomia alla progettazione dei sistemi richiede che si tenga conto delle capacità, delle abilità, delle limitazioni e delle necessità umane. I sistemi human-centred supportano gli utenti e li motivano a imparare. I benefici possono includere una maggiore produttività, una migliore qualità del lavoro, riduzione dei costi di supporto e di addestramento e una migliore soddisfazione dell'utente."*
+
+> [!example] Il ciclo di progettazione centrata sull'uomo (ISO 9241-210)
+> ![[IUM_Pasted image 20261013170829.png]]
+
+### Le 4 fasi cicliche dello standard ISO 9241-210
+
+Il modello si apre con una fase preliminare in cui si **pianifica il processo di progettazione centrata sull'uomo**, per poi immettersi in un ciclo continuo composto da **4 fasi** (da ripetere finché i requisiti non sono soddisfatti):
+
+1. **Comprendere e specificare il contesto d'uso:**
+   Un software non esiste mai in uno spazio vuoto: la sua reale utilità dipende intimamente dal mondo fisico, sociale e cognitivo che lo circonda. Questa indagine si articola in tre direzioni fondamentali:
+   - Definire accuratamente le caratteristiche degli utenti (chi userà il sistema).
+   - Identificare i compiti che essi dovranno svolgere (cosa faranno).
+   - Specificare l'ambiente fisico, sociale, organizzativo e tecnologico nel quale gli utenti utilizzeranno il sistema (dove opereranno).
+2. **Specificare i requisiti utente e organizzativi (di business):**
+   L'usabilità non riguarda solo la grafica di uno schermo, ma impatta sull'intera organizzazione aziendale e sul benessere delle persone. I requisiti da mappare includono:
+   - *Obiettivi e conformità:* le prestazioni richieste al nuovo sistema in relazione agli obiettivi operativi ed economici, insieme ai requisiti normativi e legislativi rilevanti (compresi quelli relativi alla sicurezza e alla salute).
+   - *Dinamiche umane e di sistema:* la comunicazione e la cooperazione fra gli utenti e gli altri attori coinvolti, le attività degli utenti (inclusa la ripartizione dei compiti, il benessere e la motivazione degli utenti) e la ripartizione dei compiti fra esseri umani e sistemi tecnologici.
+   - *Operatività organizzativa:* le prestazioni dei diversi compiti, la progettazione delle procedure di lavoro e dell'organizzazione, la gestione del cambiamento (incluse le attività di addestramento e il personale coinvolto), la fattibilità delle diverse operazioni (comprese quelle di manutenzione), la progettazione dei posti di lavoro e l'interfaccia uomo-computer.
+3. **Produrre soluzioni di progetto (Design):**
+   - Utilizzare le conoscenze disponibili per sviluppare proposte di progetto con un approccio multi-disciplinare.
+   - Rendere le soluzioni di progetto più concrete utilizzando **simulazioni, modelli e prototipi** di vario tipo.
+   - Presentare le soluzioni agli utenti, permettendo loro di eseguire i compiti che il sistema è destinato a supportare (eventualmente in modo simulato).
+   - Modificare il progetto in conseguenza delle reazioni degli utenti, ripetendo il processo fino al raggiungimento degli obiettivi e gestendo l'iterazione delle soluzioni di progetto.
+4. **Valutare il progetto nei confronti dei requisiti:**
+   - Produrre il piano di valutazione, fornire feedback per la progettazione, verificare se gli obiettivi sono stati raggiunti, effettuare la validazione sul campo, assicurare il monitoraggio di lungo termine e documentare i risultati.
+   - **Gestione del feedback:** se la valutazione evidenzia criticità (esito *"NON SODDISFA"*), il modello prevede percorsi di feedback mirati: il team non deve ricominciare tutto da zero, ma può tornare agilmente indietro per produrre nuove soluzioni (fase 3), ridefinire i requisiti (fase 2) o rianalizzare il contesto d'uso (fase 1). Il ciclo si ripete finché il progetto non ottiene un esito positivo (*"SODDISFA"*), dimostrando che l'errore, la revisione e il perfezionamento ciclico sono strumenti strutturali e necessari per ingegnerizzare un sistema realmente usabile.
+
+---
+## L'HCD nella pratica: UCD Sprint e Design Thinking
+Il modello HCD dell'ISO 9241-210 è un modello teorico ("astratto"). Nella pratica lavorativa viene istanziato attraverso metodologie concrete, tra cui le più diffuse sono lo **UCD Sprint** e il **Design Thinking**.
+
+### UCD Sprint
+Deriva dal celebre *Design Sprint* ideato da Jake Knapp in Google ed è stato sviluppato attraverso corsi intensivi di Interaction Design da ricercatori leader nell'HCI. È un processo guidato passo-dopo-passo progettato per favorire la generazione costruttiva di idee all'interno dei team software.
+- **Caratteristiche:** Presenta una struttura molto chiara con passaggi definiti per ogni parte del processo, risultando accessibile anche ai **team meno esperti** e adatta alla formazione (mentre i professionisti esperti possono applicarla più rapidamente).
+- **Natura ciclica:** Sebbene la sua rappresentazione grafica appaia lineare, lo UCD Sprint resta un'istanza del modello HCD dell'ISO 9241-210: è quindi un **processo ciclico** e i progettisti possono ripetere liberamente le varie fasi in base alle necessità di progetto.
+- **Le 3 parti dello UCD Sprint:**
+  1. **Discovery (Analisi degli utenti):** comprendere l'idea generale, fare una mappatura iniziale, analizzare i gruppi di utenti, condurre interviste per raccogliere informazioni, definire gli obiettivi di UX e mappare il target.
+  2. **Design (Sessione di brainstorming e schizzi):** esplorare idee suggerite dagli utenti, definire i compiti da testare, fare schizzi iniziali (*sketching*) e brainstorming, selezionare il design migliore, disegnare il flusso delle operazioni ideali (*happy paths*) e costruire prototipi a bassa fedeltà (*low-fi*).
+  3. **Reality Check (Prototipo finale, testing e analisi dei risultati):** testare i prototipi di carta con gli utenti, effettuare revisioni con esperti, creare un prototipo cliccabile realistico, condurre test con **5 utenti**, analizzare i risultati, documentare il tutto e decidere i passi successivi.
+
+### Design Thinking
+> [!info] Definizione di Design Thinking (Nielsen Norman Group)
+> Il **Design Thinking** è un'ideologia supportata da un processo correlato:
+> - **L'ideologia** afferma che un approccio pratico e incentrato sull'utente alla risoluzione dei problemi può portare all'**innovazione**, e l'innovazione può portare alla differenziazione e a un **vantaggio competitivo**.
+> - **Il processo** traduce questa ideologia in 6 fasi pratiche incentrate sull'utente, che partono dai dati reali dell'utente, creano artefatti di design che rispondono a esigenze reali (non immaginarie) e li testano con utenti reali.
+
+- **Perché è fondamentale:** Sfrutta l'esperienza collettiva stabilendo un linguaggio comune e consenso nel team, ed esplora molteplici soluzioni per lo stesso problema. Come afferma Jakob Nielsen, *"un'interfaccia meravigliosa che risolve il problema sbagliato fallirà"*: il Design Thinking libera le energie creative e le concentra sul **problema giusto**.
+- **Le 6 fasi del Design Thinking** (divise in 3 macro-aree: *Comprendere, Esplorare, Materializzare*):
+  1. **Empatizzare (*Empathize*):** condurre ricerche sul campo per sviluppare conoscenza su ciò che gli utenti fanno, dicono, pensano e provano.
+  2. **Definire (*Define*):** combinare tutte le ricerche per osservare dove esistono i problemi degli utenti ed evidenziare le opportunità di innovazione.
+  3. **Ideare (*Ideate*):** fare brainstorming su una serie di idee folli e creative che rispondano alle esigenze insoddisfatte identificate nella fase di definizione.
+  4. **Prototipare (*Prototype*):** costruire rappresentazioni reali e tangibili per un sottoinsieme delle idee scelte, così da capire quali componenti funzionano e quali no.
+  5. **Testare (*Test*):** tornare dagli utenti reali per ricevere feedback e chiedersi: *"Questa soluzione soddisfa davvero le esigenze degli utenti?"*.
+  6. **Implementare (*Implement*):** mettere in pratica la visione finale, assicurandosi che la soluzione sia materializzata e migliori concretamente la vita degli utenti finali.
+
+*(Nota: Anche il Design Thinking è **altamente iterativo**: da qualsiasi fase è possibile tornare indietro alle fasi precedenti per affinare la comprensione o i prototipi).*
+
+### Confronto finale: UCD Sprint vs Design Thinking
+I due metodi si somigliano moltissimo perché sono entrambi istanze dello stesso modello HCD (**ISO 9241-210**). La scelta dell'uno o dell'altro dipende dalle esigenze dei progettisti e del gruppo di lavoro:
+- **UCD Sprint** è molto più strutturato e "guidato" passo dopo passo, quindi risulta comodissimo per i progettisti novizi o meno esperti.
+- **Design Thinking** è più flessibile e diffuso a livello aziendale; spesso viene adottato perché l'azienda o il team di lavoro lo utilizza già come processo standard interno.

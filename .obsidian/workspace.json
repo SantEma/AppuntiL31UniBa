@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/8 - Livello data link.md",
+                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/5 - Page ranking.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "8 - Livello data link"
+              "title": "5 - Page ranking"
             }
           }
         ]
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/8 - Livello data link.md",
+                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/5 - Page ranking.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -175,8 +175,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 315.968017578125,
-    "collapsed": true
+    "width": 315.968017578125
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -191,8 +190,13 @@
   },
   "active": "1ce5691ce7b106fe",
   "lastOpenFiles": [
-    "Appunti definitivi/(AD) TerzoAnno - PrimoSemestre/Reti di calcolatori/8.1 - EsempiCorrezioneErrori-Kurose.pdf",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/4 - Text Categorization.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/3 - System oriented evaluation.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/1 - Information Retrieval.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/2 - Relevance Feedback.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Laboratorio/NLP con Python e spaCy.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/8 - Livello data link.md",
+    "Appunti definitivi/(AD) TerzoAnno - PrimoSemestre/Reti di calcolatori/8.1 - EsempiCorrezioneErrori-Kurose.pdf",
     "Appunti definitivi/(AD) TerzoAnno - PrimoSemestre/Reti di calcolatori/8.1 - EsempiCorrezioneErrori-Kurose",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7.1 - Esercizi sul livello di rete.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7 - Livello di rete.md",
@@ -232,10 +236,6 @@
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/1 - Introduzione.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/2 - Boolean and Vector Space Retrival Models.md",
     "Appunti definitivi/(AD) PrimoAnno - SecondoSemestre/Inglese/README.md",
-    "Appunti temporanei/(AT) SecondoAnno - SecondoSemestre/Metodi Avanzati di Programmazione/3 - Java.md",
-    "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/AESO/1 - Introduzione.md",
-    "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/AESO/9 - Concorrenza, Mutua Esclusione e Sincronizzazione OK.md",
-    "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/AESO/10 - Concorrenza, Stallo e Starvation.md",
     "Senza nome.canvas"
   ]
 }
