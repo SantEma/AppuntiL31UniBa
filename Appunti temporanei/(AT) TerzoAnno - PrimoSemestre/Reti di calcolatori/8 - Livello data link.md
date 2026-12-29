@@ -168,8 +168,15 @@ Anche se esistono diverse varianti, il pacchetto Ethernet e il protocollo di acc
 Sebbene il payload del frame Ethernet sia un datagramma IP, notiamo che Ethernet può anche trasportare altri tipi di pacchetti a livello di rete.
 
 > [!info] Struttura di un frame Ethernet
-> Contents
+> ![[Pasted image 20261229172757.png]]
 
+Il frame Ethernet quindi è composto da:
+- **Campo dati** (da 46 a 1500 byte): contiene il datagramma IP. Dato che l’unità massima di trasmissione (MTU, maximum transfer unit) per Ethernet è di 1500 byte, se il datagramma IP supera questo valore, l’host deve frammentare il datagramma. Altrimenti, se il datagramma IP è inferiore alla dimensione minima del campo dati, equivalente a 46 byte, il campo dovrà essere “riempito” (stuffed) fino a raggiungere quel dato valore. Per cui, i dati trasferiti al livello di rete conterranno oltre al datagramma IP anche i byte di riempimento che verranno rimossi utilizzando il campo Lunghezza dell’intestazione del datagramma IP.
+- **Indirizzo di destinazione** (6 byte). Campo che contiene l’indirizzo MAC della scheda di rete di destinazione.
+- **Indirizzo sorgente** (6 byte). Campo che include l’indirizzo MAC della scheda che trasmette il pacchetto.
+- **Tipo** (2 byte). Permette a Ethernet di supportare e multiplare più protocolli di livello superiore. Poiché un medesimo host può utilizzare diversi protocolli oltre a IP (quali Novell IPX, AppleTalk o lo stesso protocollo ARP, identificato dal valore esadecimale `0806`), il campo Type consente alla scheda di rete ricevente di stabilire esattamente a quale modulo del livello superiore consegnare il payload del frame.
+- **Controllo a ridondanza ciclica** (**CRC**, 4 byte): collocato nella coda (trailer) del frame, consente alla scheda di rete ricevente di verificare l'integrità dei bit ricevuti e rilevare eventuali errori introdotti dal canale fisico. Se il controllo CRC rileva un errore, il frame viene scartato.
+- **Preambolo** (8 byte): collocato all'inizio del frame, opera a livello fisico ed è formato da sette byte contenenti ciascuno la sequenza di bit `10101010`, seguiti da un ottavo byte contenente la sequenza `10101011`. I primi sette byte servono a risvegliare le schede di rete riceventi e a sincronizzare i loro clock con quello della scheda trasmittente. Questa sincronizzazione è indispensabile perché, qualunque sia la velocità nominale dello standard adottato (come 10 Mbps, 100 Mbps o 1 Gbps), la frequenza reale di trasmissione della singola scheda presenta sempre lievi scostamenti rispetto al valore nominale, non noti a priori alle altre interfacce sulla LAN. Gli ultimi due bit dell'ottavo byte, rappresentando i primi due bit consecutivi pari a 1, segnalano in modo inequivocabile al ricevitore che stanno per iniziare i campi effettivi del frame.
 #### Switch a livello di collegamento
 [da finire]
 ##### VLAN
