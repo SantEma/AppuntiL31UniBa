@@ -161,7 +161,15 @@ Dal punto di vista architetturale, ARP è un protocollo completamente **plug-and
 
 Questo esempio ci fa capire che **il livello data link non è end-to-end**. Il suo compito è limitato al trasferimento del frame tra due interfacce adiacenti su un singolo collegamento fisico, per cui a ogni attraversamento di router il frame viene rigenerato e **gli indirizzi MAC cambiano a ogni hop**, assumendo di volta in volta i valori delle interfacce effettivamente coinvolte nella trasmissione sul collegamento corrente
 ### Ethernet
-[da finire]
+Ethernet costituisce la tecnologia predominante per la realizzazione delle reti locali cablate (LAN), definita a livello di specifica dalla famiglia di standard **IEEE 802.3**, che disciplina congiuntamente sia il livello di collegamento sia il livello fisico. 
+
+Anche se esistono diverse varianti, il pacchetto Ethernet e il protocollo di accesso al mezzo rimangono comunque invariate in tutto e per tutto
+#### Struttura dei frame Ethernet
+Sebbene il payload del frame Ethernet sia un datagramma IP, notiamo che Ethernet può anche trasportare altri tipi di pacchetti a livello di rete.
+
+> [!info] Struttura di un frame Ethernet
+> Contents
+
 #### Switch a livello di collegamento
 [da finire]
 ##### VLAN
