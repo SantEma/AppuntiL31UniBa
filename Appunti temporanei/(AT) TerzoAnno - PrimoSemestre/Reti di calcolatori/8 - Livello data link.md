@@ -277,4 +277,18 @@ Dal punto di vista concettuale, MPLS riprende l'idea fondamentale dell'approccio
 Per trasportare le informazioni necessarie all'inoltro basato su etichette senza modificare il pacchetto di livello di rete, MPLS inserisce una propria intestazione dedicata (**header MPLS**) tra l'intestazione di livello di collegamento e l'intestazione di livello di rete. Nel caso di una rete Ethernet, l'header MPLS viene dunque collocato esattamente **tra l'header Ethernet e il datagramma IP** (costituito da IP header e payload)
 
 > [!info] Intestazione MPLS
-> Contents
+> ![[Pasted image 20261229192201.png]]
+
+L'header MPLS ha una lunghezza complessiva di 32 bit (4 byte) ed è articolato in tre sezioni principali collocate in sequenza subito dopo l'intestazione Ethernet e prima dell'intestazione IP:
+- **Label (20 bit)**: contiene l'etichetta numerica a lunghezza fissa utilizzata dai router MPLS per determinare l'interfaccia di uscita verso cui inoltrare il pacchetto;
+- **Altri campi (4 bit)**: comprendono 3 bit riservati a usi sperimentali e alla gestione delle classi di servizio o priorità del traffico, seguiti da 1 bit indicatore di fondo pila (bottom-of-stack), che consente di gestire eventuali pile di più etichette MPLS sovrapposte segnalando se l'etichetta corrente è l'ultima prima dell'intestazione IP;
+- **TTL (Time-To-Live, 8 bit)**: svolge una funzione del tutto analoga al campo TTL del datagramma IP, venendo decrementato a ogni salto tra router MPLS allo scopo di impedire che eventuali anomalie di instradamento facciano circolare indefinitamente i frame nella rete.
+
+Dal punto di vista operativo, i frame provvisti di header MPLS possono essere elaborati esclusivamente da router dotati di supporto MPLS, poiché un router IP tradizionale privo di tale estensione non sarebbe in grado di interpretare i byte aggiuntivi posti tra l'intestazione Ethernet e l'intestazione IP. Il transito di un pacchetto attraverso un dominio MPLS coinvolge tre tipologie di apparati con ruoli distinti:
+- **Router d'ingresso (ingress router)**: collocato al confine di entrata del dominio MPLS, riceve un normale datagramma IP proveniente dall'esterno, determina il percorso MPLS appropriato e assegna l'etichetta MPLS iniziale inserendo l'header MPLS davanti al datagramma IP.
+- **Router intermedi (label-switched router, LSR)**: costituiscono il nucleo della rete MPLS e inoltrano ciascun pacchetto in ingresso consultando esclusivamente il valore dell'etichetta MPLS nella propria tabella di inoltro, senza dover esaminare l'indirizzo IP di destinazione né eseguire il longest prefix matching. Durante il passaggio, ciascun LSR associa l'etichetta ricevuta all'interfaccia di uscita e alla nuova etichetta prevista per il salto successivo (sostituzione dell'etichetta), garantendo una commutazione rapida e deterministica.
+- **Router d'uscita (egress router)**: posizionato al margine di uscita della rete MPLS, intercetta il frame al termine del percorso etichettato, rimuove l'header MPLS ripristinando il datagramma IP originale nella sua forma integra e lo consegna alla rete di destinazione secondo il consueto inoltro IP.
+
+
+> [!example] Esempio di inoltro MPLS
+> ![[Pasted image 20261229192534.png]]
