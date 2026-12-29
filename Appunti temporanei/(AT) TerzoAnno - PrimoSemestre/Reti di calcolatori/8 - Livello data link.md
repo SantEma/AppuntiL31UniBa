@@ -186,6 +186,17 @@ Nelle reti locali commutate moderne, lo **switch a livello di collegamento** (o 
 
 Uno switch è completamente **trasparente** per gli host e i router connessi alla LAN, infatti quando un host trasmette un frame destinato a un altro nodo della stessa rete locale, inserisce nell'intestazione l'indirizzo MAC del destinatario finale e non quello dello switch, ignorando del tutto l'esistenza di uno o più switch lungo il percorso locale.
 Inoltre, gli switch sono dispositivi **plug-and-play** dotati di **auto-apprendimento (self-learning)**, sono quindi in grado di entrare immediatamente in funzione non appena vengono collegati fisicamente ai cavi della rete, senza richiedere alcuna configurazione manuale da parte dell'amministratore o degli utenti.
+
+In una LAN commutata, ciascun host dispone di un collegamento punto-punto diretto e dedicato verso una singola porta dello switch. Su ogni collegamento viene eseguito il protocollo Ethernet in modalità **full-duplex**, la quale consente allo switch e all'host di trasmettere frame simultaneamente in entrambe le direzioni senza alcuna interferenza reciproca. Poiché lo switch isola fisicamente ciascun collegamento dagli altri e coordina l'accesso alle proprie porte non inviando mai più di un frame alla volta sulla stessa interfaccia di uscita, in una rete basata su switch si ottiene la completa **eliminazione delle collisioni (zero collisioni)**.
+
+Questo isolamento fisico permette inoltre di sostenere **trasmissioni simultanee** tra coppie distinte di host collegati allo stesso switch
+> [!example] Esempio di elaborazione dei frame all'interno di uno switch
+> Un host A può trasmettere a un host D mentre un host B trasmette contemporaneamente a un host E, entrambi alla piena velocità nominale dei rispettivi collegamenti, incrementando drasticamente il throughput aggregato della rete rispetto alle vecchie LAN condivise a bus o basate su hub. 
+> ![[Pasted image 20261229174925.png]]
+> Qualora due o più host trasmettano nello stesso istante frame diretti verso la medesima interfaccia di uscita (ad esempio, se sia A sia C inviano contemporaneamente frame destinati a D), lo switch non incorre in una collisione ma ricorre al **buffering**, memorizzando temporaneamente i frame in eccesso nel buffer associato alla porta di uscita per poi trasmetterli ordinatamente uno dopo l'altro.
+> ![[Pasted image 20261229174936.png]]
+
+Un ulteriore vantaggio derivante dall'isolamento dei singoli link risiede nella capacità di integrare **velocità e mezzi trasmissivi eterogenei nella stessa LAN**. Poiché ogni porta dello switch gestisce il proprio collegamento in modo indipendente e bufferizza i frame in transito, uno stesso switch può interconnettere senza difficoltà collegamenti con caratteristiche fisiche diverse, per esempio combinando un collegamento su doppino di rame a 1 Gbps con un collegamento in fibra ottica a 10 Gbps all'interno della medesima rete locale.
 ##### VLAN
 [da finire]
 ## Canali virtuali
