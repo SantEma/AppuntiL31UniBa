@@ -222,9 +222,9 @@ Questa capacità si ottiene nel seguente modo:
 
 Il meccanismo di auto-apprendimento, filtraggio e inoltro opera in modo del tutto naturale anche in presenza di più switch collegati gerarchicamente.
 #### Switch vs Router
-Tanto gli switch quanto i router sono apparati di rete a commutazione di pacchetto di tipo store-and-forward, ma svolgono funzioni architetturali differenti in virtù del livello protocollare a cui operano. Gli **switch** lavorano al livello 2 e inoltrano frame basandosi sugli indirizzi MAC piatti; i **router** lavorano al livello 3 e inoltrano datagrammi basandosi sugli indirizzi IP gerarchici.
+Gli switch, quanto i router, sono apparati di rete a commutazione di pacchetto di tipo store-and-forward, ma svolgono funzioni architetturali differenti in virtù del livello protocollare a cui operano. Gli **switch** lavorano al livello 2 e inoltrano frame basandosi sugli indirizzi MAC piatti, mentre i **router** lavorano al livello 3 e inoltrano datagrammi basandosi sugli indirizzi IP gerarchici.
 
-Le principali differenze operative tra i due dispositivi possono essere sintetizzate rispetto a cinque criteri fondamentali nella seguente tabella sinottica:
+Le principali differenze operative tra i due dispositivi possono essere sintetizzate rispetto a cinque criteri fondamentali nella seguente tabella:
 
 | Criterio               | Switch                                                                       | Router                                                                  |
 | :--------------------- | :--------------------------------------------------------------------------- | :---------------------------------------------------------------------- |
