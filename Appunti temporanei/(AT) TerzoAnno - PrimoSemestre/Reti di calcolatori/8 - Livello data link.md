@@ -119,6 +119,28 @@ Gli **indirizzi MAC a 48 bit** presentano una **struttura piatta (flat, non gera
 Dal punto di vista operativo, quando una scheda di rete riceve un frame transitante sul collegamento locale, confronta l'indirizzo MAC di destinazione scritto nell'intestazione del frame con il proprio indirizzo MAC. Se i due indirizzi coincidono, la scheda estrae il datagramma di livello di rete incapsulato nel payload e lo passa al livello superiore dell'host; se non coincidono, la scheda scarta direttamente il frame senza elaborarlo ulteriormente e senza inviare alcun datagramma al livello di rete. Esiste tuttavia un'eccezione fondamentale rappresentata dall'**indirizzo MAC broadcast**, costituito da 48 bit tutti impostati a 1 (espresso in esadecimale come `FF-FF-FF-FF-FF-FF`). Quando una scheda trasmette un frame indicando come destinazione l'indirizzo MAC broadcast, tutte le altre schede presenti nella medesima rete locale accettano il frame e ne consegnano il contenuto agli strati superiori.
 ### ARP
 Dato che esistono sia indirizzi del livello di rete (come gli indirizzi IP di Internet) sia indirizzi del livello di collegamento (gli indirizzi MAC), si presenta la necessità della loro mappatura. Internet affida questo compito al **protocollo di risoluzione degli indirizzi** (**ARP**, address resolution protocol).
+
+Per evitare di dover interrogare la rete a ogni singolo pacchetto inviato, ogni host e ogni router mantiene in memoria una **tabella ARP** (o cache ARP), nella quale sono memorizzate le associazioni già note tra gli indirizzi IP e i corrispondenti indirizzi MAC di altri nodi della stessa LAN. Ciascuna riga della tabella ARP contiene tre informazioni fondamentali: 
+1. **Indirizzo IP** dell'host;
+2. **Indirizzo MAC** corrispettivo; 
+3. **Valore TTL (Time-To-Live)**, che specifica l'intervallo temporale residuo (tipicamente impostato inizialmente intorno ai 20 minuti) al termine del quale la voce viene automaticamente eliminata dalla tabella. 
+
+Questo meccanismo di scadenza è indispensabile per garantire la coerenza delle mappature nel tempo, ad esempio qualora un host venga scollegato dalla rete, cambi scheda di rete o riceva un diverso indirizzo IP. Quando il TTL di una voce nella tabella ARP di un host scade, la riga viene rimossa; di conseguenza, se si deve inviare nuovamente un datagramma a quell'indirizzo IP, non trovando più la corrispondenza in tabella, è costretto ad avviare una nuova richiesta ARP (ARP query) per ristabilire l'associazione aggiornata.
+ARP è strettamente locale, quindi risolve esclusivamente gli indirizzi IP dei nodi appartenenti alla medesima sottorete.
+
+
+> [!example] Esempio di funzionamento di ARP
+> Consideriamo un host A che desidera inviare un datagramma IP a un host B situato nella stessa LAN, conoscendo l'indirizzo IP di B ma non disponendo di una voce valida per B nella propria tabella ARP (perché mai contattato prima o perché la voce precedente è scaduta):
+> ![[Pasted image 20261229170856.png]]
+> 1. Il modulo ARP di A costruisce un pacchetto speciale chiamato **richiesta ARP (ARP query)**, nel quale inserisce il proprio indirizzo IP e il proprio indirizzo MAC come mittente e l'indirizzo IP di B come indirizzo da risolvere.
+> 2. A affida il pacchetto di richiesta ARP alla propria scheda di rete, chiedendole di incapsularlo in un frame di livello di collegamento avente come destinazione l'**indirizzo MAC broadcast** (`FF-FF-FF-FF-FF-FF`).
+> 3. Il frame viene trasmesso in broadcast sulla LAN e ricevuto da tutte le schede di rete collegate alla sottorete; ciascuna scheda, riconoscendo l'indirizzo broadcast, estrae il pacchetto ARP e lo passa al proprio modulo ARP.
+> 4. Ogni nodo della sottorete verifica se l'indirizzo IP oggetto della richiesta coincide con il proprio. Tutti i nodi diversi da B ignorano la richiesta, mentre solo B rileva la corrispondenza (e generalmente approfitta delle informazioni contenute nella query per aggiornare la propria tabella ARP con la coppia IP e MAC di A).
+> 5. B genera un pacchetto di **risposta ARP (ARP response)** contenente la mappatura richiesta (il proprio indirizzo IP associato al proprio indirizzo MAC) e lo invia ad A all'interno di un normale frame unicast indirizzato direttamente all'indirizzo MAC di A, già appreso dal messaggio di richiesta.
+> 6. Al ricevimento della risposta ARP, A inserisce la nuova riga nella propria tabella ARP (registrando IP di B, MAC di B e il relativo TTL iniziale), incapsula finalmente il datagramma IP in un frame destinato all'indirizzo MAC di B e lo trasmette sulla rete locale.
+
+
+Dal punto di vista architetturale, ARP è un protocollo completamente **plug-and-play**, in quanto le tabelle ARP si popolano e si aggiornano in modo automatico senza richiedere alcuna configurazione manuale da parte dell'amministratore di rete, e rimuovono autonomamente i riferimenti obsoleti grazie al TTL. Per quanto riguarda la collocazione nella pila protocollare, ARP si pone in una posizione intermedia tra il livello di collegamento e il livello di rete: da un lato il pacchetto ARP viene incapsulato direttamente in un frame di livello di collegamento (in modo analogo ai datagrammi di livello di rete), ma dall'altro contiene indirizzi MAC ed è finalizzato unicamente alla consegna locale dei frame sul collegamento fisico.
 ### Ethernet
 [da finire]
 ### Switch a livello di collegamento
