@@ -233,7 +233,6 @@ Le principali differenze operative tra i due dispositivi possono essere sintetiz
 | **Tabella di inoltro** | Tabella di commutazione costruita tramite auto-apprendimento (self-learning) | Tabella di inoltro costruita tramite algoritmi e protocolli di routing  |
 | **Store-and-forward**  | Sì (memorizza e inoltra frame)                                               | Sì (memorizza e inoltra datagrammi)                                     |
 | **Configurazione**     | Plug-and-play (nessuna configurazione manuale necessaria)                    | Richiede configurazione (indirizzi IP, sottoreti, parametri di routing) |
-
 ### VLAN
 [da finire]
 ## Canali virtuali
