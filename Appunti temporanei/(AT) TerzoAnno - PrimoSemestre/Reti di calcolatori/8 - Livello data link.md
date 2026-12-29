@@ -234,7 +234,9 @@ Le principali differenze operative tra i due dispositivi possono essere sintetiz
 | **Store-and-forward**  | Sì (memorizza e inoltra frame)                                               | Sì (memorizza e inoltra datagrammi)                                     |
 | **Configurazione**     | Plug-and-play (nessuna configurazione manuale necessaria)                    | Richiede configurazione (indirizzi IP, sottoreti, parametri di routing) |
 ### VLAN
-[da finire]
+Nelle reti locali commutate di dimensioni medio-grandi, come quelle di un campus universitario o di un'azienda strutturata in più dipartimenti, l'interconnessione gerarchica di tutti gli switch in un'unica grande LAN piatta presenta diverse criticità operative e architetturali:
+- **Mancanza di isolamento del traffico**: sebbene la gerarchia localizzi il traffico di un gruppo in un solo switch, il traffico broadcast (per esempio, frame che trasportano messaggi ARP e DHCP o messaggi la cui destinazione non sia ancora stata scoperta da uno switch in grado di auto-apprendere) deve ancora attraversare l’intera rete istituzionale. Le prestazioni della LAN aumenterebbero se si potesse limitare il campo di tale traffico broadcast e forse, ancora più importante, sarebbe limitarlo per ragioni di sicurezza e riservatezza.
+- Uso inefficiente degli switch. Se invece di 3 gruppi, l’istituzione ne avesse 10, sarebbero necessari 10 switch di primo livello (quelli che raccolgono gruppi di host). Se ogni gruppo fosse piccolo, meno di 10 persone, un singolo switch a 96 porte sarebbe probabilmente sufficiente, ma non fornirebbe isolamento di traffico.
 ## Canali virtuali
 [da finire]
 ### MPLS
