@@ -159,11 +159,12 @@ Dal punto di vista architetturale, ARP è un protocollo completamente **plug-and
 > 5. L'interfaccia di uscita di R sulla Sottorete 2 deve ora creare un **nuovo frame** di livello di collegamento per consegnare il datagramma a B. Ricorrendo alla propria tabella ARP relativa alla Sottorete 2 (o inviando una richiesta ARP broadcast sulla Sottorete 2 se necessario), R ottiene l'**indirizzo MAC di B**. L'interfaccia incapsula quindi il datagramma IP in un nuovo frame recante come **MAC sorgente** l'indirizzo MAC dell'interfaccia di uscita di R sulla Sottorete 2 e come **MAC destinazione** l'indirizzo MAC di B, e lo trasmette sulla Sottorete 2.
 > 6. La scheda di rete di B riconosce il proprio indirizzo MAC nel campo di destinazione del frame, estrae il datagramma IP e lo passa al livello di rete di B, il quale riceve il pacchetto con l'indirizzo IP sorgente di A e l'indirizzo IP destinazione di B rimasti intatti.
 
+Questo esempio ci fa capire che **il livello data link non è end-to-end**. Il suo compito è limitato al trasferimento del frame tra due interfacce adiacenti su un singolo collegamento fisico, per cui a ogni attraversamento di router il frame viene rigenerato e **gli indirizzi MAC cambiano a ogni hop**, assumendo di volta in volta i valori delle interfacce effettivamente coinvolte nella trasmissione sul collegamento corrente
 ### Ethernet
 [da finire]
-### Switch a livello di collegamento
+#### Switch a livello di collegamento
 [da finire]
-#### VLAN
+##### VLAN
 [da finire]
 ## Canali virtuali
 [da finire]
