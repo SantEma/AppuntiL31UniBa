@@ -197,7 +197,7 @@ Questo isolamento fisico permette inoltre di sostenere **trasmissioni simultanee
 > ![[Pasted image 20261229174936.png]]
 
 Un ulteriore vantaggio derivante dall'isolamento dei singoli link risiede nella capacità di integrare **velocità e mezzi trasmissivi eterogenei nella stessa LAN**. Poiché ogni porta dello switch gestisce il proprio collegamento in modo indipendente e bufferizza i frame in transito, uno stesso switch può interconnettere senza difficoltà collegamenti con caratteristiche fisiche diverse, per esempio combinando un collegamento su doppino di rame a 1 Gbps con un collegamento in fibra ottica a 10 Gbps all'interno della medesima rete locale.
-##### Tabella di commutazione, filtraggio, inoltro e auto-apprendimento
+#### Tabella di commutazione, filtraggio, inoltro e auto-apprendimento
 Per poter instradare selettivamente i frame senza doverli diffondere indiscriminatamente su tutta la rete, ogni switch mantiene nella propria memoria una **tabella di commutazione (switch table)**. Ciascuna riga della tabella memorizza tre informazioni fondamentali: 
 1. **Indirizzo (Address)**, ovvero l'indirizzo MAC di un nodo della LAN; 
 2. **Interfaccia (Interface)**, che indica la porta dello switch attraverso la quale quel nodo è raggiungibile;
@@ -214,7 +214,26 @@ Quando un frame con indirizzo MAC di destinazione D giunge sull'interfaccia $x$ 
 > Avendo già osservato in precedenza il traffico generato dai due dispositivi, lo switch S conserva nella propria tabella di commutazione le associazioni $A \to 1$ e $B \to 1$. Nel momento in cui l'host A invia un frame indirizzato a B ($A \to B$), l'Access Point riceve il frame e lo consegna direttamente all'host B sul mezzo wireless, ma contemporaneamente lo inoltra anche lungo il collegamento cablato verso la porta 1 dello switch S. Lo switch S riceve il frame dalla porta 1, legge l'indirizzo MAC di destinazione B e verifica nella propria tabella di commutazione che B è associato proprio alla porta 1. Poiché l'interfaccia di destinazione coincide con quella di provenienza, S deduce che il frame è già stato recapitato localmente sul segmento gestito dall'AP e lo scarta tramite filtraggio, evitando di occupare le altre porte della rete.
 > ![[Pasted image 20261229175653.png]]
 
-La costruzione e il mantenimento della tabella di commutazione avvengono in modo del tutto automatico attraverso il meccanismo di **auto-apprendimento (self-learning)**, che rende lo switch plug-and-play. All'accensione del dispositivo la tabella di commutazione è inizialmente vuota, ma ogni volta che uno switch riceve un frame su una determinata interfaccia, ispeziona l'**indirizzo MAC sorgente** del frame e inserisce nella tabella una voce contenente tale indirizzo sorgente, il numero dell'interfaccia di ingresso e l'istante temporale corrente (oppure aggiorna il campo Tempo se la voce è già presente). In questo modo, lo switch apprende progressivamente su quale porta si trova ogni nodo attivo della rete. Inoltre, ogni riga della tabella è soggetta a un tempo di scadenza chiamato **aging time** (tempo di invecchiamento): se lo switch non riceve alcun frame proveniente da un determinato indirizzo MAC per un periodo superiore all'aging time, elimina automaticamente la corrispondente voce dalla tabella. Questa rimozione periodica assicura che la rete si adatti senza interventi manuali qualora un computer venga scollegato, spostato su un'altra porta fisica o sostituito da una macchina con una scheda di rete diversa.
+La costruzione e il mantenimento della tabella di commutazione avvengono in modo del tutto automatico attraverso il meccanismo di **auto-apprendimento (self-learning)**, che rende lo switch plug-and-play. 
+Questa capacità si ottiene nel seguente modo:
+1. All'accensione del dispositivo la tabella di commutazione è inizialmente vuota;
+2. Ogni volta che uno switch riceve un frame su una determinata interfaccia, ispeziona l'**indirizzo MAC sorgente** del frame e inserisce nella tabella una voce contenente tale indirizzo sorgente, il numero dell'interfaccia di ingresso e l'istante temporale corrente (oppure aggiorna il campo Tempo se la voce è già presente). In questo modo, lo switch apprende progressivamente su quale porta si trova ogni nodo attivo della rete.
+3. Ogni riga della tabella è soggetta a un tempo di scadenza chiamato **aging time** (tempo di invecchiamento), se lo switch non riceve alcun frame proveniente da un determinato indirizzo MAC per un periodo superiore all'aging time, elimina automaticamente la corrispondente voce dalla tabella. Questa rimozione periodica assicura che la rete si adatti senza interventi manuali qualora un computer venga scollegato, spostato su un'altra porta fisica o sostituito da una macchina con una scheda di rete diversa.
+
+Il meccanismo di auto-apprendimento, filtraggio e inoltro opera in modo del tutto naturale anche in presenza di più switch collegati gerarchicamente.
+#### Switch vs Router
+Tanto gli switch quanto i router sono apparati di rete a commutazione di pacchetto di tipo store-and-forward, ma svolgono funzioni architetturali differenti in virtù del livello protocollare a cui operano. Gli **switch** lavorano al livello 2 e inoltrano frame basandosi sugli indirizzi MAC piatti; i **router** lavorano al livello 3 e inoltrano datagrammi basandosi sugli indirizzi IP gerarchici.
+
+Le principali differenze operative tra i due dispositivi possono essere sintetizzate rispetto a cinque criteri fondamentali nella seguente tabella sinottica:
+
+| Criterio               | Switch                                                                       | Router                                                                  |
+| :--------------------- | :--------------------------------------------------------------------------- | :---------------------------------------------------------------------- |
+| **Livello**            | Livello 2 (livello di collegamento / data link)                              | Livello 3 (livello di rete)                                             |
+| **Header esaminato**   | Intestazione di livello 2 (indirizzi MAC)                                    | Intestazione di livello 3 (indirizzi IP, oltre al livello 2)            |
+| **Tabella di inoltro** | Tabella di commutazione costruita tramite auto-apprendimento (self-learning) | Tabella di inoltro costruita tramite algoritmi e protocolli di routing  |
+| **Store-and-forward**  | Sì (memorizza e inoltra frame)                                               | Sì (memorizza e inoltra datagrammi)                                     |
+| **Configurazione**     | Plug-and-play (nessuna configurazione manuale necessaria)                    | Richiede configurazione (indirizzi IP, sottoreti, parametri di routing) |
+
 ### VLAN
 [da finire]
 ## Canali virtuali
