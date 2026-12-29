@@ -138,9 +138,27 @@ ARP è strettamente locale, quindi risolve esclusivamente gli indirizzi IP dei n
 > 4. Ogni nodo della sottorete verifica se l'indirizzo IP oggetto della richiesta coincide con il proprio. Tutti i nodi diversi da B ignorano la richiesta, mentre solo B rileva la corrispondenza (e generalmente approfitta delle informazioni contenute nella query per aggiornare la propria tabella ARP con la coppia IP e MAC di A).
 > 5. B genera un pacchetto di **risposta ARP (ARP response)** contenente la mappatura richiesta (il proprio indirizzo IP associato al proprio indirizzo MAC) e lo invia ad A all'interno di un normale frame unicast indirizzato direttamente all'indirizzo MAC di A, già appreso dal messaggio di richiesta.
 > 6. Al ricevimento della risposta ARP, A inserisce la nuova riga nella propria tabella ARP (registrando IP di B, MAC di B e il relativo TTL iniziale), incapsula finalmente il datagramma IP in un frame destinato all'indirizzo MAC di B e lo trasmette sulla rete locale.
-
+>    
+> Alla fine di tutto ciò, la tabella ARP dell'host A risulterebbe popolata in questo modo:
+> ![[Pasted image 20261229171123.png]]
 
 Dal punto di vista architetturale, ARP è un protocollo completamente **plug-and-play**, in quanto le tabelle ARP si popolano e si aggiornano in modo automatico senza richiedere alcuna configurazione manuale da parte dell'amministratore di rete, e rimuovono autonomamente i riferimenti obsoleti grazie al TTL. Per quanto riguarda la collocazione nella pila protocollare, ARP si pone in una posizione intermedia tra il livello di collegamento e il livello di rete: da un lato il pacchetto ARP viene incapsulato direttamente in un frame di livello di collegamento (in modo analogo ai datagrammi di livello di rete), ma dall'altro contiene indirizzi MAC ed è finalizzato unicamente alla consegna locale dei frame sul collegamento fisico.
+
+
+> [!example] Instradamento verso un altra sottorete
+> Consideriamo uno scenario dove bisogna procedere all'invio di un datagramma IP da un host A, collocato in una prima sottorete (Sottorete 1), verso un host B appartenente a una diversa sottorete (Sottorete 2), con le due sottoreti interconnesse da un router R
+> ![[Pasted image 20261229171342.png]]
+> Il router R posside due interfacce di rete, collegate rispettivamente alle due sottoreti. Le interfacce hanno inoltre un indirizzo IP nella sottorete di appartenenza, un MAC univoco e una tabella ARP locale.
+> 
+> Quando A deve comunicare con B, non può risolvere l'indirizzo MAC di B tramite ARP, perché i frame broadcast contenenti le richieste ARP rimangono confinati all'interno della sottorete di origine e non vengono inoltrati oltre il router R. Inoltre, anche se A conoscesse l'indirizzo MAC di B, inserire tale indirizzo come destinazione del frame sulla Sottorete 1 impedirebbe la consegna del pacchetto, poiché nessuna interfaccia presente sulla Sottorete 1 (inclusa quella del router R) riconoscerebbe quell'indirizzo MAC come proprio e il frame verrebbe scartato. L'invio tra sottoreti diverse tramite il router R avviene in questa maniera:
+>
+> 1. Il livello di rete di A costruisce il datagramma IP impostando come **indirizzo IP sorgente** l'IP di A e come **indirizzo IP di destinazione** l'IP di B. Verificando che B non appartiene alla Sottorete 1, A determina tramite la propria tabella di inoltro che il datagramma deve essere inviato al proprio router di primo salto (first-hop router R), di cui conosce l'indirizzo IP dell'interfaccia affacciata sulla Sottorete 1.
+> 2. Per incapsulare il datagramma in un frame trasmissibile sulla Sottorete 1, A consulta la propria tabella ARP (o esegue una ARP query se la voce manca o è scaduta) per ottenere l'**indirizzo MAC dell'interfaccia di ingresso di R** sulla Sottorete 1. La scheda di rete di A costruisce quindi un frame avente come **MAC sorgente** l'indirizzo MAC di A e come **MAC destinazione** l'indirizzo MAC dell'interfaccia di R sulla Sottorete 1, vi inserisce il datagramma IP e lo trasmette sulla Sottorete 1.
+> 3. L'interfaccia di R sulla Sottorete 1 riceve il frame, riscontra la corrispondenza con il proprio indirizzo MAC di destinazione, estrae il datagramma IP e lo consegna al livello di rete del router.
+> 4. Il livello di rete di R legge l'**indirizzo IP di destinazione** (quello di B) nell'intestazione del datagramma e consulta la propria tabella di inoltro, stabilendo che la Sottorete 2 è raggiungibile direttamente attraverso la propria seconda interfaccia di rete. Il datagramma IP viene quindi inoltrato verso tale interfaccia di uscita senza alterare gli indirizzi IP di sorgente e destinazione.
+> 5. L'interfaccia di uscita di R sulla Sottorete 2 deve ora creare un **nuovo frame** di livello di collegamento per consegnare il datagramma a B. Ricorrendo alla propria tabella ARP relativa alla Sottorete 2 (o inviando una richiesta ARP broadcast sulla Sottorete 2 se necessario), R ottiene l'**indirizzo MAC di B**. L'interfaccia incapsula quindi il datagramma IP in un nuovo frame recante come **MAC sorgente** l'indirizzo MAC dell'interfaccia di uscita di R sulla Sottorete 2 e come **MAC destinazione** l'indirizzo MAC di B, e lo trasmette sulla Sottorete 2.
+> 6. La scheda di rete di B riconosce il proprio indirizzo MAC nel campo di destinazione del frame, estrae il datagramma IP e lo passa al livello di rete di B, il quale riceve il pacchetto con l'indirizzo IP sorgente di A e l'indirizzo IP destinazione di B rimasti intatti.
+
 ### Ethernet
 [da finire]
 ### Switch a livello di collegamento
