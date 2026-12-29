@@ -118,7 +118,7 @@ Gli **indirizzi MAC a 48 bit** presentano una **struttura piatta (flat, non gera
 
 Dal punto di vista operativo, quando una scheda di rete riceve un frame transitante sul collegamento locale, confronta l'indirizzo MAC di destinazione scritto nell'intestazione del frame con il proprio indirizzo MAC. Se i due indirizzi coincidono, la scheda estrae il datagramma di livello di rete incapsulato nel payload e lo passa al livello superiore dell'host; se non coincidono, la scheda scarta direttamente il frame senza elaborarlo ulteriormente e senza inviare alcun datagramma al livello di rete. Esiste tuttavia un'eccezione fondamentale rappresentata dall'**indirizzo MAC broadcast**, costituito da 48 bit tutti impostati a 1 (espresso in esadecimale come `FF-FF-FF-FF-FF-FF`). Quando una scheda trasmette un frame indicando come destinazione l'indirizzo MAC broadcast, tutte le altre schede presenti nella medesima rete locale accettano il frame e ne consegnano il contenuto agli strati superiori.
 ### ARP
-[da finire]
+Dato che esistono sia indirizzi del livello di rete (come gli indirizzi IP di Internet) sia indirizzi del livello di collegamento (gli indirizzi MAC), si presenta la necessità della loro mappatura. Internet affida questo compito al **protocollo di risoluzione degli indirizzi** (**ARP**, address resolution protocol).
 ### Ethernet
 [da finire]
 ### Switch a livello di collegamento
