@@ -29,7 +29,7 @@ Insieme a queste, ci sono altre proprietà essenziali che la CIA triad non copre
 	-  Si parla di **autenticità semplice** quando viene verificata l'identità del solo mittente, consentendo così al destinatario di essere sicuro della provenienza legittima del messaggio ricevuto. 
 	- Si parla di **autenticità mutua** quando il processo di verifica coinvolge in modo bidirezionale sia il mittente sia il destinatario, affinché ciascuna delle due parti abbia la certezza dell'identità dell'altra prima di procedere allo scambio di informazioni riservate o all'esecuzione di operazioni critiche.
 - **Non ripudio**: è la proprietà formale che impedisce a un soggetto che ha preso parte a una comunicazione di negare successivamente di aver compiuto una determinata azione, in particolare garantendo che il mittente di un messaggio non possa disconoscere in modo credibile di averlo inviato (e, in una prospettiva simmetrica, assicurando che il destinatario non possa negare di averlo ricevuto). Tale proprietà riveste un'importanza decisiva in ambito legale, amministrativo e commerciale, come nel caso della sottoscrizione di contratti elettronici o dell'esecuzione di transazioni finanziarie. Dal punto di vista logico e tecnico, il non ripudio non è una proprietà indipendente, ma presuppone il soddisfacimento simultaneo di **integrità** e **autenticità** quali condizioni necessarie.
-## Classificazione e attacchi passivi
+## Classificazione degli attacchi
 Per classificare [da inserire il termine] in maniera standard, useremo la RFC 4949, che stabilisce una distinzione netta tra i concetti di minaccia, vulnerabilità e attacco.
 - **Minaccia** (threat): circostanza o evento che può danneggiare un sistema informativo tramite accesso non autorizzato, divulgazione, modifica o distruzione di informazioni, oppure negazione di un servizio. Indica quindi la possibilità di una violazione
 - **Vulnerabilità** (vulnerability): difetto o debolezza presente nella fase di progettazione, di implementazione oppure di gestione e configurazione di un sistema, di un protocollo di rete o di un'applicazione, sfruttabile per violarne la sicurezza;
@@ -43,10 +43,20 @@ La superficie di attacco si contraddistingue in tre componenti fondamentali:
 - **Superficie umana**: riguarda l'insieme dei rischi introdotti dal personale e dagli utenti del sistema, includendo la suscettibilità alle tecniche di ingegneria sociale, gli errori operativi e le configurazioni errate.
 
 Quindi , ridurre la superficie di attacco consente di diminuire direttamente le opportunità a disposizione di un potenziale attaccante. Interventi operativi mirati, come la chiusura delle porte non indispensabili e la disattivazione dei servizi inutili, limitano il numero di punti raggiungibili dall'esterno e restringono il perimetro che deve essere protetto e monitorato
+### Attacchi passivi
+Gli **attacchi passivi** mirano a raccogliere informazioni attraverso l'intercettazione, l'ascolto o l'osservazione silenziosa dei messaggi e della rete, senza alterare i dati in transito né modificare o interrompere le risorse del sistema. 
 
-## Spoofing, replay e hijacking
-## Exploit e malware
-## Denial of Service
+> [!example] Esempio di scenario di attacco passivo
+> Nello scenario di riferimento tra Alice, Bob e Trudy, essi corrispondono al comportamento dell'intruso che si limita a leggere e registrare i pacchetti scambiati sul canale insicuro, ricalcando il modello dell'intercettazione.
+> 
+
+L'obiettivo primario degli attacchi passivi è la violazione della **riservatezza**, sia tramite l'acquisizione diretta del contenuto delle comunicazioni, sia mediante la raccolta di informazioni preliminari sull'architettura della rete e sui servizi esposti. Rientrano in questa categoria tecniche quali il **network mapping**, finalizzato a individuare gli host attivi in una rete, il **port scanning**, rivolto a scoprire quali porte e servizi risultano in ascolto su un bersaglio, e lo **sniffing**, consistente nella lettura non autorizzata dei pacchetti destinati ad altri nodi.
+
+Dal punto di vista difensivo, la caratteristica più insidiosa degli attacchi passivi risiede nell'estrema difficoltà di rilevazione. Poiché l'avversario non altera il contenuto dei pacchetti e non provoca interruzioni percepibili nel flusso comunicativo, mittente e destinatario continuano a operare normalmente senza accorgersi della violazione. Per tale ragione la difesa contro gli attacchi passivi non si fonda principalmente sulla rilevazione, ma sulla **prevenzione**, ricorrendo soprattutto a strumenti crittografici che rendano incomprensibili i messaggi anche qualora vengano intercettati lungo il canale trasmissivo.
+### Attacchi attivi
+#### Spoofing, replay e hijacking
+#### Exploit e malware
+#### Denial of Service
 ## Contromisure
 # Crittografia
 [da finire]
