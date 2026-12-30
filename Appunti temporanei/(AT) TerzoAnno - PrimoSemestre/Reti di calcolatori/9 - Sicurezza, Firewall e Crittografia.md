@@ -128,7 +128,7 @@ L'**IP spoofing** è un attacco attivo che opera al livello di rete (layer 3) e 
 > 
 
 L'applicazione più tipica riguarda gli attacchi di tipo **Denial of Service (DoS)** e **Distributed Denial of Service (DDoS)**, che andremo a vedere successivamente. 
-Per ora ci basti sapere che viene usata per mascherare l'host da cui partono questi tipi di attacchi
+Per ora ci basti sapere che viene usata per mascherare l'host da cui partono questi tipi di attacchi.
 #### Exploit e malware
 [da finire]
 #### Denial of Service
