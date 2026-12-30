@@ -86,7 +86,12 @@ Per intercettare il traffico, esistono altri metodi, in particolare l'ARP spoofi
 ### Attacchi attivi
 Gli **attacchi attivi** comportano un intervento diretto e invasivo dell'attaccante sul flusso di comunicazione o sulle risorse dei sistemi bersaglio. In questo caso l'intruso non si limita ad ascoltare il canale, ma manipola deliberatamente il traffico e i protocolli mediante diverse azioni offensive di base, come la **modifica** del contenuto dei messaggi in transito prima che giungano a destinazione, l'**inserimento** nel canale di messaggi nuovi o contraffatti creati ad arte dall'attaccante, la **cancellazione** selettiva di pacchetti diretti al destinatario oppure il **blocco** dei messaggi e l'interruzione del regolare flusso comunicativo.
 #### Spoofing, replay e hijacking
-[da finire]
+Lo **spoofing** è una categoria di attacchi attivi in cui l'attaccante finge di essere qualcosa o qualcuno che in realtà non è. L'obiettivo principale è ingannare un utente o un sistema per carpire informazioni riservate, superare controlli di accesso o indurre la vittima a compiere azioni non autorizzate. Dal punto di vista delle proprietà della sicurezza di rete, questo attacco colpisce prima di tutto l'**autenticità**, cioè la capacità di identificare in modo certo il mittente e il destinatario di una comunicazione, ma compromette spesso anche la **riservatezza** dei dati scambiati.
+##### User account spoofing
+Nello **user account spoofing** l'attaccante abusa dell'identità elettronica di un altro utente utilizzando le sue credenziali di autenticazione, di solito la coppia nome utente e password. In moltissimi servizi di rete, come la posta elettronica, i portali web, FTP o i sistemi di accesso remoto, la password è un segreto condiviso tra l'utente e il server che serve a verificare chi sta effettuando l'accesso. Se un soggetto estraneo riesce a ottenere queste credenziali, il sistema lo riconosce come il legittimo titolare dell'account e gli concede tutti i relativi permessi.
+
+
+
 #### Exploit e malware
 [da finire]
 #### Denial of Service
