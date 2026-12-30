@@ -61,9 +61,28 @@ Una volta individuati gli host attivi, il **port scanning** permette di determin
 La scansione può essere eseguita sia mediante segmenti **TCP** sia mediante datagrammi **UDP**, sfruttando programmi dedicati di pubblico dominio chiamati **port scanner** (come nmap).
 
 #### Sniffing
-Lo **sniffing** (chiamato anche **packet sniffing**, **eavesdropping** o **wire tapping**) rappresenta la forma più diretta di attacco passivo.
+Lo **sniffing**, detto anche **packet sniffing**, **eavesdropping** o **wire tapping**, è un attacco passivo che consiste nella lettura e nella cattura dei pacchetti destinati ad altri nodi della rete, senza interferire con la comunicazione.
 
-L'obiettivo primario di questo attacco è la violazione della **riservatezza** delle comunicazioni. Qualora i dati viaggino in chiaro lungo il collegamento, i pacchetti catturati possono esporre informazioni di elevata criticità, tra cui credenziali di accesso e password (come accadeva storicamente nei collegamenti gestiti tramite protocolli non cifrati quali Telnet), dati personali e fiscali, corrispondenza riservata e segreti aziendali.
+L’obiettivo principale è compromettere la **riservatezza** delle comunicazioni, acquisendo informazioni sensibili, come credenziali di accesso, password e dati personali, soprattutto quando queste viaggiano in chiaro.
+
+L’intercettazione avviene mediante appositi programmi denominati **sniffer**, come **Wireshark**, utilizzati anche per scopi legittimi di analisi del traffico e diagnostica delle reti.
+##### Sniffing all'interno di una rete
+Nelle reti basate su **mezzi condivisi**, come le reti Ethernet con hub o i canali radio wireless, i frame trasmessi possono essere ricevuti anche da dispositivi diversi dal destinatario.
+
+Normalmente, una scheda di rete filtra i frame ricevuti in base all’indirizzo MAC di destinazione. Configurandola in **modalità promiscua**, tale filtro viene disabilitato, consentendo allo sniffer di acquisire tutti i frame ricevuti dall’interfaccia, compresi quelli destinati ad altri host.
+
+> [!example] Esempio di sniffing all'interno di una rete
+> Ad esempio, se l’host B invia un pacchetto all’host A, un attaccante C collegato allo stesso mezzo condiviso può intercettarlo senza alterare la comunicazione.
+> ![[Pasted image 20261230142408.png]]
+
+Nelle **LAN commutate**, basate su switch, la modalità promiscua da sola non è sufficiente. Lo switch utilizza una **tabella MAC** per inoltrare selettivamente i frame verso le porte appropriate.
+
+In condizioni normali, ciascuna porta riceve soltanto:
+- I frame **unicast** destinati all’host collegato.
+- I frame **broadcast** e il traffico **multicast** pertinente.
+- I frame inoltrati in **flooding**, quando lo switch non conosce la porta associata all’indirizzo MAC di destinazione.
+
+Per intercettare il traffico, esistono altri metodi, in particolare l'ARP spoofing e il MAC Spoofing (che vedremo successivamente)
 ### Attacchi attivi
 [da finire]
 #### Spoofing, replay e hijacking
