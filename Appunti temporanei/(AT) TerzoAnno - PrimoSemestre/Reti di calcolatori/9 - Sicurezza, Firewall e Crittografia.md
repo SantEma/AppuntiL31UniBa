@@ -118,7 +118,7 @@ Il **DNS spoofing** è un attacco attivo che colpisce il meccanismo di traduzion
 La falsificazione delle risposte DNS può essere realizzata principalmente attraverso due modalità operative:
 - **Intercettazione MITM**: in questo scenario l'aggressore intercetta direttamente le richieste di risoluzione DNS inviate dagli host della rete e risponde al posto del server legittimo, restituendo risposte ingannevoli contenenti un indirizzo IP falsificato. L'host vittima, non disponendo nel protocollo DNS standard di strumenti per verificare l'autenticità della risposta ricevuta, accetta il risultato e apre la connessione verso il server scelto dall'attaccante.
 - **DNS Cache poisoning**: Invece di intercettare le singole interrogazioni di un singolo utente, l'attaccante invia risposte DNS contraffatte direttamente a un server DNS, ingannandolo affinché accetti e memorizzi record falsi all'interno della propria cache. Poiché i server DNS conservano temporaneamente in cache le associazioni risolte per rispondere più rapidamente alle richieste successive, l'inserimento di record avvelenati estende l'impatto dell'attacco a tutti gli host che si rivolgono a quel server DNS. Ogni volta che un utente richiede la risoluzione del nome di dominio compromesso, il server restituisce l'indirizzo IP malevolo presente in cache, dirottando sistematicamente le connessioni verso il server dell'attaccante finché il record falso non viene rimosso o scade.
-##### IP Spoofing
+##### IP spoofing
 L'**IP spoofing** è un attacco attivo che opera al livello di rete (layer 3) e consiste nella falsificazione dell'indirizzo IP sorgente all'interno dei pacchetti immessi in rete. Attraverso questa tecnica un host malintenzionato è in grado di costruire manualmente un datagramma IP inserendovi un indirizzo sorgente arbitrario, un indirizzo di destinazione scelto a piacere e un determinato contenuto (payload), trasmettendolo poi in Internet. Poiché l'infrastruttura di rete instrada i pacchetti basandosi sull'indirizzo di destinazione senza verificare in modo nativo l'autenticità dell'indirizzo sorgente, i router inoltrano regolarmente il datagramma falsificato fino al destinatario.
 
 > [!example] Esempio di scenario di IP spoofing
@@ -129,6 +129,20 @@ L'**IP spoofing** è un attacco attivo che opera al livello di rete (layer 3) e 
 
 L'applicazione più tipica riguarda gli attacchi di tipo **Denial of Service (DoS)** e **Distributed Denial of Service (DDoS)**, che andremo a vedere successivamente. 
 Per ora ci basti sapere che viene usata per mascherare l'host da cui partono questi tipi di attacchi.
+##### MAC spoofing
+Il **MAC spoofing** è un attacco attivo che opera al livello di collegamento (layer 2) e consiste nella falsificazione dell'indirizzo MAC della propria scheda di rete per assumere l'identità di un altro dispositivo connesso alla stessa rete locale (LAN). Sebbene l'indirizzo MAC sia assegnato in modo permanente dal produttore all'adattatore di rete, la maggior parte dei sistemi operativi e dei driver permette di sovrascriverlo via software con un valore arbitrario.
+
+
+> [!example] Esempio di MAC spoofing
+> Guardando l'esempio precedente, possiamo vedere come il MAC spoofing sia molto simile a quello IP: l'attaccante C modifica l'indirizzo MAC della propria interfaccia impostandolo uguale a quello di un host legittimo B, in modo da inviare frame sulla rete locale come se provenissero da B. I dispositivi della LAN che ricevono tali frame si affidano all'indirizzo sorgente indicato nell'intestazione di livello 2 e associano il traffico generato dall'attaccante all'identità del dispositivo impersonato.
+
+L'impiego più frequente del MAC spoofing consiste nel raggirare i meccanismi di controllo degli accessi alla rete basati su **whitelist MAC**. In diverse reti locali, sia cablate sia wireless, gli amministratori configurano gli switch o gli access point con un elenco statico degli indirizzi MAC autorizzati a connettersi, bloccando automaticamente il traffico proveniente da qualsiasi interfaccia non presente nella lista. Questa forma di controllo risulta vulnerabile proprio perché l'indirizzo MAC viaggia in chiaro nelle intestazioni dei frame di livello 2. Un attaccante in grado di osservare il traffico locale, ad esempio ascoltando i frame scambiati su una rete wireless, può individuare facilmente l'indirizzo MAC di un dispositivo legittimo B già ammesso in rete. Falsificando il proprio indirizzo fisico con quello di B, l'attaccante riesce a superare il filtro della whitelist e a ottenere l'accesso alla rete locale e ai relativi servizi
+
+A differenza dell'IP spoofing, che può essere sfruttato anche su scala geografica attraverso Internet, il MAC spoofing presenta un ambito di azione strettamente circoscritto al **dominio di broadcast locale**. L'attaccante C può infatti spacciarsi per B e ricevere eventuali frame di risposta destinati a B soltanto all'interno della medesima sottorete LAN, poiché gli indirizzi MAC non attraversano i router.
+
+Anche all'interno della stessa LAN, inoltre, l'attacco presenta un'**efficacia variabile**. Se l'host legittimo B è attivo contemporaneamente all'attaccante C sulla medesima rete commutata, la presenza di due dispositivi che trasmettono con lo stesso indirizzo MAC da porte fisiche diverse genera conflitti nella tabella di inoltro dello switch. Quest'ultimo continua a riassociare alternativamente l'indirizzo MAC ora alla porta di B ora a quella di C, provocando instabilità nella ricezione delle risposte, perdita di pacchetti e possibili segnalazioni di anomalia sui sistemi di monitoraggio.
+
+
 #### Exploit e malware
 [da finire]
 #### Denial of Service
