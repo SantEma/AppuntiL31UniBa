@@ -42,7 +42,7 @@ La superficie di attacco si contraddistingue in tre componenti fondamentali:
 - **Superficie software**: comprende le debolezze presenti nel codice applicativo e nel sistema operativo in esecuzione sugli host, come i difetti implementativi che affliggono un web server o altri programmi esposti a dati in ingresso non fidati.
 - **Superficie umana**: riguarda l'insieme dei rischi introdotti dal personale e dagli utenti del sistema, includendo la suscettibilità alle tecniche di ingegneria sociale, gli errori operativi e le configurazioni errate.
 
-Quindi , ridurre la superficie di attacco consente di diminuire direttamente le opportunità a disposizione di un potenziale attaccante. Interventi operativi mirati, come la chiusura delle porte non indispensabili e la disattivazione dei servizi inutili, limitano il numero di punti raggiungibili dall'esterno e restringono il perimetro che deve essere protetto e monitorato
+Quindi, ridurre la superficie di attacco consente di diminuire direttamente le opportunità a disposizione di un potenziale attaccante. Interventi operativi mirati, come la chiusura delle porte non indispensabili e la disattivazione dei servizi inutili, limitano il numero di punti raggiungibili dall'esterno e restringono il perimetro che deve essere protetto e monitorato
 ### Attacchi passivi
 Gli **attacchi passivi** mirano a raccogliere informazioni attraverso l'intercettazione, l'ascolto o l'osservazione silenziosa dei messaggi e della rete, senza alterare i dati in transito né modificare o interrompere le risorse del sistema. 
 
@@ -84,7 +84,7 @@ In condizioni normali, ciascuna porta riceve soltanto:
 
 Per intercettare il traffico, esistono altri metodi, in particolare l'ARP spoofing e il MAC Spoofing (che vedremo successivamente)
 ### Attacchi attivi
-[da finire]
+Gli **attacchi attivi** comportano un intervento diretto e invasivo dell'attaccante sul flusso di comunicazione o sulle risorse dei sistemi bersaglio. In questo caso l'intruso non si limita ad ascoltare il canale, ma manipola deliberatamente il traffico e i protocolli mediante diverse azioni offensive di base, come la **modifica** del contenuto dei messaggi in transito prima che giungano a destinazione, l'**inserimento** nel canale di messaggi nuovi o contraffatti creati ad arte dall'attaccante, la **cancellazione** selettiva di pacchetti diretti al destinatario oppure il **blocco** dei messaggi e l'interruzione del regolare flusso comunicativo.
 #### Spoofing, replay e hijacking
 [da finire]
 #### Exploit e malware
