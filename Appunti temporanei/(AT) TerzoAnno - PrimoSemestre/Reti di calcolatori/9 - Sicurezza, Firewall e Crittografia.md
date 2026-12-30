@@ -61,7 +61,9 @@ Una volta individuati gli host attivi, il **port scanning** permette di determin
 La scansione può essere eseguita sia mediante segmenti **TCP** sia mediante datagrammi **UDP**, sfruttando programmi dedicati di pubblico dominio chiamati **port scanner** (come nmap).
 
 #### Sniffing
-[da finire]
+Lo **sniffing** (chiamato anche **packet sniffing**, **eavesdropping** o **wire tapping**) rappresenta la forma più diretta di attacco passivo.
+
+L'obiettivo primario di questo attacco è la violazione della **riservatezza** delle comunicazioni. Qualora i dati viaggino in chiaro lungo il collegamento, i pacchetti catturati possono esporre informazioni di elevata criticità, tra cui credenziali di accesso e password (come accadeva storicamente nei collegamenti gestiti tramite protocolli non cifrati quali Telnet), dati personali e fiscali, corrispondenza riservata e segreti aziendali.
 ### Attacchi attivi
 [da finire]
 #### Spoofing, replay e hijacking
