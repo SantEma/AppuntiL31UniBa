@@ -169,7 +169,6 @@ L'attacco **Man-in-the-Middle (MITM)** condivide con il connection hijacking l'o
 > Parallelamente, Trudy gestisce la comunicazione sul lato verso Alice fingendo di essere Bob. Trudy invia ad Alice il nonce $R$; Alice lo cifra con la propria chiave privata $K_A^-$ e restituisce $K_A^-(R)$. Trudy le chiede quindi di trasmettere la propria chiave pubblica $K_A^+$, e Alice gliela invia regolarmente. Al termine di questi scambi, anche Alice ritiene di essersi autenticata correttamente con Bob, mentre in realtà Trudy possiede la vera chiave pubblica di Alice $K_A^+$ e ha indotto Bob a fidarsi della chiave pubblica di Trudy $K_T^+$.
 >
 > Le conseguenze dell'interposizione si manifestano non appena inizia il trasferimento dei dati. Quando Bob vuole inviare un messaggio riservato $X$ ad Alice, lo cifra con quella che ritiene essere la chiave pubblica di Alice, trasmettendo quindi $K_T^+(X)$. Trudy intercetta il messaggio e lo decifra facilmente con la propria chiave privata $K_T^-$, recuperando il testo in chiaro mediante l'operazione $X = K_T^-(K_T^+(X))$. Dopo aver letto ed eventualmente alterato il contenuto di $X$, Trudy lo cifra nuovamente utilizzando la vera chiave pubblica di Alice $K_A^+$ e inoltra $K_A^+(X)$ ad Alice. Quest'ultima decifra il messaggio con la propria chiave privata $K_A^-$ e ottiene $X$, rimanendo completamente all'oscuro dell'intercettazione e della possibile manipolazione operata da Trudy.
-
 #### Exploit e malware
 [da finire]
 #### Denial of Service
