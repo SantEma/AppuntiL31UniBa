@@ -50,14 +50,29 @@ Gli **attacchi passivi** mirano a raccogliere informazioni attraverso l'intercet
 > Nello scenario di riferimento tra Alice, Bob e Trudy, essi corrispondono al comportamento dell'intruso che si limita a leggere e registrare i pacchetti scambiati sul canale insicuro, ricalcando il modello dell'intercettazione.
 > 
 
-L'obiettivo primario degli attacchi passivi è la violazione della **riservatezza**, sia tramite l'acquisizione diretta del contenuto delle comunicazioni, sia mediante la raccolta di informazioni preliminari sull'architettura della rete e sui servizi esposti. Rientrano in questa categoria tecniche quali il **network mapping**, finalizzato a individuare gli host attivi in una rete, il **port scanning**, rivolto a scoprire quali porte e servizi risultano in ascolto su un bersaglio, e lo **sniffing**, consistente nella lettura non autorizzata dei pacchetti destinati ad altri nodi.
+L'obiettivo primario degli attacchi passivi è la violazione della **riservatezza**, sia tramite l'acquisizione diretta del contenuto delle comunicazioni, sia mediante la raccolta di informazioni preliminari sull'architettura della rete e sui servizi esposti.
+#### Network mapping e port scanning
+Il **network mapping** e il **port scanning** operano in modo complementare con l'obiettivo congiunto di determinare quali siano gli host effettivamente attivi all'interno di una rete e quali servizi risultino offerti da ciascuno di essi.
 
-Dal punto di vista difensivo, la caratteristica più insidiosa degli attacchi passivi risiede nell'estrema difficoltà di rilevazione. Poiché l'avversario non altera il contenuto dei pacchetti e non provoca interruzioni percepibili nel flusso comunicativo, mittente e destinatario continuano a operare normalmente senza accorgersi della violazione. Per tale ragione la difesa contro gli attacchi passivi non si fonda principalmente sulla rilevazione, ma sulla **prevenzione**, ricorrendo soprattutto a strumenti crittografici che rendano incomprensibili i messaggi anche qualora vengano intercettati lungo il canale trasmissivo.
+Il **network mapping** consiste nella ricostruzione degli indirizzi IP attivi appartenenti a una medesima rete o a un determinato intervallo di indirizzi. Conoscendo il blocco di indirizzi IP assegnato a un'organizzazione, un attaccante può sondare sistematicamente l'intera sottorete per identificare quali host siano accesi e raggiungibili.
+
+Una volta individuati gli host attivi, il **port scanning** permette di determinare quali servizi applicativi siano esposti su una specifica macchina mediante il contatto sequenziale dei numeri di porta di quello stesso host, osservando attentamente il comportamento generato in risposta. Tale tecnica si fonda sul meccanismo di indirizzamento dei processi a livello di trasporto: ogni processo server attende le richieste dei client su una determinata socket identificata da un numero di porta a 16 bit. Poiché le porte comprese tra 0 e 1023 (dette porte di sistema o **well-known ports**) sono riservate dalla IANA a protocolli standard ben noti, quali FTP sulla porta 21, Telnet sulla porta 23, SMTP sulla porta 25 e HTTP sulla porta 80, e poiché numerose altre applicazioni diffuse utilizzano per convenzione specifiche porte registrate nell'intervallo da 1024 a 49151, scoprire che una porta è aperta consente quasi sempre di risalire con precisione all'applicazione in esecuzione sull'host bersaglio.
+
+La scansione può essere eseguita sia mediante segmenti **TCP** sia mediante datagrammi **UDP**, sfruttando programmi dedicati di pubblico dominio chiamati **port scanner**.
+#### Sniffing
+
+#### Sniffing
+[da finire]
 ### Attacchi attivi
+[da finire]
 #### Spoofing, replay e hijacking
+[da finire]
 #### Exploit e malware
+[da finire]
 #### Denial of Service
+[da finire]
 ## Contromisure
+[da finire]
 # Crittografia
 [da finire]
 # Firewall
