@@ -141,13 +141,19 @@ L'impiego più frequente del MAC spoofing consiste nel raggirare i meccanismi di
 A differenza dell'IP spoofing, che può essere sfruttato anche su scala geografica attraverso Internet, il MAC spoofing presenta un ambito di azione strettamente circoscritto al **dominio di broadcast locale**. L'attaccante C può infatti spacciarsi per B e ricevere eventuali frame di risposta destinati a B soltanto all'interno della medesima sottorete LAN, poiché gli indirizzi MAC non attraversano i router.
 
 Anche all'interno della stessa LAN, inoltre, l'attacco presenta un'**efficacia variabile**. Se l'host legittimo B è attivo contemporaneamente all'attaccante C sulla medesima rete commutata, la presenza di due dispositivi che trasmettono con lo stesso indirizzo MAC da porte fisiche diverse genera conflitti nella tabella di inoltro dello switch. Quest'ultimo continua a riassociare alternativamente l'indirizzo MAC ora alla porta di B ora a quella di C, provocando instabilità nella ricezione delle risposte, perdita di pacchetti e possibili segnalazioni di anomalia sui sistemi di monitoraggio.
+###### Intercettare il traffico su una LAN commutata
+Nelle reti locali cablate moderne, i nodi sono collegati tramite **switch** di livello 2, e anche loro sono soggetti ad attacchi:
 
+- L'**ARP spoofing** (noto anche come **ARP poisoning**) sfrutta il funzionamento del protocollo ARP, che nella rete locale traduce gli indirizzi IP nei corrispondenti indirizzi MAC senza meccanismi intrinseci di autenticazione. L'attaccante invia sulla LAN risposte ARP false per associare il proprio indirizzo MAC all'indirizzo IP di una vittima strategica, tipicamente il router di default della sottorete oppure un altro host coinvolto nella comunicazione.
+- Il **MAC flooding**, denominato anche **avvelenamento dello switch** (switch poisoning), colpisce direttamente la memoria finita della tabella di commutazione dello switch. L'attaccante trasmette allo switch migliaia di frame contenenti indirizzi MAC sorgente falsi e sempre diversi tra loro. Poiché lo switch applica costantemente il self-learning, registra ciascuno di questi indirizzi fittizi nella propria tabella MAC fino a riempirla completamente, impedendo la memorizzazione degli indirizzi MAC dei nodi legittimi o provocando l'eliminazione delle voci reali già presenti.
+- Il **port mirroring** non è una vulnerabilità dei protocolli di livello 2, ma una legittima funzionalità di amministrazione integrata negli switch gestiti. Essa consente di configurare lo switch affinché replichi su una porta dedicata tutto il traffico che attraversa determinate altre porte, permettendo agli amministratori di collegare analizzatori di pacchetti per la diagnostica o sistemi di rilevamento delle intrusioni (IDS).
 
+#### Attacco replay e connection hijacking
 #### Exploit e malware
 [da finire]
 #### Denial of Service
 [da finire]
-## Contromisure
+### Contromisure agli attacchi
 [da finire]
 # Crittografia
 [da finire]
