@@ -250,6 +250,10 @@ Una **botnet** è una rete formata da migliaia di host compromessi, chiamati **b
 Tra worm e botnet esiste una differenza sostanziale: mentre il worm si propaga e si attiva da solo in modo del tutto autonomo seguendo le istruzioni predefinite al momento del suo rilascio, il **bot** è invece concepito per essere **comandato da remoto**.
 ##### Controllo di una botnet
 Per coordinare i dispositivi infetti e impartire istruzioni ai singoli zombie, gli attaccanti si avvalgono di un'infrastruttura chiamata **comando e controllo** (Command and Control, abbreviato in **C&C**)
+
+Le botnet oggi vengono gestite tramite **canali nascosti su protocolli comuni**, come **HTTP**. Mimetizzando le richieste e le risposte di controllo all'interno del normale traffico web, che viene quasi sempre consentito dalle politiche di rete, le comunicazioni con il server C&C diventano molto più difficili da distinguere e intercettare
+
+Una delle capacità più critiche offerte dall'infrastruttura di comando e controllo è la possibilità di ordinare ai bot di **scaricare ed eseguire nuovo codice** in maniera dinamica. Grazie a questo meccanismo di aggiornamento remoto, l'attaccante può modificare in qualsiasi momento il comportamento degli host compromessi, aggiungendo nuovi moduli offensivi o correggendo errori del malware già installato. Di conseguenza, la botnet non è vincolata a un singolo scopo fisso ma si trasforma in una **piattaforma di attacco generica**
 ### Denial of Service
 [da finire]
 ## Contromisure agli attacchi
