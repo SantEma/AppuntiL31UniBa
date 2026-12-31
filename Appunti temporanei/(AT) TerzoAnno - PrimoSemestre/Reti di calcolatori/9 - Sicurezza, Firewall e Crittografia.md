@@ -197,7 +197,15 @@ Un **virus** è un programma malevolo auto-replicante in cui l'infezione provien
 Nel corso della propria operatività un virus svolge tipicamente due attività distinte: 
 - La **diffusione**: durante la fase di diffusione il virus si concentra sulla replicazione, inserendo copie del proprio codice in altri oggetti ospite per ampliare il più possibile il numero di file e sistemi compromessi. 
 - L'**attivazione**: durante la fase di attivazione, spesso innescata al verificarsi di una condizione specifica (come una determinata data, un certo numero di esecuzioni o un evento di sistema), il virus esegue la propria funzione dannosa vera e propria, ad esempio la cancellazione di file o l'alterazione dei dati.
+[da finire]
 
+Esistono due criteri per classificare i virus:
+- **Per bersaglio** (ossia, quale componente di sistema prendono di mira):
+	- I **virus di boot sector** colpiscono il settore di avvio (boot sector) o il Master Boot Record (MBR) di un disco o di un supporto removibile. Il loro codice viene quindi caricato in memoria e mandato in esecuzione molto precocemente, durante la fase di avvio del computer, prima ancora che il sistema operativo prenda il pieno controllo della macchina.
+	- I **virus di file** (o virus parassiti) prendono di mira i file eseguibili e i programmi applicativi presenti nel sistema. Essi si allegano al codice del programma ospite modificandone il punto di ingresso; in questo modo, ogni volta che l'utente avvia l'applicazione infetta, viene eseguito anche il codice del virus, che ne approfitta per replicarsi in altri file eseguibili accessibili.
+	- I **virus macro** infettano documenti che supportano linguaggi di scripting o macro interne, come file di videoscrittura, fogli di calcolo o presentazioni di suite da ufficio. A differenza dei virus di file tradizionali, non dipendono dallo specifico sistema operativo o dall'architettura hardware della macchina, ma dall'applicazione che interpreta il documento; si attivano automaticamente quando l'utente apre il documento con le macro abilitate e tendono a diffondersi facilmente tramite la condivisione di file e gli allegati di posta elettronica.
+	- I **virus multipartiti** combinano più modalità di infezione, attaccando simultaneamente bersagli di natura diversa, in genere sia i file eseguibili sia il settore di avvio. Questa doppia capacità aumenta le possibilità di propagazione e rende più complessa la bonifica del sistema, poiché la rimozione incompleta da uno solo dei bersagli consente al virus di reinfettare rapidamente anche l'altro.
+- 
 
 #### Denial of Service
 [da finire]
