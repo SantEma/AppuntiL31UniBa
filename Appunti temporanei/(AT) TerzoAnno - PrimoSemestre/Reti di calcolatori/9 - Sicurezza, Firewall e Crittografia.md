@@ -185,6 +185,18 @@ Per permettere una valutazione oggettiva e confrontabile del rischio associato a
 
 Il valore pratico principale del sistema CVE risiede nella standardizzazione della comunicazione tra tutti gli attori coinvolti nella sicurezza informatica. Gli avvisi di sicurezza, i bollettini tecnici, gli strumenti di scansione delle vulnerabilità e gli aggiornamenti rilasciati dai produttori citano infatti lo stesso identificatore CVE, così sviluppatori, amministratori e analisti hanno la certezza di riferirsi esattamente alla medesima vulnerabilità. e
 #### Malware
+Con il termine **malware** (contrazione di malicious software) si indica qualsiasi software progettato per produrre effetti dannosi o non desiderati, potenzialmente lesivo della sicurezza di un sistema informatico.
+
+Una volta installato su una macchina, un malware può compiere numerose azioni nocive. Può cancellare o danneggiare i file dell'utente oppure installare componenti di **spyware** dedicati alla raccolta furtiva di informazioni private, tra cui password, numeri di carte di credito, dati identificativi personali, siti web visitati, dati caricati in rete e sequenze di tasti digitati sulla tastiera (keystroke), trasmettendo poi quanto raccolto agli attaccanti attraverso Internet. Inoltre, un host compromesso può essere arruolato all'interno di una **botnet**, ossia una rete composta da migliaia di dispositivi infetti controllati a distanza da un attaccante per distribuire posta indesiderata (spam) o sferrare attacchi Distributed Denial of Service (DDoS) verso specifici bersagli.
+
+Una caratteristica centrale di gran parte del malware moderno è la capacità di **auto-replicazione**. Dopo aver compromesso un primo host, il software malevolo cerca di raggiungere e infettare altri sistemi attraverso la rete; a loro volta, ciascuno dei nuovi host infetti ripete lo stesso processo verso ulteriori macchine. Questo meccanismo a catena consente al malware auto-replicante di propagarsi con una **diffusione esponenziale**, compromettendo un numero molto elevato di dispositivi in tempi estremamente brevi. 
+Sul piano dei meccanismi di ingresso e diffusione, il malware raggiunge tipicamente gli host attraverso tre forme principali: i **virus**, i **worm** e i **cavalli di Troia**.\
+##### Virus
+Un **virus** è un programma malevolo auto-replicante in cui l'infezione proviene da un oggetto ricevuto dall'esterno (come un file eseguibile o un documento allegato) che viene mandato in esecuzione sull'host. Un virus non è un programma indipendente, ma necessita di legarsi a un file o a un codice ospite. Una volta eseguito, crea copie di sé per infettare altri file locali o propagarsi verso altri sistemi (ad esempio inviando copie di sé ai contatti dell'utente), ma per completare l'infezione su un nuovo host è sempre indispensabile un'**azione dell'utente**, come l'avvio del programma infetto o l'apertura dell'allegato contaminato.
+
+Nel corso della propria operatività un virus svolge tipicamente due attività distinte: 
+- La **diffusione**: durante la fase di diffusione il virus si concentra sulla replicazione, inserendo copie del proprio codice in altri oggetti ospite per ampliare il più possibile il numero di file e sistemi compromessi. 
+- L'**attivazione**: durante la fase di attivazione, spesso innescata al verificarsi di una condizione specifica (come una determinata data, un certo numero di esecuzioni o un evento di sistema), il virus esegue la propria funzione dannosa vera e propria, ad esempio la cancellazione di file o l'alterazione dei dati.
 
 
 #### Denial of Service
