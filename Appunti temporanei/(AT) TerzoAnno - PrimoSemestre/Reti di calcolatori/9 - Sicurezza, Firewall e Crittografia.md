@@ -233,10 +233,23 @@ Per trasferirsi da un host all'altro, i worm possono utilizzare diversi canali e
 Un **cavallo di Troia** (o **trojan**) è una componente malevola nascosta all'interno di un software che l'utente sceglie di installare o eseguire perché lo considera utile o legittimo. A differenza dei virus e dei worm, il cavallo di Troia non punta primariamente sull'auto-replicazione autonoma, ma sfrutta l'inganno per convincere la vittima a introdurlo ed eseguirlo sul proprio host. Oltre ai tradizionali programmi eseguibili scaricati dalla rete, i cavalli di Troia possono essere distribuiti anche attraverso pagine web che includono componenti eseguibili lato client, i quali vengono avviati nel contesto del browser o del sistema dell'utente durante la navigazione.
 
 Una volta mandato in esecuzione, il cavallo di Troia compie operazioni diverse da quelle per le quali l'utente lo aveva avviato, svolgendo in modo nascosto attività tipicamente dannose mentre il programma ospite può continuare a mostrare un funzionamento apparentemente regolare.
+
+Sul piano operativo, i trojan vengono impiegati frequentemente con tre finalità principali: 
+- Mascherare la preparazione o l'esecuzione di altri attacchi di rete (come gli attacchi DDoS), 
+- Raccogliere e sottrarre informazioni aggiuntive riservate presenti sul sistema compromesso,
+- Installare un accesso segreto permanente (**backdoor**) che consenta all'attaccante di rientrare nell'host in un momento successivo.
 #### Ransomware
-[da finire]
+Il **ransomware** è una categoria di malware orientata direttamente all'estorsione economica. Dopo essere penetrato in un sistema, il ransomware cifra i dati e i file della vittima rendendoli completamente inaccessibili, per poi richiedere il pagamento di un riscatto in cambio della chiave di decifratura necessaria a ripristinarli. In questo modo l'attacco colpisce in maniera immediata la disponibilità dei dati, arrivando spesso a bloccare l'operatività di singoli utenti, aziende o infrastrutture critiche.
+
+Nelle sue forme più recenti e pericolose, il ransomware ricorre al meccanismo della **doppia estorsione**. Prima di procedere alla cifratura dei file locali, il malware provvede a sottrarre ed esfiltrare una copia dei dati riservati verso i server controllati dall'attaccante, il quale minaccia poi di pubblicarli o divulgarli qualora la vittima si rifiuti di pagare il riscatto.
+
+Poiché la cifratura impiegata dai ransomware moderni rende generalmente impossibile il recupero diretto dei file senza la chiave dell'attaccante, la difesa principale contro la perdita definitiva dei dati consiste nell'esecuzione di **backup regolari conservati offline**.
 #### Botnet
-[da finire]
+Una **botnet** è una rete formata da migliaia di host compromessi, chiamati **bot** o **zombie**, che vengono controllati a distanza da un attaccante per eseguire operazioni coordinate. I nodi arruolati in una botnet non sono soltanto personal computer o server tradizionali, ma includono sempre più spesso dispositivi IoT connessi a Internet, come stampanti, telecamere IP, gateway residenziali e baby monitor. Un aspetto caratteristico di questi sistemi compromessi è che il legittimo proprietario dell'host infetto, nella maggior parte dei casi, non si accorge di nulla, poiché il software bot opera silenziosamente in background senza alterare in modo evidente le normali attività quotidiane del dispositivo.
+
+Tra worm e botnet esiste una differenza sostanziale: mentre il worm si propaga e si attiva da solo in modo del tutto autonomo seguendo le istruzioni predefinite al momento del suo rilascio, il **bot** è invece concepito per essere **comandato da remoto**.
+##### Controllo di una botnet
+Per coordinare i dispositivi infetti e impartire istruzioni ai singoli zombie, gli attaccanti si avvalgono di un'infrastruttura chiamata **comando e controllo** (Command and Control, abbreviato in **C&C**)
 ### Denial of Service
 [da finire]
 ## Contromisure agli attacchi
