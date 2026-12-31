@@ -167,7 +167,7 @@ In un attacco **man-in-the-middle** (**MITM**), l’intruso si interpone tra due
 > A questo punto Trudy si presenta ad Alice come Bob e le trasmette lo stesso **nonce** $R$. Alice lo firma con la propria chiave privata $K_A^-$ e restituisce $K_A^-(R)$. Su richiesta di Trudy, Alice invia anche la propria chiave pubblica $K_A^+$. Alice ritiene di essersi autenticata presso Bob. In realtà, Trudy ha ottenuto la vera chiave pubblica di Alice $K_A^+$, mentre Bob crede che ad Alice appartenga la chiave pubblica di Trudy $K_T^+$.
 >
 > Quando Bob vuole inviare ad Alice un messaggio riservato $X$, lo cifra con la chiave che crede appartenga ad Alice e trasmette $K_T^+(X)$. Trudy intercetta il messaggio e lo decifra con la propria chiave privata $K_T^-$, ottenendo il testo in chiaro mediante l’operazione $X = K_T^-(K_T^+(X))$. Nel caso illustrato, Trudy legge il contenuto di $X$ senza modificarlo, lo cifra con la vera chiave pubblica di Alice $K_A^+$ e le inoltra $K_A^+(X)$. Alice decifra il messaggio con la propria chiave privata $K_A^-$ e ottiene $X$ senza accorgersi dell’intercettazione. Trudy potrebbe anche modificare il contenuto prima di cifrarlo di nuovo. In assenza di una verifica indipendente dell’integrità e dell’origine del messaggio, Alice potrebbe accettare la versione alterata.
-#### Exploit e malware
+#### Exploit
 Un **exploit** è una sequenza di comandi, dati o azioni appositamente progettata per sfruttare una vulnerabilità specifica presente in un software o in un sistema per ottenere un accesso non autorizzato, eseguire codice arbitrario, ottenere privilege escalation, o causare un DoS.
 
 Le vulnerabilità sfruttabili da un exploit possono avere origini differenti, legate tanto allo sviluppo del codice quanto alle modalità con cui i sistemi vengono installati e gestiti.
@@ -176,6 +176,16 @@ Nella maggior parte dei casi una vulnerabilità nasce da un difetto di progettaz
 - Le **vulnerabilità zero-day** sono invece difetti del software non ancora noti al produttore né alla comunità della sicurezza. La denominazione indica che, al momento della loro scoperta o del loro primo utilizzo offensivo, gli sviluppatori hanno avuto zero giorni a disposizione per preparare e distribuire una correzione. Gli exploit basati su vulnerabilità zero-day rappresentano una minaccia particolarmente grave, poiché consentono di colpire sistemi perfettamente aggiornati e privi di difese specifiche immediate.
 
 Una vulnerabilità non deriva necessariamente da un errore nel codice sorgente di un programma, ma può essere introdotta anche da **errori di configurazione o di installazione**.
+##### CVE
+Per gestire in modo ordinato e condiviso il grande numero di falle scoperte nei sistemi informatici, le vulnerabilità note vengono catalogate all'interno del database pubblico **CVE (Common Vulnerabilities and Exposures)**. Ogni vulnerabilità registrata nel catalogo riceve un identificatore univoco nel formato standard **CVE-anno-numero**, composto dal prefisso fisso CVE, dall'anno in cui l'identificatore è stato assegnato o reso pubblico e da un numero progressivo. Un esempio emblematico è **CVE-2021-44228**, nota comunemente come **Log4Shell**, una gravissima vulnerabilità individuata nella diffusa libreria di logging Java Log4j.
+
+Gli identificatori CVE non vengono attribuiti in modo informale, ma sono assegnati da organizzazioni autorizzate chiamate **CVE Numbering Authority (CNA)**, tra le quali rientrano spesso gli stessi produttori di software, oltre a enti di coordinamento e centri di ricerca sulla sicurezza. Ogni voce presente nel catalogo fornisce una descrizione sintetica della vulnerabilità e indica con precisione i prodotti e le specifiche versioni software colpiti dal difetto.
+
+Per permettere una valutazione oggettiva e confrontabile del rischio associato a ciascuna falla, la gravità di una vulnerabilità viene espressa mediante un punteggio numerico compreso tra 0 e 10, calcolato attraverso il **CVSS (Common Vulnerability Scoring System)**. Un punteggio più elevato segnala un impatto potenziale maggiore o una maggiore facilità di sfruttamento, aiutando gli amministratori di sistema a stabilire l'urgenza degli interventi di messa in sicurezza.
+
+Il valore pratico principale del sistema CVE risiede nella standardizzazione della comunicazione tra tutti gli attori coinvolti nella sicurezza informatica. Gli avvisi di sicurezza, i bollettini tecnici, gli strumenti di scansione delle vulnerabilità e gli aggiornamenti rilasciati dai produttori citano infatti lo stesso identificatore CVE, così sviluppatori, amministratori e analisti hanno la certezza di riferirsi esattamente alla medesima vulnerabilità. e
+#### Malware
+
 
 #### Denial of Service
 [da finire]
