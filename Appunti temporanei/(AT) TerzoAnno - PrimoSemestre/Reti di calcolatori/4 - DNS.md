@@ -93,7 +93,6 @@ Un record di risorsa contiene i seguenti campi:
 > 	- `(mail.networkutopia.com, 192.0.2.4, A)`
 
 ### Esempi di DNS
-
 > [!example] Trace di una query DNS con `dig`
 > Tramite il comando `dig +trace +nodnssec www.facebook.com` è possibile osservare l’intera catena di risoluzione iterativa a partire dalla radice della gerarchia DNS (l’opzione `+nodnssec` omette i record crittografici DNSSEC per rendere l’output più compatto):
 > ```bash

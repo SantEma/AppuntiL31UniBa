@@ -73,7 +73,7 @@ All'arrivo di un segmento TCP, l'host esamina tutti e quattro i campi per indivi
 >
 > Ciascuna quaterna corrisponde quindi a una socket di connessione separata.
 ## UDP
-UDP svolge il minimo indispensabile per un protocollo di trasporto: oltre al multiplexing/demultiplexing e a un semplice controllo degli errori, non aggiunge altro ai servizi di IP. Ricevuto un messaggio dall'applicazione, UDP aggiunge le porte di origine e destinazione e altri due brevi campi, quindi consegna il segmento al livello di rete. Questo incapsula il segmento in un datagramma IP e tenta di recapitarlo all'host destinatario in modalità best-effort; se il pacchetto arriva a destinazione, UDP utilizza la porta di destinazione per consegnare i dati al processo corretto.
+UDP svolge il minimo indispensabile per un protocollo di trasporto, oltre al multiplexing/demultiplexing e a un semplice controllo degli errori, non aggiunge altro ai servizi di IP. Ricevuto un messaggio dall'applicazione, UDP aggiunge le porte di origine e destinazione e altri due brevi campi, quindi consegna il segmento al livello di rete. Questo incapsula il segmento in un datagramma IP e tenta di recapitarlo all'host destinatario in modalità best-effort; se il pacchetto arriva a destinazione, UDP utilizza la porta di destinazione per consegnare i dati al processo corretto.
 
 Poiché non prevede alcuno scambio preliminare (handshake) tra mittente e destinatario prima di trasmettere dati, UDP è un protocollo **non orientato alla connessione** (connectionless).
 
