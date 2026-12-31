@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/9 - Sicurezza, Firewall e Crittografia.md",
+                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/8 - Design and Evaluation of Recommender Systems.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "9 - Sicurezza, Firewall e Crittografia"
+              "title": "8 - Design and Evaluation of Recommender Systems"
             }
           }
         ]
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/9 - Sicurezza, Firewall e Crittografia.md",
+                "file": "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/8 - Design and Evaluation of Recommender Systems.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,10 +190,22 @@
   },
   "active": "1ce5691ce7b106fe",
   "lastOpenFiles": [
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/7 - Information Filtering e Recomander System.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/6 - Text Categorization and Rocchio Classifier.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/5 - Page ranking.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/4 - Text Categorization.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/3 - System oriented evaluation.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/2 - Relevance Feedback.md",
+    "Appunti definitivi/(AD) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Esercizi/Esercizi di esempio su eq. flusso.pdf",
+    "Appunti definitivi/(AD) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Esercizi/Esercizio rilevance.pdf",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Esercizi/ESER. Information Retrieval.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Esercizi/Esercitazione 1.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Esercizi/Esercitazione 2.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/1 - Information Retrieval.md",
+    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/9 - Sicurezza, Firewall e Crittografia.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/8 - Livello data link.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/1 - Introduzione.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/2 - Architettura a livelli.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/9 - Sicurezza, Firewall e Crittografia.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Interazione Persona Macchina/6 - Principi e linee guida.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Interazione Persona Macchina/11 - Figma.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Interazione Persona Macchina/12 - Valutare l'usabilità.md",
@@ -214,11 +226,6 @@
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261229192534.png",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/ImmaginInutili/Pasted image 20261229192201.png",
     "README.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/5 - Page ranking.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/4 - Text Categorization.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/3 - System oriented evaluation.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/1 - Information Retrieval.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Teoria/2 - Relevance Feedback.md",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Metodi per il ritrovamento dell'informazione/Laboratorio/NLP con Python e spaCy.md",
     "Appunti definitivi/(AD) TerzoAnno - PrimoSemestre/Reti di calcolatori/8.1 - EsempiCorrezioneErrori-Kurose.pdf",
     "Appunti definitivi/(AD) TerzoAnno - PrimoSemestre/Reti di calcolatori/8.1 - EsempiCorrezioneErrori-Kurose",
@@ -229,13 +236,6 @@
     "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/3a - Esercizi Dinamica.pdf",
     "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/7.2 - Livello di rete.md",
     "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/2 - Cinematica.pdf",
-    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/1 - Vettori.pdf",
-    "Appunti definitivi/(AD) SecondoAnno - PrimoSemestre/Fisica/02a - Esercizi Meccanica - Cinematica.pdf",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Interazione Persona Macchina/3 - Ingegneria dell'usabilità.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Interazione Persona Macchina/2 - Usabilità.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/calculator.net/ip-subnet-calculator.html.md",
-    "Appunti temporanei/(AT) TerzoAnno - PrimoSemestre/Reti di calcolatori/gemini-code-1797014824162.md",
-    "Appunti temporanei/(AT) PrimoAnno - PrimoSemestre/Programmazione/Teoria/1 - Programmazione e problemi.md",
     "Senza nome.canvas"
   ]
 }
