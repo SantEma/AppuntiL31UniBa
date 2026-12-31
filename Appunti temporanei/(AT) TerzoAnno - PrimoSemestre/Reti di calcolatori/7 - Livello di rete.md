@@ -35,7 +35,6 @@ L’architettura di un router comprende quattro componenti principali:
 In un router le porte di ingresso, le porte di uscita e la struttura di commutazione sono implementate quasi sempre in hardware specializzato.
 ## Elaborazione alle porte di ingresso e inoltro basato sull’indirizzo di destinazione
 All’interno dell’architettura di un router, le porte di ingresso svolgono una sequenza di operazioni fondamentali che partono dalla terminazione di linea a livello fisico e proseguono con l’elaborazione a livello di collegamento, comprendente la gestione del protocollo e il decapsulamento del frame. Al termine di queste fasi preliminari si colloca l’operazione centrale dell’inoltro, durante la quale la porta di ingresso consulta la tabella di inoltro (**forwarding table**) per stabilire verso quale porta di uscita debba essere indirizzato il datagramma attraverso la struttura di commutazione (**switching fabric**). Nel modello di inoltro IP basato sulla destinazione, il router prende questa decisione usando tre elementi:
-
 - L’indirizzo IP di destinazione contenuto nell’intestazione del pacchetto.
 - Le voci memorizzate nella tabella di inoltro.
 - La regola del **Longest Prefix Match** (**LPM**).
