@@ -229,7 +229,14 @@ Durante la fase di propagazione il worm deve individuare altri host vulnerabili 
 4. **Sottorete locale**: entra in gioco quando il worm riesce a penetrare all'interno di una rete protetta da un firewall perimetrale: una volta superato il confine esterno, il worm concentra la propria ricerca sui bersagli presenti nella stessa rete locale, dove gli altri dispositivi sono spesso direttamente raggiungibili e condividono configurazioni simili
 
 Per trasferirsi da un host all'altro, i worm possono utilizzare diversi canali e servizi di rete, tra cui la posta elettronica, la condivisione di file, i servizi di esecuzione remota e quelli di login remoto. Per aumentare l'efficacia della diffusione ed eludere le difese tradizionali, i worm più recenti combinano inoltre lo sfruttamento di **exploit zero-day** con tecniche di **codice polimorfico**
-#### Cavallo di troia
+#### Cavallo di troia (Trojan)
+Un **cavallo di Troia** (o **trojan**) è una componente malevola nascosta all'interno di un software che l'utente sceglie di installare o eseguire perché lo considera utile o legittimo. A differenza dei virus e dei worm, il cavallo di Troia non punta primariamente sull'auto-replicazione autonoma, ma sfrutta l'inganno per convincere la vittima a introdurlo ed eseguirlo sul proprio host. Oltre ai tradizionali programmi eseguibili scaricati dalla rete, i cavalli di Troia possono essere distribuiti anche attraverso pagine web che includono componenti eseguibili lato client, i quali vengono avviati nel contesto del browser o del sistema dell'utente durante la navigazione.
+
+Una volta mandato in esecuzione, il cavallo di Troia compie operazioni diverse da quelle per le quali l'utente lo aveva avviato, svolgendo in modo nascosto attività tipicamente dannose mentre il programma ospite può continuare a mostrare un funzionamento apparentemente regolare.
+#### Ransomware
+
+
+#### Botnet
 ### Denial of Service
 [da finire]
 ### Contromisure agli attacchi

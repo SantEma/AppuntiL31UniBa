@@ -85,7 +85,6 @@ Nelle reti Ethernet su mezzo condiviso, la scheda di rete (NIC) esegue l’algor
 3. Se la scheda completa l’invio dell’intero frame senza rilevare collisioni, la procedura di trasmissione per quel frame si conclude con successo.
 4. Se durante la trasmissione la scheda rileva un segnale proveniente da un altro nodo, riconosce una collisione, interrompe subito l’invio dei bit residui del frame e trasmette un segnale di **jam** per rendere la collisione rilevabile da tutti i nodi sul canale condiviso.
 5. Dopo aver interrotto la trasmissione e inviato il segnale di jam, la scheda applica il **backoff esponenziale binario**. Sia $n$ il numero di collisioni già subite dal frame corrente. La scheda pone $m = \min(n, 10)$, così che $m \le 10$, ed estrae con probabilità uniforme un intero $K$ dall’insieme $\{0, 1, \dots, 2^m - 1\}$. La scheda attende $K \times 512$ **bit-time**, poi torna al passo 2. Un bit-time è il tempo necessario per trasmettere un bit alla velocità del canale. Raggiunto il limite di tentativi falliti per lo stesso frame (per esempio, 16), la scheda interrompe la procedura, scarta il frame e segnala l’errore al livello superiore.
-
 ### Protocolli a rotazione
 Ricordiamo due proprietà auspicabili di un protocollo di accesso multiplo.
 1. Quando è attivo un solo nodo, il suo **throughput** dovrebbe essere pari a $R$ bps.
@@ -128,7 +127,6 @@ Per evitare di interrogare la rete a ogni invio, ciascun host o router mantiene 
 La scadenza delle voci limita la permanenza di associazioni obsolete, per esempio quando un host viene scollegato dalla rete, cambia scheda di rete o riceve un diverso indirizzo IP. Se, dopo la scadenza, l’host deve inviare un altro datagramma alla stessa interfaccia e la tabella non contiene una nuova associazione valida, il modulo ARP invia una nuova richiesta (**ARP query**) per ottenere l’indirizzo MAC aggiornato.
 ARP opera localmente. Nel modello considerato, in cui a ogni LAN corrisponde una sottorete IPv4, ARP risolve gli indirizzi delle interfacce appartenenti alla stessa sottorete del mittente.
 
-
 > [!example] Esempio di funzionamento di ARP
 > Consideriamo un host A che desidera inviare un datagramma IP a un host B situato nella stessa LAN. A conosce l’indirizzo IP di B, ma nella propria tabella ARP non ha una voce valida per B, perché A non ha mai contattato B o perché la voce precedente è scaduta.
 > ![[Pasted image 20261229170856.png]]
@@ -143,7 +141,6 @@ ARP opera localmente. Nel modello considerato, in cui a ogni LAN corrisponde una
 > ![[Pasted image 20261229171123.png]]
 
 ARP è un protocollo **plug-and-play**. Le tabelle ARP si popolano e si aggiornano automaticamente, senza richiedere la configurazione manuale da parte dell’amministratore di rete, e le voci obsolete vengono rimosse alla scadenza del TTL. Nella pila protocollare, ARP si colloca al confine tra il livello di collegamento e il livello di rete. Un pacchetto ARP viene incapsulato direttamente in un frame, come un datagramma di livello di rete, ma contiene anche indirizzi MAC e serve a determinare come consegnare i frame sul collegamento locale.
-
 
 > [!example] Instradamento verso un’altra sottorete
 > Supponiamo che l’host A, nella sottorete 1, debba inviare un datagramma IP all’host B, nella sottorete 2. Le due sottoreti sono interconnesse da un router R.
@@ -190,6 +187,7 @@ Gli switch sono inoltre dispositivi **plug-and-play** dotati di **autoapprendime
 In una LAN Ethernet commutata con collegamenti punto a punto, ciascun host dispone di un collegamento diretto e dedicato a una porta dello switch. In modalità **full-duplex**, lo switch e l’host possono trasmettere frame simultaneamente nelle due direzioni senza interferire tra loro. Lo switch isola i singoli collegamenti e trasmette un solo frame alla volta su ciascuna porta di uscita. In questa configurazione si ottiene la completa **eliminazione delle collisioni**.
 
 L’isolamento dei collegamenti consente anche **trasmissioni simultanee** tra coppie distinte di host collegati allo stesso switch.
+
 > [!example] Esempio di elaborazione dei frame all’interno di uno switch
 > L’host A può trasmettere all’host D mentre l’host B trasmette all’host E. Le due trasmissioni possono avvenire alla piena velocità nominale dei rispettivi collegamenti, aumentando il throughput aggregato della rete rispetto alle vecchie LAN condivise su bus o basate su hub.
 > ![[Pasted image 20261229174925.png]]
