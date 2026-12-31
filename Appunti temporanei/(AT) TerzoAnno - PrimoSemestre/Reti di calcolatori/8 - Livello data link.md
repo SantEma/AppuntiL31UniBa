@@ -6,6 +6,7 @@ Cominciamo con alcuni termini chiave.
 - Un **nodo** è un dispositivo che opera a livello di collegamento.
 - I **collegamenti** (**link**) sono i canali di comunicazione che connettono nodi adiacenti lungo un cammino.
 - Un **frame del livello di collegamento** (**link-layer frame**) è il pacchetto di livello 2 in cui il nodo trasmittente incapsula il datagramma del livello di rete per inviarlo sul collegamento.
+
 > [!example] Il viaggio di un pacchetto in una rete aziendale
 > ![[Pasted image 20261223181715.png]]
 > Consideriamo la rete aziendale in figura e supponiamo di voler inviare un datagramma da uno degli host wireless a uno dei server. Il datagramma attraversa sei collegamenti. Il primo, Wi-Fi, collega l’host sorgente all’**access point**. Il secondo, Ethernet, collega l’access point allo switch di livello 2. Il terzo collega lo switch al primo router e il quarto unisce i due router. Gli ultimi due collegamenti, entrambi Ethernet, vanno dal secondo router a un altro switch e da questo al server. Su ciascun collegamento il datagramma viaggia all’interno di un frame che il nodo trasmittente invia al nodo adiacente.
