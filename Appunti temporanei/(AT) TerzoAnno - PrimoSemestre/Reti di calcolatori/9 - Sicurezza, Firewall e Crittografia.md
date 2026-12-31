@@ -41,7 +41,7 @@ La superficie di attacco si articola in tre componenti fondamentali.
 - La **superficie umana** riguarda i rischi legati alle azioni del personale e degli utenti del sistema, tra cui la suscettibilità alle tecniche di ingegneria sociale, gli errori operativi e le configurazioni errate.
 
 Ridurre la superficie di attacco diminuisce le opportunità a disposizione di un potenziale attaccante. La chiusura delle porte non indispensabili e la disattivazione dei servizi inutili limitano il numero di punti raggiungibili dall’esterno e restringono il perimetro da proteggere e monitorare.
-### Attacchi passivi
+## Attacchi passivi
 Gli **attacchi passivi** mirano a raccogliere informazioni mediante l’intercettazione dei messaggi o l’osservazione del traffico di rete, senza alterare i dati in transito né compromettere il funzionamento dei sistemi o dei servizi.
 
 > [!example] Esempio di attacco passivo
@@ -49,7 +49,7 @@ Gli **attacchi passivi** mirano a raccogliere informazioni mediante l’intercet
 >
 
 Gli attacchi passivi mirano soprattutto a violare la **riservatezza**. L’osservazione del traffico può rivelare sia il contenuto delle comunicazioni sia informazioni preliminari sull’architettura della rete e sui servizi esposti.
-#### Network mapping e port scanning
+### Network mapping e port scanning
 Il **network mapping** e il **port scanning** si completano a vicenda. La mappatura individua gli host attivi in una rete e la scansione delle porte fornisce indicazioni sui servizi offerti da ciascun host. Nella classificazione adottata a lezione rientrano tra gli attacchi passivi perché mirano a raccogliere informazioni senza alterare dati o servizi. Dal punto di vista del traffico, però, una scansione che invia richieste e ne osserva le risposte è una forma di **ricognizione attiva**.
 
 Il **network mapping** consiste nell’individuare gli indirizzi IP in uso in una rete o in un determinato intervallo di indirizzi. Nel caso della sottorete di un’organizzazione, le risposte alle richieste indicano quali host risultano raggiungibili dal punto di osservazione. L’assenza di risposta, da sola, non dimostra che un host sia spento.
@@ -57,13 +57,13 @@ Il **network mapping** consiste nell’individuare gli indirizzi IP in uso in un
 Una volta individuati gli host attivi, il **port scanning** permette di esaminare in sequenza le porte di uno stesso host e di valutarne lo stato in base alle risposte osservate. A livello di trasporto, un processo server riceve le richieste dei client attraverso un socket associato a un numero di porta di 16 bit. Per identificare il socket di una connessione TCP stabilita si considerano gli indirizzi IP e i numeri di porta di entrambi gli estremi. Nella classificazione adottata da IANA, l’intervallo da 0 a 1023 è riservato alle porte di sistema (**well-known ports**). Tra gli esempi più comuni figurano la porta 21 per FTP, la 23 per Telnet, la 25 per SMTP e la 80 per HTTP. Altre applicazioni utilizzano per convenzione porte registrate nell’intervallo da 1024 a 49151. Una porta aperta suggerisce quale servizio potrebbe essere in esecuzione, ma il solo numero di porta non identifica con certezza l’applicazione.
 
 La scansione può avvenire sia con segmenti **TCP** sia con datagrammi **UDP**, mediante programmi dedicati chiamati **port scanner**, tra cui **Nmap**, disponibile gratuitamente.
-#### Sniffing
+### Sniffing
 Lo **sniffing** o **packet sniffing** consiste nella cattura e nell’analisi dei pacchetti osservabili da un punto della rete. Quando un intruso legge e registra passivamente pacchetti destinati ad altri nodi, senza interferire con la comunicazione, si parla di intercettazione (**eavesdropping** o **wiretapping**).
 
 In questo caso l’obiettivo principale è compromettere la **riservatezza** delle comunicazioni. I dati personali e le credenziali di accesso, come le password, sono particolarmente esposti all’intercettazione quando viaggiano in chiaro.
 
 L’intercettazione avviene mediante appositi programmi denominati **sniffer**, come **Wireshark**, utilizzati anche per scopi legittimi di analisi del traffico e diagnostica delle reti.
-##### Sniffing all’interno di una rete
+#### Sniffing all’interno di una rete
 Nelle reti basate su **mezzi condivisi**, come le reti Ethernet con hub o le reti wireless che utilizzano un canale radio condiviso, i frame trasmessi possono essere ricevuti anche da dispositivi diversi dal destinatario.
 
 Normalmente, una scheda di rete Ethernet filtra i frame ricevuti in base all’indirizzo MAC di destinazione. In **modalità promiscua**, la scheda può consegnare allo sniffer tutti i frame che riceve, compresi quelli destinati ad altri host.
@@ -80,11 +80,11 @@ In condizioni normali, su una porta dello switch a cui è collegato un solo host
 - I frame **unicast** inoltrati in **flooding** quando lo switch non conosce la porta associata all’indirizzo MAC di destinazione.
 
 L’**ARP spoofing** e il **MAC flooding**, descritti più avanti, possono modificare il percorso o la distribuzione dei frame e rendere visibile a un host parte del traffico destinato ad altri.
-### Attacchi attivi
+## Attacchi attivi
 Gli **attacchi attivi** comportano un intervento diretto dell’attaccante sul flusso di comunicazione o sulle risorse dei sistemi bersaglio. L’intruso può intervenire sul traffico e sul funzionamento dei protocolli mediante la **modifica** dei messaggi in transito, l’**inserimento** di messaggi nuovi o contraffatti, la **cancellazione** selettiva di pacchetti oppure il **blocco** dei messaggi, che interrompe il regolare flusso della comunicazione.
-#### Spoofing, replay e hijacking
+### Spoofing, replay e hijacking
 Lo **spoofing** comprende gli attacchi attivi in cui l’intruso simula l’identità di un’altra persona o entità. L’obiettivo principale è ingannare un utente o un sistema per carpire informazioni riservate, superare i controlli di accesso o indurre la vittima a compiere azioni non autorizzate. Lo spoofing compromette in primo luogo l’**autenticità**, perché induce a identificare erroneamente uno degli interlocutori, e può compromettere anche la **riservatezza** dei dati scambiati.
-##### User account spoofing
+#### User account spoofing
 Nello **user account spoofing**, l’attaccante assume l’identità elettronica di un altro utente utilizzandone le credenziali di autenticazione, di solito il nome utente e la password. In molti servizi di rete, come la posta elettronica, i portali web, FTP e i sistemi di accesso remoto, il modello di autenticazione con password si basa su un segreto condiviso che permette al server di verificare l’identità dichiarata dall’utente. Se per l’accesso bastano queste credenziali, chi ne entra in possesso può essere riconosciuto come il legittimo titolare dell’account e ottenerne i permessi.
 
 Le credenziali di un utente possono essere compromesse anche senza ricorrere a tecniche informatiche complesse.
@@ -99,7 +99,7 @@ Sebbene qualsiasi accesso non autorizzato a un account rappresenti una violazion
 
 1. Il primo scenario riguarda il **contesto commerciale**. In questo caso, l’attaccante può utilizzare le credenziali della vittima per effettuare acquisti, inviare ordini, disporre pagamenti o stipulare accordi a suo nome. Poiché il sistema attribuisce queste operazioni al titolare dell’account, la vittima può subire danni economici diretti e trovarsi a dover contestare gli obblighi che le vengono attribuiti.
 2. Il secondo scenario riguarda il furto dell’identità dell’**amministratore di sistema**, per esempio attraverso la compromissione dell’account `root` nei sistemi Unix e Linux. Un utente ordinario può accedere ai file e alle applicazioni per cui dispone dei permessi necessari. Un amministratore ha in genere privilegi più estesi sulla macchina o sulla rete che gestisce. A seconda dei privilegi ottenuti, l’attaccante può leggere o modificare dati, alterare le configurazioni, assumere il controllo di altri account, disattivare le difese e cancellare i registri di sistema per nascondere le tracce dell’intrusione.
-##### Phishing
+#### Phishing
 Il **phishing** è una tecnica di attacco basata sull’inganno. La vittima riceve, tramite email, SMS o applicazioni di messaggistica, un messaggio che sembra provenire da una fonte fidata, come un istituto bancario, un ente pubblico, un corriere o un collega di lavoro. L’obiettivo dell’attaccante è indurre la vittima a rivelare le proprie credenziali di autenticazione o altre informazioni riservate, oppure a compiere un’azione pericolosa, come aprire un allegato contenente malware.
 
 Tra le varianti del phishing si distinguono tre casi.
@@ -111,13 +111,13 @@ Per rendere i messaggi persuasivi e nascondere la reale origine della comunicazi
 - Il **typosquatting** consiste nella registrazione di un nome di dominio che può essere confuso con quello legittimo a causa di un errore di digitazione. Anche la somiglianza grafica fra due domini può trarre in inganno. Per esempio, in `un1ba.it` la cifra «1» sostituisce la lettera «i» di `uniba.it`. La differenza può sfuggire all’utente sia nell’indirizzo del mittente sia nell’URL del sito contraffatto.
 - Il **testo visibile di un collegamento** può differire dall’**indirizzo reale di destinazione**. Il messaggio può mostrare l’indirizzo di un sito affidabile, mentre il collegamento punta a un server controllato dall’attaccante. Chi segue il collegamento senza verificarne la destinazione può quindi raggiungere una pagina fraudolenta credendo di accedere al servizio originale.
 - Il **display name spoofing** consiste nella falsificazione del nome visualizzato del mittente nell’intestazione di un’email. Il nome descrittivo associato all’indirizzo di posta può essere scelto indipendentemente dall’indirizzo stesso. Molti client di posta, specialmente sui dispositivi mobili, mettono in evidenza il nome e lasciano poco visibile l’indirizzo effettivo. Il messaggio può quindi apparire a nome di un dirigente, di un collega o di un ente fidato anche se proviene da una casella esterna all’organizzazione.
-##### DNS spoofing
+#### DNS spoofing
 Il **DNS spoofing** è un attacco attivo che falsifica il risultato della risoluzione di un nome di dominio. Se l’host della vittima accetta la risposta contraffatta, associa un nome legittimo a un indirizzo IP errato e può inviare le richieste a un server controllato dall’attaccante.
 
 Consideriamo due casi di falsificazione delle risposte DNS.
 - Nell’**intercettazione MITM**, l’aggressore intercetta le richieste di risoluzione dei nomi e risponde al posto del server DNS legittimo. In assenza di una verifica dell’autenticità dei dati DNS, l’host può accettare l’indirizzo IP contenuto nella risposta contraffatta e tentare di connettersi al server indicato dall’attaccante.
 - Nel **DNS cache poisoning**, un server DNS accetta una risposta contraffatta e memorizza nella propria cache uno o più record falsi. Poiché il server riutilizza le associazioni già memorizzate per rispondere più rapidamente alle richieste successive, l’attacco può coinvolgere più host. Finché il record falso non scade o non viene rimosso, gli host che interrogano quel server per il nome interessato possono ricevere l’indirizzo errato ed essere dirottati verso il server dell’attaccante.
-##### IP spoofing
+#### IP spoofing
 L’**IP spoofing** è un attacco attivo che opera a livello di rete (**layer 3**) e consiste nella falsificazione dell’indirizzo IP sorgente di un datagramma. L’indirizzo sorgente dichiarato può differire da quello dell’host che ha generato il datagramma, mentre l’indirizzo di destinazione e il contenuto (**payload**) sono quelli scelti dal mittente. I router inoltrano normalmente i datagrammi in base all’indirizzo di destinazione. Poiché il protocollo IP non autentica di per sé la sorgente, un datagramma con indirizzo sorgente falso può raggiungere il destinatario se i controlli lungo il percorso non lo bloccano.
 
 > [!example] Esempio di IP spoofing
@@ -128,7 +128,7 @@ L’**IP spoofing** è un attacco attivo che opera a livello di rete (**layer 3*
 
 L’**IP spoofing** può essere impiegato negli attacchi di negazione del servizio (**Denial of Service**, **DoS**), anche nella loro forma distribuita (**Distributed Denial of Service**, **DDoS**), trattati più avanti.
 In questi casi, la falsificazione dell’indirizzo sorgente può mascherare l’origine del traffico, soprattutto quando l’attaccante non ha bisogno di ricevere le risposte.
-##### MAC spoofing
+#### MAC spoofing
 Il **MAC spoofing** è un attacco attivo che opera a livello di collegamento (**layer 2**) e consiste nella falsificazione dell’indirizzo MAC usato da un’interfaccia di rete per assumere l’identità di un altro dispositivo della stessa rete locale (**LAN**). Sebbene il produttore assegni normalmente un indirizzo MAC all’adattatore, il sistema operativo e il driver possono consentire di modificare via software l’indirizzo utilizzato dall’interfaccia.
 
 > [!example] Esempio di MAC spoofing
@@ -139,25 +139,25 @@ Il MAC spoofing può eludere i controlli di accesso alla rete basati su un **ele
 L’IP spoofing può avere effetto anche tra reti distanti collegate attraverso Internet. Il MAC spoofing ha invece portata limitata al **dominio di broadcast locale**. L’attaccante C può ricevere frame di risposta destinati a B solo se i frame gli vengono inoltrati nello stesso dominio di livello 2. Quando un router inoltra un datagramma su un’altra rete, lo incapsula in un nuovo frame con gli indirizzi di collegamento appropriati per quel tratto.
 
 Anche all’interno della stessa LAN, l’attacco ha un’**efficacia variabile**. Se l’host legittimo B e l’attaccante C trasmettono contemporaneamente da porte diverse di uno switch con lo stesso indirizzo MAC sorgente, lo switch può associare quell’indirizzo ora alla porta di B, ora a quella di C. L’instabilità della tabella di inoltro può causare una ricezione discontinua delle risposte, perdite di pacchetti e segnalazioni di anomalia da parte dei sistemi di monitoraggio.
-###### Intercettare il traffico su una LAN commutata
+##### Intercettare il traffico su una LAN commutata
 Nelle reti locali cablate moderne, gli switch di livello 2 inoltrano normalmente i frame unicast con destinazione nota soltanto verso la porta associata al destinatario. L’intercettazione può dipendere da un attacco che altera il percorso o la distribuzione dei frame oppure da una funzione di monitoraggio dello switch.
 - L’**ARP spoofing** (o **ARP poisoning**) sfrutta l’assenza di autenticazione nel protocollo ARP, che nella rete locale associa gli indirizzi IPv4 ai corrispondenti indirizzi MAC. Una risposta ARP falsa può indurre un host ad associare all’indirizzo IP del router predefinito o di un altro interlocutore l’indirizzo MAC dell’attaccante. L’host invia allora i frame all’attaccante. Se l’attaccante li inoltra alla destinazione prevista, si interpone nella comunicazione.
 - Il **MAC flooding**, detto anche **avvelenamento dello switch** (**switch poisoning**), sfrutta la capacità limitata della tabella MAC. Per effetto dell’autoapprendimento (**self-learning**), l’arrivo di migliaia di frame con indirizzi MAC sorgente fittizi e diversi tra loro può saturare la tabella e impedire la registrazione di nuovi indirizzi legittimi o il reinserimento delle voci scadute. Se una voce manca o è scaduta, lo switch può inoltrare i frame unicast diretti a quell’indirizzo su tutte le porte del dominio di broadcast, esclusa quella di ingresso. Questo inoltro in **flooding** rende i frame visibili anche ad altri host.
 - Il **port mirroring** è una funzione di amministrazione degli switch gestiti. Chi ha accesso alla configurazione dello switch può predisporre la copia del traffico delle porte selezionate su una porta dedicata. Gli amministratori possono così collegare un analizzatore di pacchetti per la diagnostica o un sistema di rilevamento delle intrusioni (**IDS**). La possibilità di osservare il traffico dipende in questo caso dalla configurazione dello switch e non implica una vulnerabilità dei protocolli di livello 2.
-#### Attacco di replay
+### Attacco di replay
 Il **replay**, detto anche **attacco di replica** o **playback**, consiste nella registrazione passiva di dati legittimi e nella loro successiva ritrasmissione per produrre un effetto non autorizzato. L’attacco diventa attivo quando l’intruso reimmette in rete i messaggi registrati per impersonare un utente o ripetere un’operazione già autorizzata. Anche se il messaggio è autentico e integro, la sua validità non dimostra che il mittente originario stia partecipando allo scambio in corso.
 
 > [!example] Esempio di attacco di replay
 > ![[Pasted image 20261230163413.png]]
 > Alice invia a Bob un messaggio contenente la dichiarazione della propria identità e la password. Bob verifica le credenziali e risponde con un messaggio di conferma. Durante lo scambio, Trudy intercetta e registra il messaggio di autenticazione di Alice. In un secondo momento, Trudy ne ritrasmette a Bob una copia identica. Le credenziali sono ancora valide e Bob non dispone di elementi per distinguere una nuova richiesta di Alice dalla replica di quella precedente. Bob conferma quindi l’autenticazione, scambiando Trudy per Alice.
-#### Connection (session) hijacking
+### Connection (session) hijacking
 Il **connection hijacking** (o **session hijacking**) è un attacco attivo in cui un intruso assume il controllo di una sessione **già stabilita e autenticata** tra due host. Nel caso considerato, la vittima completa regolarmente l’autenticazione. L’attaccante intercetta la comunicazione, interrompe lo scambio diretto tra gli interlocutori e subentra a uno dei due. Il traffico destinato all’interlocutore sostituito viene dirottato verso l’attaccante, che si presenta all’altro host come l’estremo legittimo della connessione e può esercitare i privilegi già accordati alla sessione.
 
 Nello scenario di dirottamento di una connessione TCP descritto a lezione, la complessità dell’attacco dipende da **tre fattori tecnici**:
 1. La **visibilità del traffico** mediante **sniffing** permette di ricostruire lo stato della connessione tra i due host. I **numeri di sequenza TCP** e i **numeri di riscontro** indicano rispettivamente la posizione dei dati nel flusso di byte e il prossimo byte atteso nella direzione opposta. Se i dati di un segmento ricadono interamente al di fuori della finestra di ricezione, il destinatario li scarta.
 2. La **posizione dell’attaccante** influisce sulla possibilità di osservare il traffico e di intervenire sullo scambio. Due esempi sono la presenza nella **stessa rete locale** di uno degli interlocutori e l’accesso a un **router compromesso** lungo il percorso. In una LAN commutata, la sola appartenenza alla rete non garantisce la visibilità dei segmenti scambiati dagli altri host.
 3. La **tempistica** (**timing**) dell’iniezione di segmenti è critica. Lo scambio di nuovi dati e riscontri tra gli host legittimi fa evolvere lo stato della connessione. La sovrapposizione di traffico legittimo e contraffatto può desincronizzare i due estremi, rendere incoerenti i numeri di sequenza e produrre anomalie rilevabili.
-##### Man-in-the-Middle (MITM)
+#### Man-in-the-Middle (MITM)
 In un attacco **man-in-the-middle** (**MITM**), l’intruso si interpone tra due parti e si presenta a ciascuna come l’interlocutore legittimo. Può così intercettare, inoltrare ed eventualmente modificare i messaggi senza che le parti se ne accorgano. Nei due scenari considerati, il **connection hijacking** riguarda una sessione già autenticata, mentre nel caso MITM l’intruso interviene **fin dall’inizio della comunicazione**, durante l’autenticazione.
 
 > [!example] Esempio di attacco MITM nell’autenticazione a chiave pubblica
@@ -167,7 +167,7 @@ In un attacco **man-in-the-middle** (**MITM**), l’intruso si interpone tra due
 > A questo punto Trudy si presenta ad Alice come Bob e le trasmette lo stesso **nonce** $R$. Alice lo firma con la propria chiave privata $K_A^-$ e restituisce $K_A^-(R)$. Su richiesta di Trudy, Alice invia anche la propria chiave pubblica $K_A^+$. Alice ritiene di essersi autenticata presso Bob. In realtà, Trudy ha ottenuto la vera chiave pubblica di Alice $K_A^+$, mentre Bob crede che ad Alice appartenga la chiave pubblica di Trudy $K_T^+$.
 >
 > Quando Bob vuole inviare ad Alice un messaggio riservato $X$, lo cifra con la chiave che crede appartenga ad Alice e trasmette $K_T^+(X)$. Trudy intercetta il messaggio e lo decifra con la propria chiave privata $K_T^-$, ottenendo il testo in chiaro mediante l’operazione $X = K_T^-(K_T^+(X))$. Nel caso illustrato, Trudy legge il contenuto di $X$ senza modificarlo, lo cifra con la vera chiave pubblica di Alice $K_A^+$ e le inoltra $K_A^+(X)$. Alice decifra il messaggio con la propria chiave privata $K_A^-$ e ottiene $X$ senza accorgersi dell’intercettazione. Trudy potrebbe anche modificare il contenuto prima di cifrarlo di nuovo. In assenza di una verifica indipendente dell’integrità e dell’origine del messaggio, Alice potrebbe accettare la versione alterata.
-#### Exploit
+### Exploit
 Un **exploit** è una sequenza di comandi, dati o azioni appositamente progettata per sfruttare una vulnerabilità specifica presente in un software o in un sistema per ottenere un accesso non autorizzato, eseguire codice arbitrario, ottenere privilege escalation, o causare un DoS.
 
 Le vulnerabilità sfruttabili da un exploit possono avere origini differenti, legate tanto allo sviluppo del codice quanto alle modalità con cui i sistemi vengono installati e gestiti.
@@ -176,7 +176,7 @@ Nella maggior parte dei casi una vulnerabilità nasce da un difetto di progettaz
 - Le **vulnerabilità zero-day** sono invece difetti del software non ancora noti al produttore né alla comunità della sicurezza. La denominazione indica che, al momento della loro scoperta o del loro primo utilizzo offensivo, gli sviluppatori hanno avuto zero giorni a disposizione per preparare e distribuire una correzione. Gli exploit basati su vulnerabilità zero-day rappresentano una minaccia particolarmente grave, poiché consentono di colpire sistemi perfettamente aggiornati e privi di difese specifiche immediate.
 
 Una vulnerabilità non deriva necessariamente da un errore nel codice sorgente di un programma, ma può essere introdotta anche da **errori di configurazione o di installazione**.
-##### CVE
+#### CVE
 Per gestire in modo ordinato e condiviso il grande numero di falle scoperte nei sistemi informatici, le vulnerabilità note vengono catalogate all'interno del database pubblico **CVE (Common Vulnerabilities and Exposures)**. Ogni vulnerabilità registrata nel catalogo riceve un identificatore univoco nel formato standard **CVE-anno-numero**, composto dal prefisso fisso CVE, dall'anno in cui l'identificatore è stato assegnato o reso pubblico e da un numero progressivo. Un esempio emblematico è **CVE-2021-44228**, nota comunemente come **Log4Shell**, una gravissima vulnerabilità individuata nella diffusa libreria di logging Java Log4j.
 
 Gli identificatori CVE non vengono attribuiti in modo informale, ma sono assegnati da organizzazioni autorizzate chiamate **CVE Numbering Authority (CNA)**, tra le quali rientrano spesso gli stessi produttori di software, oltre a enti di coordinamento e centri di ricerca sulla sicurezza. Ogni voce presente nel catalogo fornisce una descrizione sintetica della vulnerabilità e indica con precisione i prodotti e le specifiche versioni software colpiti dal difetto.
@@ -184,14 +184,14 @@ Gli identificatori CVE non vengono attribuiti in modo informale, ma sono assegna
 Per permettere una valutazione oggettiva e confrontabile del rischio associato a ciascuna falla, la gravità di una vulnerabilità viene espressa mediante un punteggio numerico compreso tra 0 e 10, calcolato attraverso il **CVSS (Common Vulnerability Scoring System)**. Un punteggio più elevato segnala un impatto potenziale maggiore o una maggiore facilità di sfruttamento, aiutando gli amministratori di sistema a stabilire l'urgenza degli interventi di messa in sicurezza.
 
 Il valore pratico principale del sistema CVE risiede nella standardizzazione della comunicazione tra tutti gli attori coinvolti nella sicurezza informatica. Gli avvisi di sicurezza, i bollettini tecnici, gli strumenti di scansione delle vulnerabilità e gli aggiornamenti rilasciati dai produttori citano infatti lo stesso identificatore CVE, così sviluppatori, amministratori e analisti hanno la certezza di riferirsi esattamente alla medesima vulnerabilità. e
-#### Malware
+### Malware
 Con il termine **malware** (contrazione di malicious software) si indica qualsiasi software progettato per produrre effetti dannosi o non desiderati, potenzialmente lesivo della sicurezza di un sistema informatico.
 
 Una volta installato su una macchina, un malware può compiere numerose azioni nocive. Può cancellare o danneggiare i file dell'utente oppure installare componenti di **spyware** dedicati alla raccolta furtiva di informazioni private, tra cui password, numeri di carte di credito, dati identificativi personali, siti web visitati, dati caricati in rete e sequenze di tasti digitati sulla tastiera (keystroke), trasmettendo poi quanto raccolto agli attaccanti attraverso Internet. Inoltre, un host compromesso può essere arruolato all'interno di una **botnet**, ossia una rete composta da migliaia di dispositivi infetti controllati a distanza da un attaccante per distribuire posta indesiderata (spam) o sferrare attacchi Distributed Denial of Service (DDoS) verso specifici bersagli.
 
 Una caratteristica centrale di gran parte del malware moderno è la capacità di **auto-replicazione**. Dopo aver compromesso un primo host, il software malevolo cerca di raggiungere e infettare altri sistemi attraverso la rete; a loro volta, ciascuno dei nuovi host infetti ripete lo stesso processo verso ulteriori macchine. Questo meccanismo a catena consente al malware auto-replicante di propagarsi con una **diffusione esponenziale**, compromettendo un numero molto elevato di dispositivi in tempi estremamente brevi. 
 Sul piano dei meccanismi di ingresso e diffusione, il malware raggiunge tipicamente gli host attraverso tre forme principali: i **virus**, i **worm** e i **cavalli di Troia**.\
-##### Virus
+#### Virus
 Un **virus** è un programma malevolo auto-replicante in cui l'infezione proviene da un oggetto ricevuto dall'esterno (come un file eseguibile o un documento allegato) che viene mandato in esecuzione sull'host. Un virus non è un programma indipendente, ma necessita di legarsi a un file o a un codice ospite. Una volta eseguito, crea copie di sé per infettare altri file locali o propagarsi verso altri sistemi (ad esempio inviando copie di sé ai contatti dell'utente), ma per completare l'infezione su un nuovo host è sempre indispensabile un'**azione dell'utente**, come l'avvio del programma infetto o l'apertura dell'allegato contaminato.
 
 Nel corso della propria operatività un virus svolge tipicamente due attività distinte: 
@@ -205,9 +205,19 @@ Esistono due criteri per classificare i virus:
 	- I **virus di file** (o virus parassiti) prendono di mira i file eseguibili e i programmi applicativi presenti nel sistema. Essi si allegano al codice del programma ospite modificandone il punto di ingresso; in questo modo, ogni volta che l'utente avvia l'applicazione infetta, viene eseguito anche il codice del virus, che ne approfitta per replicarsi in altri file eseguibili accessibili.
 	- I **virus macro** infettano documenti che supportano linguaggi di scripting o macro interne, come file di videoscrittura, fogli di calcolo o presentazioni di suite da ufficio. A differenza dei virus di file tradizionali, non dipendono dallo specifico sistema operativo o dall'architettura hardware della macchina, ma dall'applicazione che interpreta il documento; si attivano automaticamente quando l'utente apre il documento con le macro abilitate e tendono a diffondersi facilmente tramite la condivisione di file e gli allegati di posta elettronica.
 	- I **virus multipartiti** combinano più modalità di infezione, attaccando simultaneamente bersagli di natura diversa, in genere sia i file eseguibili sia il settore di avvio. Questa doppia capacità aumenta le possibilità di propagazione e rende più complessa la bonifica del sistema, poiché la rimozione incompleta da uno solo dei bersagli consente al virus di reinfettare rapidamente anche l'altro.
-- 
+- **Per tecnica di occultamento**:
+	- I **virus cifrati** (encrypted) proteggono la parte principale del proprio codice mediante una cifratura la cui chiave varia a ogni nuova infezione. Il file infetto contiene il corpo del virus cifrato accompagnato da una piccola routine di decifratura in chiaro, che provvede a ricostruire il codice eseguibile in memoria al momento dell'avvio. Poiché il corpo cambia aspetto a ogni copia, gli antivirus non possono individuarlo con una firma fissa, anche se la routine di decifratura rimane costante e può comunque fungere da elemento identificativo.
+	- I **virus stealth** sono progettati esplicitamente per ingannare i controlli del sistema operativo e dei programmi di rilevamento nascondendo le modifiche apportate ai file o ai settori infetti. Essi intercettano le chiamate di sistema relative alla lettura dei file o del disco: quando un antivirus o un utente richiede di ispezionare un file contaminato, il virus restituisce una copia pulita o maschera l'aumento di dimensione del file, facendo apparire il sistema del tutto integro.
+	- I **virus polimorfici** superano il limite dei virus semplicemente cifrati modificando, a ogni nuova replicazione, non solo la chiave di cifratura ma anche la struttura stessa della routine di decifratura tramite un apposito motore di mutazione. Ogni copia generata mantiene intatto il comportamento funzionale del virus ma presenta una sequenza di byte completamente diversa, rendendo inefficace la ricerca basata su una singola firma statica.
+	- I **virus metamorfici** rappresentano una tecnica ancora più avanzata, poiché riscrivono integralmente il proprio codice a ogni infezione senza dover necessariamente ricorrere alla cifratura. Attraverso tecniche di trasformazione del codice (come la sostituzione di istruzioni equivalenti, il riordino dei blocchi di codice, il cambio dei registri utilizzati o l'inserimento di istruzioni nulle), producono nuove versioni sintatticamente e strutturalmente differenti tra loro ma del tutto equivalenti sul piano operativo, ostacolando gravemente sia l'analisi statica sia il rilevamento tramite firme.
 
-#### Denial of Service
+#### Worm
+Un **worm** è un malware auto-replicante in cui l'infezione deriva da un oggetto ricevuto passivamente attraverso i servizi di rete, capace di:
+- **Auto-replicarsi**, propagandosi da solo ad altri host e utenti
+- **Auto-eseguirsi**
+
+I worm quindi sono **autosufficienti** non hanno bisogno di legarsi a un file host per esistere e non richiedono alcun intervento attivo da parte dell'utente per avviarsi o propagarsi su nuove macchine.
+### Denial of Service
 [da finire]
 ### Contromisure agli attacchi
 [da finire]
