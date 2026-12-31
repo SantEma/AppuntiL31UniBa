@@ -88,7 +88,6 @@ Lo **spoofing** comprende gli attacchi attivi in cui l’intruso simula l’iden
 Nello **user account spoofing**, l’attaccante assume l’identità elettronica di un altro utente utilizzandone le credenziali di autenticazione, di solito il nome utente e la password. In molti servizi di rete, come la posta elettronica, i portali web, FTP e i sistemi di accesso remoto, il modello di autenticazione con password si basa su un segreto condiviso che permette al server di verificare l’identità dichiarata dall’utente. Se per l’accesso bastano queste credenziali, chi ne entra in possesso può essere riconosciuto come il legittimo titolare dell’account e ottenerne i permessi.
 
 Le credenziali di un utente possono essere compromesse anche senza ricorrere a tecniche informatiche complesse.
-
 1. Un primo caso è quello delle **confidenze incaute**, che si verifica quando l’utente comunica direttamente le proprie credenziali a colleghi, conoscenti o terze parti, perdendo il controllo su chi può operare con il suo account.
 2. Un secondo caso riguarda i **promemoria esposti**. Per ricordare password complesse o numerose, gli utenti talvolta le annotano su foglietti attaccati al monitor, in agende lasciate sulla scrivania o in file non protetti, rendendole visibili a chi ha accesso fisico alla postazione.
 3. Un terzo caso riguarda i **tentativi di indovinare le credenziali**. Una password breve, comune, predefinita o basata su dati personali facilmente reperibili è più esposta a tentativi manuali o automatizzati, soprattutto se il sistema non limita il numero di tentativi di accesso falliti.
@@ -96,7 +95,6 @@ Le credenziali di un utente possono essere compromesse anche senza ricorrere a t
 Infine, le credenziali possono essere sottratte tramite **sniffing**. Se il protocollo di accesso al servizio trasmette i dati in chiaro, come avviene con Telnet, uno **sniffer** che osserva il traffico lungo il percorso di comunicazione può leggere il nome utente e la password.
 
 Sebbene qualsiasi accesso non autorizzato a un account rappresenti una violazione della sicurezza, le conseguenze dello **user account spoofing** possono essere particolarmente gravi in due situazioni.
-
 1. Il primo scenario riguarda il **contesto commerciale**. In questo caso, l’attaccante può utilizzare le credenziali della vittima per effettuare acquisti, inviare ordini, disporre pagamenti o stipulare accordi a suo nome. Poiché il sistema attribuisce queste operazioni al titolare dell’account, la vittima può subire danni economici diretti e trovarsi a dover contestare gli obblighi che le vengono attribuiti.
 2. Il secondo scenario riguarda il furto dell’identità dell’**amministratore di sistema**, per esempio attraverso la compromissione dell’account `root` nei sistemi Unix e Linux. Un utente ordinario può accedere ai file e alle applicazioni per cui dispone dei permessi necessari. Un amministratore ha in genere privilegi più estesi sulla macchina o sulla rete che gestisce. A seconda dei privilegi ottenuti, l’attaccante può leggere o modificare dati, alterare le configurazioni, assumere il controllo di altri account, disattivare le difese e cancellare i registri di sistema per nascondere le tracce dell’intrusione.
 #### Phishing
@@ -223,6 +221,15 @@ Un **worm** è un malware auto-replicante in cui l'infezione deriva da un oggett
 - **Auto-eseguirsi**
 
 I worm quindi sono **autosufficienti** non hanno bisogno di legarsi a un file host per esistere e non richiedono alcun intervento attivo da parte dell'utente per avviarsi o propagarsi su nuove macchine.
+
+Durante la fase di propagazione il worm deve individuare altri host vulnerabili in rete, ricorrendo principalmente a quattro **strategie di ricerca dei bersagli**:
+1. **Casuale**: prevede di sondare indirizzi IP generati a caso nello spazio di indirizzamento di Internet. Pur essendo semplice, questa tecnica è poco efficiente perché molti indirizzi non corrispondono a host attivi o vulnerabili e genera quindi un volume di traffico molto elevato, spesso tale da congestionare la rete e facilitare il rilevamento dell'infezione
+2. **Hit list**: utilizza un elenco di host vulnerabili compilato in anticipo dall'attaccante prima del rilascio del worm. Quando un sistema dell'elenco viene compromesso, la lista residua viene divisa tra il worm originario e la nuova copia creata; in questo modo si riduce drasticamente la fase di avvio lento e si raggiunge quasi subito la diffusione rapida
+3. **Topologica**: sfrutta informazioni già presenti sull'host appena infettato, come rubriche dei contatti e tabelle degli host, per individuare altri sistemi sicuramente esistenti e raggiungibili senza dover scandire indirizzi casuali.
+4. **Sottorete locale**: entra in gioco quando il worm riesce a penetrare all'interno di una rete protetta da un firewall perimetrale: una volta superato il confine esterno, il worm concentra la propria ricerca sui bersagli presenti nella stessa rete locale, dove gli altri dispositivi sono spesso direttamente raggiungibili e condividono configurazioni simili
+
+Per trasferirsi da un host all'altro, i worm possono utilizzare diversi canali e servizi di rete, tra cui la posta elettronica, la condivisione di file, i servizi di esecuzione remota e quelli di login remoto. Per aumentare l'efficacia della diffusione ed eludere le difese tradizionali, i worm più recenti combinano inoltre lo sfruttamento di **exploit zero-day** con tecniche di **codice polimorfico**
+#### Cavallo di troia
 ### Denial of Service
 [da finire]
 ### Contromisure agli attacchi
