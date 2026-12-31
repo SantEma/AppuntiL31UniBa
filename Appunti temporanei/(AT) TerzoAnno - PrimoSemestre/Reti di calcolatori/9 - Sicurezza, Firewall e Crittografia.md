@@ -253,7 +253,19 @@ Per coordinare i dispositivi infetti e impartire istruzioni ai singoli zombie, g
 
 Le botnet oggi vengono gestite tramite **canali nascosti su protocolli comuni**, come **HTTP**. Mimetizzando le richieste e le risposte di controllo all'interno del normale traffico web, che viene quasi sempre consentito dalle politiche di rete, le comunicazioni con il server C&C diventano molto più difficili da distinguere e intercettare
 
-Una delle capacità più critiche offerte dall'infrastruttura di comando e controllo è la possibilità di ordinare ai bot di **scaricare ed eseguire nuovo codice** in maniera dinamica. Grazie a questo meccanismo di aggiornamento remoto, l'attaccante può modificare in qualsiasi momento il comportamento degli host compromessi, aggiungendo nuovi moduli offensivi o correggendo errori del malware già installato. Di conseguenza, la botnet non è vincolata a un singolo scopo fisso ma si trasforma in una **piattaforma di attacco generica**
+Una delle capacità più critiche offerte dall'infrastruttura di comando e controllo è la possibilità di ordinare ai bot di **scaricare ed eseguire nuovo codice** in maniera dinamica. Grazie a questo meccanismo di aggiornamento remoto, l'attaccante può modificare in qualsiasi momento il comportamento degli host compromessi, aggiungendo nuovi moduli offensivi o correggendo errori del malware già installato. Di conseguenza, la botnet non è vincolata a un singolo scopo fisso ma si trasforma in una **piattaforma di attacco generica** (usata per tanti casi come spam o DDoS)
+#### Backdoor
+Una **backdoor** è un punto di accesso segreto predisposto su un sistema che consente a un attaccante di rientrare nell'host in qualsiasi momento aggirando le normali procedure di autenticazione e controllo degli accessi. Una backdoor può essere introdotta deliberatamente durante lo sfruttamento di una vulnerabilità oppure installata in modo nascosto tramite un cavallo di Troia o altro malware, con l'obiettivo di garantire all'intruso un rientro rapido e riservato anche qualora la falla originaria venga successivamente corretta.
+
+Dal punto di vista tecnico, una backdoor viene spesso implementata attivando un **servizio di rete in ascolto su una porta non standard**, diversa cioè da quelle comunemente associate ai protocolli noti. L'impiego di una porta insolita permette al servizio nascosto di evitare conflitti con le applicazioni legittime presenti sulla macchina e di passare più facilmente inosservato ai controlli superficiali, consentendo all'attaccante di ristabilire una sessione di controllo remoto ogniqualvolta lo desideri.
+#### Rootkit
+Un **rootkit** è un insieme di programmi e strumenti progettato per mantenere un accesso nascosto e duraturo a un sistema compromesso disponendo dei **privilegi di amministratore** (denominati tradizionalmente root nei sistemi Unix e Linux). Lo scopo distintivo di un rootkit è l'occultamento profondo della propria presenza e delle attività malevole svolte sull'host, per raggiungere tale obiettivo esso altera le funzioni fondamentali del sistema operativo o gli strumenti di amministrazione in modo da nascondere alla vista dell'utente, dell'amministratore e dei software antivirus determinati **file**, **processi** in esecuzione e **connessioni di rete**.
+
+Esistono diversi tipi di rootkit:
+- **Persistenti**: Un rootkit persistente salva il proprio codice su un supporto di memorizzazione non volatile, come il disco fisso, e si configura in modo da caricarsi automaticamente a ogni accensione del computer, mantenendo così il controllo del sistema nel lungo periodo.
+- **In memoria**: Un rootkit in memoria, al contrario, risiede esclusivamente nella memoria RAM e **non sopravvive al riavvio** del sistema;
+- **User mode**:
+- **Kernel mode**:
 ### Denial of Service
 [da finire]
 ## Contromisure agli attacchi
