@@ -264,8 +264,9 @@ Un **rootkit** è un insieme di programmi e strumenti progettato per mantenere u
 Esistono diversi tipi di rootkit:
 - **Persistenti**: Un rootkit persistente salva il proprio codice su un supporto di memorizzazione non volatile, come il disco fisso, e si configura in modo da caricarsi automaticamente a ogni accensione del computer, mantenendo così il controllo del sistema nel lungo periodo.
 - **In memoria**: Un rootkit in memoria, al contrario, risiede esclusivamente nella memoria RAM e **non sopravvive al riavvio** del sistema;
-- **User mode**:
-- **Kernel mode**:
+- **User mode**: operano nello spazio utente con gli stessi vincoli delle normali applicazioni, modificando o sostituendo librerie condivise e programmi di utilità di sistema (ad esempio gli strumenti usati per elencare i file o i processi attivi) affinché omettano dai risultati gli elementi appartenenti all'attaccant
+- **Kernel mode**: operano invece direttamente all'interno del nucleo del sistema operativo con i massimi privilegi possibili, riuscendo a **intercettare le chiamate di sistema** (system call) e a manipolare alla radice le informazioni restituite a qualsiasi applicazione o strumento di sicurezza, il che ne rende l'individuazione e la rimozione estremamente complesse
+- **Esterni**: non risiedono nel sistema operativo né sul disco principale, bensì all'interno di componenti hardware programmabili a basso livello, come il **firmware** di periferiche o il **BIOS** della scheda madre
 ### Denial of Service
 [da finire]
 ## Contromisure agli attacchi
