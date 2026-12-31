@@ -168,7 +168,15 @@ In un attacco **man-in-the-middle** (**MITM**), l’intruso si interpone tra due
 >
 > Quando Bob vuole inviare ad Alice un messaggio riservato $X$, lo cifra con la chiave che crede appartenga ad Alice e trasmette $K_T^+(X)$. Trudy intercetta il messaggio e lo decifra con la propria chiave privata $K_T^-$, ottenendo il testo in chiaro mediante l’operazione $X = K_T^-(K_T^+(X))$. Nel caso illustrato, Trudy legge il contenuto di $X$ senza modificarlo, lo cifra con la vera chiave pubblica di Alice $K_A^+$ e le inoltra $K_A^+(X)$. Alice decifra il messaggio con la propria chiave privata $K_A^-$ e ottiene $X$ senza accorgersi dell’intercettazione. Trudy potrebbe anche modificare il contenuto prima di cifrarlo di nuovo. In assenza di una verifica indipendente dell’integrità e dell’origine del messaggio, Alice potrebbe accettare la versione alterata.
 #### Exploit e malware
-[da finire]
+Un **exploit** è una sequenza di comandi, dati o azioni appositamente progettata per sfruttare una vulnerabilità specifica presente in un software o in un sistema per ottenere un accesso non autorizzato, eseguire codice arbitrario, ottenere privilege escalation, o causare un DoS.
+
+Le vulnerabilità sfruttabili da un exploit possono avere origini differenti, legate tanto allo sviluppo del codice quanto alle modalità con cui i sistemi vengono installati e gestiti.
+Nella maggior parte dei casi una vulnerabilità nasce da un difetto di progettazione o di programmazione (bug) presente nel codice di un'applicazione o di un sistema operativo. In base al grado di conoscenza pubblica e alla disponibilità di contromisure, si opera una distinzione essenziale tra vulnerabilità note e vulnerabilità zero-day.
+- Le **vulnerabilità note** sono difetti già scoperti, analizzati e resi pubblici, per i quali i produttori del software rilasciano normalmente aggiornamenti correttivi (patch) volti a eliminare la falla. Nonostante l'esistenza di una soluzione, queste vulnerabilità continuano a essere ampiamente sfruttate negli attacchi reali, poiché molti sistemi e dispositivi connessi in rete rimangono a lungo privi di aggiornamenti.
+- Le **vulnerabilità zero-day** sono invece difetti del software non ancora noti al produttore né alla comunità della sicurezza. La denominazione indica che, al momento della loro scoperta o del loro primo utilizzo offensivo, gli sviluppatori hanno avuto zero giorni a disposizione per preparare e distribuire una correzione. Gli exploit basati su vulnerabilità zero-day rappresentano una minaccia particolarmente grave, poiché consentono di colpire sistemi perfettamente aggiornati e privi di difese specifiche immediate.
+
+Una vulnerabilità non deriva necessariamente da un errore nel codice sorgente di un programma, ma può essere introdotta anche da **errori di configurazione o di installazione**.
+
 #### Denial of Service
 [da finire]
 ### Contromisure agli attacchi
