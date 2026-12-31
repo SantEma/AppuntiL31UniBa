@@ -234,12 +234,12 @@ Un **cavallo di Troia** (o **trojan**) è una componente malevola nascosta all'i
 
 Una volta mandato in esecuzione, il cavallo di Troia compie operazioni diverse da quelle per le quali l'utente lo aveva avviato, svolgendo in modo nascosto attività tipicamente dannose mentre il programma ospite può continuare a mostrare un funzionamento apparentemente regolare.
 #### Ransomware
-
-
+[da finire]
 #### Botnet
+[da finire]
 ### Denial of Service
 [da finire]
-### Contromisure agli attacchi
+## Contromisure agli attacchi
 [da finire]
 # Crittografia
 [da finire]
