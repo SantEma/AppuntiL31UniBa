@@ -268,8 +268,22 @@ Esistono diversi tipi di rootkit:
 - **Kernel mode**: operano invece direttamente all'interno del nucleo del sistema operativo con i massimi privilegi possibili, riuscendo a **intercettare le chiamate di sistema** (system call) e a manipolare alla radice le informazioni restituite a qualsiasi applicazione o strumento di sicurezza, il che ne rende l'individuazione e la rimozione estremamente complesse
 - **Esterni**: non risiedono nel sistema operativo né sul disco principale, bensì all'interno di componenti hardware programmabili a basso livello, come il **firmware** di periferiche o il **BIOS** della scheda madre
 ### Denial of Service
-[da finire]
+Un attacco di tipo **Denial of Service (DoS)**, o negazione del servizio, è un attacco attivo che ha come obiettivo l'interruzione di un servizio di rete, rendendo una rete, un host o un'altra componente dell'infrastruttura indisponibile agli utenti legittimi. A differenza degli attacchi volti a sottrarre o alterare dati, il DoS colpisce in via primaria la proprietà della **disponibilità** e può interessare qualsiasi risorsa esposta, inclusi server web, server di posta elettronica, server DNS e intere reti istituzionali.
+
+Dal punto di vista operativo, la negazione del servizio viene raggiunta attraverso due strategie generali: mandare in **crash** il sistema bersaglio, costringendo l'amministratore a intervenire manualmente per ripristinarne il corretto funzionamento e riprendere l'erogazione dei servizi, oppure saturare e rendere **troppo impegnate le risorse** della macchina o del collegamento di rete, così da costringere il sistema a rifiutare o scartare le richieste provenienti dagli utenti legittimi.
+
+Esistono diverse tipologie di attacchi DoS:
+- **SYN flooding**: sfrutta il funzionamento dell'handshake a tre vie del protocollo TCP. Durante un attacco SYN flooding, l'attaccante trasmette al server un numero enorme di segmenti TCP SYN, spesso con indirizzi IP sorgente falsificati, senza mai completare il terzo passo dell'handshake. Il server continua ad allocare risorse per ciascuna di queste connessioni semi-aperte fino a esaurire la memoria disponibile o a saturare la coda delle connessioni pendenti, diventando incapace di servire i client legittimi
+- **ICMP flooding**: consiste nell'inondare un host o un server con una grandissima quantità di pacchetti del protocollo ICMP, tipicamente richieste di tipo echo request (ping), con lo scopo di saturare la banda del collegamento o la capacità di elaborazione del bersaglio
+- **Mail bombing**: prevede l'invio massiccio e continuativo di un enorme numero di messaggi di posta elettronica (o di messaggi di dimensioni molto elevate) verso una singola casella o verso un server di posta bersaglio.
 #### DDoS
+Considerando un attacco di bandwidth flooding, emerge con chiarezza il limite di un attacco DoS condotto da una singola macchina. Se il server bersaglio dispone di un collegamento di accesso con capacità pari a $R$ bit al secondo, l'attaccante deve essere in grado di generare traffico a una velocità approssimativamente pari ad $R$ bps per riuscire a saturare il collegamento e paralizzare il servizio. Quando $R$ è molto elevato, una singola sorgente spesso non possiede la banda sufficiente per raggiungere tale soglia; inoltre, se l'intero flusso malevolo proviene da un unico indirizzo IP, un router posizionato a monte può individuare abbastanza facilmente l'anomalia e bloccare tutto il traffico proveniente da quella sorgente prima che raggiunga il server
+
+Per superare entrambi questi limiti si ricorre agli attacchi **Distributed Denial of Service (DDoS)**. In un attacco DDoS l'attaccante ottiene preliminarmente l'accesso non autorizzato a numerosi host distribuiti in rete (spesso organizzati in una botnet composta da migliaia di dispositivi compromessi) e installa su ciascuno di essi un programma **slave**. Quando decide di lanciare l'offensiva, l'attaccante utilizza un programma **master** per contattare tutti gli slave e impartire il comando di avvio, concentrando contemporaneamente il traffico proveniente da tutte le macchine compromesse verso un unico host bersaglio. In questo modo il traffico aggregato generato dall'insieme delle sorgenti controllate riesce facilmente a raggiungere o superare la capacità $R$ del collegamento della vittima, mentre la dispersione geografica e l'elevato numero di indirizzi sorgente rendono molto più complessi sia il rilevamento sia il filtraggio dell'attacco.
+
+A seconda di come il traffico di attacco viene generato e indirizzato verso il bersaglio, gli attacchi DDoS basati su flooding si distinguono in:
+- 
+
 ## Contromisure agli attacchi
 [da finire]
 # Crittografia
