@@ -283,7 +283,11 @@ Per superare entrambi questi limiti si ricorre agli attacchi **Distributed Denia
 
 A seconda di come il traffico di attacco viene generato e indirizzato verso il bersaglio, gli attacchi DDoS basati su flooding si distinguono in:
 - **Attacco DDoS diretto**: l'infrastruttura di attacco è organizzata secondo una gerarchia a più livelli, dove l'attaccante controlla un insieme di nodi intermedi detti **master zombies**, i quali a loro volta inviano i comandi a una moltitudine di **slave zombies**. Una volta ricevuto l'ordine, gli slave trasmettono direttamente i pacchetti di flooding verso l'host vittima, sommandone i flussi sul bersaglio.
-- **Attacco a riflessione (reflection)**: 
+- **Attacco a riflessione (reflection)**: gli slave zombies non inviano i pacchetti direttamente alla vittima, ma trasmettono richieste verso numerosi server leciti e non compromessi presenti su Internet, denominati **riflettori** (reflectors), falsificando l'intestazione di rete mediante **IP spoofing** in modo da inserire l'indirizzo IP della vittima come indirizzo sorgente. I server riflettori, comportandosi in modo del tutto regolare rispetto ai protocolli di rete, elaborano le richieste ricevute e inviano le relative risposte all'indirizzo sorgente indicato nei pacchetti, cioè direttamente alla vittima. Il bersaglio viene così sommerso da un flusso massiccio di risposte provenienti da una moltitudine di server legittimi
+- **Attacco ad amplificazione (amplification)**: Evoluzione dell'attacco a riflessione, nel quale vengono selezionati protocolli e richieste specifici tali per cui il server riflettore restituisce un messaggio di risposta molto più grande rispetto alla richiesta ricevuta
+
+A causa della natura distribuita e dell'elevata intensità del traffico generato, la difesa contro gli attacchi DDoS non può affidarsi a un singolo dispositivo installato presso la vittima, ma si articola in una strategia strutturata su **tre fasi** complementari: prevenzione, rilevamento e risposta, e tracciamento della sorgente.
+
 
 ## Contromisure agli attacchi
 [da finire]
