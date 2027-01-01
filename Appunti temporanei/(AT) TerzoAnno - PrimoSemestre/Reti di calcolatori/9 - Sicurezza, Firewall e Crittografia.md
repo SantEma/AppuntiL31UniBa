@@ -298,8 +298,12 @@ In generanel, non esiste un metodo che escluda tutti i rischi, ma esistono princ
 - **Progetto aperto**: afferma che la sicurezza di un sistema o di un meccanismo non deve dipendere dalla segretezza del suo progetto, dei suoi algoritmi o della sua implementazione
 - **Separazione dei privilegi**: richiede che l'accesso a risorse critiche o l'esecuzione di operazioni particolarmente sensibili dipendano dal soddisfacimento simultaneo di **più condizioni indipendenti**, anziché da una singola chiave o da un unico controllo (l'autenticazione a due fattori ne è un esempio)
 - **Privilegio minimo**: stabilisce che ogni utente, processo o programma deve operare disponendo esclusivamente dei privilegi strettamente necessari per portare a termine il proprio compito legittimo, e soltanto per il tempo indispensabile alla sua esecuzione
-- **Accettabilità psicologica**:
-
+- **Accettabilità psicologica**: sottolinea che i meccanismi di sicurezza devono essere progettati in modo da non ostacolare inutilmente il lavoro degli utenti e da risultare semplici, intuitivi e compatibili con le loro abitudini operative
+- **Minima sorpresa**: un sistema e le sue interfacce di sicurezza devono presentare un comportamento chiaro, coerente e prevedibile rispetto alle aspettative dell'utente
+- **Isolamento**: prevede la separazione netta tra le risorse critiche, i processi sensibili e le componenti esposte a un rischio maggiore, in modo che la compromissione di un elemento non si propaghi automaticamente al resto dell'infrastruttura
+- **Incapsulamento**: costituisce una forma specifica di isolamento che impone di accedere a una risorsa o a un insieme di dati esclusivamente attraverso **interfacce stabilite** e controllate
+- **Modularità**: incoraggia a strutturare i sistemi e le architetture di sicurezza come un insieme di componenti indipendenti, ben delimitati e facilmente **sostituibili**
+- **Difesa a strati**: stabilisce che la protezione di un sistema non deve mai dipendere da un singolo meccanismo difensivo, bensì dalla combinazione coordinata di **più linee di difesa** sovrapposte e indipendenti
 # Crittografia
 [da finire]
 # Firewall
