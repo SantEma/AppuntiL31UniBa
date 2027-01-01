@@ -282,7 +282,8 @@ Considerando un attacco di bandwidth flooding, emerge con chiarezza il limite di
 Per superare entrambi questi limiti si ricorre agli attacchi **Distributed Denial of Service (DDoS)**. In un attacco DDoS l'attaccante ottiene preliminarmente l'accesso non autorizzato a numerosi host distribuiti in rete (spesso organizzati in una botnet composta da migliaia di dispositivi compromessi) e installa su ciascuno di essi un programma **slave**. Quando decide di lanciare l'offensiva, l'attaccante utilizza un programma **master** per contattare tutti gli slave e impartire il comando di avvio, concentrando contemporaneamente il traffico proveniente da tutte le macchine compromesse verso un unico host bersaglio. In questo modo il traffico aggregato generato dall'insieme delle sorgenti controllate riesce facilmente a raggiungere o superare la capacità $R$ del collegamento della vittima, mentre la dispersione geografica e l'elevato numero di indirizzi sorgente rendono molto più complessi sia il rilevamento sia il filtraggio dell'attacco.
 
 A seconda di come il traffico di attacco viene generato e indirizzato verso il bersaglio, gli attacchi DDoS basati su flooding si distinguono in:
-- 
+- **Attacco DDoS diretto**: l'infrastruttura di attacco è organizzata secondo una gerarchia a più livelli, dove l'attaccante controlla un insieme di nodi intermedi detti **master zombies**, i quali a loro volta inviano i comandi a una moltitudine di **slave zombies**. Una volta ricevuto l'ordine, gli slave trasmettono direttamente i pacchetti di flooding verso l'host vittima, sommandone i flussi sul bersaglio.
+- **Attacco a riflessione (reflection)**: 
 
 ## Contromisure agli attacchi
 [da finire]
