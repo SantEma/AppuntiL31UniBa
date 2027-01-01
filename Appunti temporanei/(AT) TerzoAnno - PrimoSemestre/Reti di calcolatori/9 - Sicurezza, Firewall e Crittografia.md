@@ -268,10 +268,8 @@ Esistono diversi tipi di rootkit:
 - **Kernel mode**: operano invece direttamente all'interno del nucleo del sistema operativo con i massimi privilegi possibili, riuscendo a **intercettare le chiamate di sistema** (system call) e a manipolare alla radice le informazioni restituite a qualsiasi applicazione o strumento di sicurezza, il che ne rende l'individuazione e la rimozione estremamente complesse
 - **Esterni**: non risiedono nel sistema operativo né sul disco principale, bensì all'interno di componenti hardware programmabili a basso livello, come il **firmware** di periferiche o il **BIOS** della scheda madre
 ### Denial of Service
-Un attacco di tipo **Denial of Service (DoS)**, o negazione del servizio, è un attacco attivo che ha come obiettivo l'interruzione di un servizio di rete, rendendo una rete, un host o un'altra componente dell'infrastruttura indisponibile agli utenti legittimi. A differenza degli attacchi volti a sottrarre o alterare dati, il DoS colpisce in via primaria la proprietà della **disponibilità** e può interessare qualsiasi risorsa esposta, inclusi server web, server di posta elettronica, server DNS e intere reti istituzionali.
-
-Dal punto di vista operativo, la negazione del servizio viene raggiunta attraverso due strategie generali: mandare in **crash** il sistema bersaglio, costringendo l'amministratore a intervenire manualmente per ripristinarne il corretto funzionamento e riprendere l'erogazione dei servizi, oppure saturare e rendere **troppo impegnate le risorse** della macchina o del collegamento di rete, così da costringere il sistema a rifiutare o scartare le richieste provenienti dagli utenti legittimi.
-
+[da finire]
+#### DDoS
 ## Contromisure agli attacchi
 [da finire]
 # Crittografia
